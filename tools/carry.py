@@ -458,6 +458,23 @@ def main() -> int:
             return "shipwreck"
         if short.startswith("shipwreck_"):
             return ""
+        if short in ("village_badlands", "village_bamboo", "village_birch",
+                     "village_cherry", "village_crimson", "village_dark_forest",
+                     "village_giant_taiga", "village_jungle", "village_mountains",
+                     "village_oak", "village_warped"):
+            # Gate-census decodable (gate-villages.log): processor closure is
+            # minecraft:rule / minecraft:block_ignore (:753) plus the mapped
+            # pillar/bottom_pillar/waterlogging forms; minecraft:village/*
+            # pools (common animals/cats/golem, plains trees) and their
+            # templates/features are vanilla-bundle external (26.3), never
+            # carried into this namespace. The other three villages stay
+            # blocked: mushroom (force_place_mushroom_blocks_processor,
+            # villages/mushroom/general_randomizer.json:143), ocean
+            # (noise_replace_with_properties_processor, :4 in crop_randomizer),
+            # swamp (structure_void_processor, villages/swamp/zombify.json:415).
+            return "village"
+        if short.startswith("village_"):
+            return ""
         if short.startswith("mineshaft_"):
             # `mineshaft_end` is a Java structure type (`min_island_thickness_allowed`
             # and End-specific placement); the other 15 are carryable.
@@ -468,7 +485,7 @@ def main() -> int:
         sid: name for sid, name in wg["structure"].items()
         if family(sid) in {"outpost", "witch", "mineshaft", "ruins_land",
                             "ruined_portal_end", "ruins_nether", "igloo", "pyramid",
-                            "shipwreck"}
+                            "shipwreck", "village"}
     }
     if not carried_structures:
         print("no carried structure found", file=sys.stderr)
@@ -491,6 +508,12 @@ def main() -> int:
     while queue:
         pid = queue.pop()
         if pid in pools or pid == "minecraft:empty":
+            continue
+        if pid.startswith("minecraft:"):
+            # Vanilla-bundle pool (villages: minecraft:village/common/*,
+            # minecraft:village/plains/trees): provided by 26.3, and its
+            # templates' jigsaws target only minecraft:empty
+            # (gate-villages.log), so nothing RS is reachable through it.
             continue
         name = wg["template_pool"].get(pid)
         if name is None:
@@ -523,6 +546,10 @@ def main() -> int:
         tid = pending.pop()
         if tid in seen_templates:
             continue
+        if not tid.startswith(f"{NS}:"):
+            # Vanilla-bundle template (minecraft:village/common/* animal
+            # pens): provided by 26.3, its jigsaws target minecraft:empty.
+            continue
         seen_templates.add(tid)
         raw = jar.files.get(f"data/{NS}/structure/{tid.split(':', 1)[1]}.nbt")
         if raw is None:
@@ -532,6 +559,9 @@ def main() -> int:
         while queue:
             pid = queue.pop()
             if pid in pools or pid == "minecraft:empty":
+                continue
+            if pid.startswith("minecraft:"):
+                # Vanilla-bundle pool, as in the first walk above.
                 continue
             name = wg["template_pool"].get(pid)
             if name is None:
@@ -665,6 +695,9 @@ def main() -> int:
         n_templates += 1
     # The placed feature the End outpost's chorus pool names.
     for fid in sorted(f for f in features if f):
+        if fid.startswith("minecraft:"):
+            # Vanilla-bundle placed feature (26.3 checked in gate-villages.log).
+            continue
         name = wg["placed_feature"].get(fid)
         if name is None:
             print(f"missing placed feature {fid}", file=sys.stderr)
@@ -792,9 +825,12 @@ def main() -> int:
     n_shipwrecks = sum(
         family(sid) == "shipwreck" for sid in carried_structures
     )
+    n_villages = sum(
+        family(sid) == "village" for sid in carried_structures
+    )
     print(f"structures {n_structures} (of which mineshafts {n_mineshafts}, "
           f"ruins/portal {n_ruins}, ruins_nether {n_nether}, igloos {n_igloos}, "
-          f"pyramids {n_pyramids}, shipwrecks {n_shipwrecks})  "
+          f"pyramids {n_pyramids}, shipwrecks {n_shipwrecks}, villages {n_villages})  "
           f"sets {n_sets}  pools {n_pools}  "
           f"processor lists {n_processors}  templates {n_templates}  "
           f"placed features {n_features}  loot tables {n_loot}  tags {n_tags}")

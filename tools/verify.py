@@ -111,6 +111,11 @@ def main() -> int:
                   else "pyramid" if short in ("pyramid_giant_tree_taiga",
                                              "pyramid_icy", "pyramid_snowy")
                   else "shipwreck" if short == "shipwreck_end"
+                  else "village" if short in (
+                      "village_badlands", "village_bamboo", "village_birch",
+                      "village_cherry", "village_crimson", "village_dark_forest",
+                      "village_giant_taiga", "village_jungle", "village_mountains",
+                      "village_oak", "village_warped")
                   else None)
         if family is None:
             fail(f"{sid}: outside the carried families")
@@ -181,6 +186,20 @@ def main() -> int:
             fail(f"{blocked_variant}: carried but blocked(shipwreck_nether_structure)")
     if f"{NS}:shipwreck_end" not in structures:
         fail("expected shipwreck_end structure, carried none")
+    villages = [s for s in structures if s.split(":", 1)[1].startswith("village_")]
+    if len(villages) != 11:
+        fail(f"expected 11 village structures (badlands, bamboo, birch, cherry, "
+             f"crimson, dark_forest, giant_taiga, jungle, mountains, oak, warped), "
+             f"carried {len(villages)}")
+    for blocked_variant in ("village_mushroom", "village_ocean", "village_swamp"):
+        if f"{NS}:{blocked_variant}" in structures:
+            fail(f"{blocked_variant}: carried but blocked by its Java processor (gate-villages.log)")
+    for variant in ("village_badlands", "village_bamboo", "village_birch",
+                    "village_cherry", "village_crimson", "village_dark_forest",
+                    "village_giant_taiga", "village_jungle", "village_mountains",
+                    "village_oak", "village_warped"):
+        if f"{NS}:{variant}" not in structures:
+            fail(f"expected {variant} structure, carried none")
     # The jar's ledge_spot_offset (-1) must reach the pin's data form
     # (horizon:piece_limited.ledge_offset_y), never survive as a jar key.
     for sid, s in structures.items():
@@ -222,7 +241,10 @@ def main() -> int:
                     fail(f"{pid}: processor list {ref} is not carried")
             location = e.get("location")
             if kind.endswith("single_pool_element") or kind.endswith("legacy_single_pool_element"):
-                if location not in templates:
+                # minecraft: locations are vanilla-bundle templates (the
+                # villages' common animal pens), provided by 26.3 and
+                # censused in gate-villages.log; only RS templates are carried.
+                if location.startswith(f"{NS}:") and location not in templates:
                     fail(f"{pid}: template {location} is not carried")
             elif kind.endswith("list_pool_element"):
                 for sub in location if isinstance(location, list) else [location]:
@@ -343,7 +365,8 @@ def main() -> int:
     print(f"structures {len(structures)} (18 outposts, 6 witch huts, 15 mineshafts, "
           f"{len(ruins)} ruins_land, {len(portals)} ruined_portal_end, "
           f"{len(nether_ruins)} ruins_nether, {len(igloos)} igloos, "
-          f"{len(pyramids)} pyramids, {len(shipwrecks)} shipwrecks)  sets {len(sets)}  "
+          f"{len(pyramids)} pyramids, {len(shipwrecks)} shipwrecks, "
+          f"{len(villages)} villages)  sets {len(sets)}  "
           f"pools {len(pools)}  processor lists {len(processors)}  templates {len(templates)}  "
           f"placed features {len(placed)}  loot tables {len(loot)}  "
           f"biome tags {len(biome_tags)}  set tags {len(set_tags)}  "

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:jigsaw",
+  "start_pool": "repurposed_structures:villages/mountains/town_centers",
+  "size": 6,
+  "biomes": "#repurposed_structures:has_structure/villages/mountains",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "start_height": {
+    "absolute": 0
+  },
+  "spawn_overrides": {},
+  "horizon:start_checks": {
+    "biome_radius": 1
+  },
+  "horizon:piece_limited": {
+    "library": "repurposed",
+    "use_expansion_hack": true
+  },
+  "use_expansion_hack": true
+}

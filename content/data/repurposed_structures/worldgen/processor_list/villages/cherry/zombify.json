@@ -1,0 +1,639 @@
+{
+  "processors": [
+    {
+      "rules": [
+        {
+          "output_state": {
+            "id": "minecraft:allium"
+          },
+          "input_predicate": {
+            "block": "minecraft:pink_tulip",
+            "probability": 0.33,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:pink_tulip"
+          },
+          "input_predicate": {
+            "block": "minecraft:allium",
+            "probability": 0.33,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:pink_petals",
+            "properties": {
+              "flower_amount": "1"
+            }
+          },
+          "input_predicate": {
+            "block": "minecraft:pink_petals",
+            "probability": 0.1,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:pink_petals",
+            "properties": {
+              "flower_amount": "2"
+            }
+          },
+          "input_predicate": {
+            "block": "minecraft:pink_petals",
+            "probability": 0.2,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:pink_petals",
+            "properties": {
+              "flower_amount": "3"
+            }
+          },
+          "input_predicate": {
+            "block": "minecraft:pink_petals",
+            "probability": 0.35,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:pink_petals",
+            "properties": {
+              "flower_amount": "4"
+            }
+          },
+          "input_predicate": {
+            "block": "minecraft:pink_petals",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        }
+      ],
+      "processor_type": "minecraft:rule"
+    },
+    {
+      "rules": [
+        {
+          "output_state": {
+            "id": "minecraft:brick_stairs"
+          },
+          "input_predicate": {
+            "block": "minecraft:bricks",
+            "probability": 0.04,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:brick_slab"
+          },
+          "input_predicate": {
+            "block": "minecraft:brick_stairs",
+            "probability": 0.04,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:air"
+          },
+          "input_predicate": {
+            "block": "minecraft:brick_slab",
+            "probability": 0.04,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:air"
+          },
+          "input_predicate": {
+            "tag": "minecraft:doors",
+            "predicate_type": "minecraft:tag_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:air"
+          },
+          "input_predicate": {
+            "block": "minecraft:torch",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:air"
+          },
+          "input_predicate": {
+            "block": "minecraft:wall_torch",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:cobweb"
+          },
+          "input_predicate": {
+            "block": "minecraft:bricks",
+            "probability": 0.07,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:cobweb"
+          },
+          "input_predicate": {
+            "block": "minecraft:cherry_wood",
+            "probability": 0.07,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:cobweb"
+          },
+          "input_predicate": {
+            "block": "minecraft:cherry_log",
+            "probability": 0.05,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:cobweb"
+          },
+          "input_predicate": {
+            "block": "minecraft:cherry_planks",
+            "probability": 0.1,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:cobweb"
+          },
+          "input_predicate": {
+            "block": "minecraft:cherry_stairs",
+            "probability": 0.1,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:cobweb"
+          },
+          "input_predicate": {
+            "block": "minecraft:stripped_cherry_log",
+            "probability": 0.02,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:cobweb"
+          },
+          "input_predicate": {
+            "block": "minecraft:red_stained_glass_pane",
+            "probability": 0.5,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:brown_stained_glass_pane",
+            "properties": {
+              "west": "false",
+              "waterlogged": "false",
+              "south": "true",
+              "north": "true",
+              "east": "false"
+            }
+          },
+          "input_predicate": {
+            "block_state": {
+              "id": "minecraft:red_stained_glass_pane",
+              "properties": {
+                "west": "false",
+                "waterlogged": "false",
+                "south": "true",
+                "north": "true",
+                "east": "false"
+              }
+            },
+            "predicate_type": "minecraft:blockstate_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:brown_stained_glass_pane",
+            "properties": {
+              "west": "true",
+              "waterlogged": "false",
+              "south": "false",
+              "north": "false",
+              "east": "true"
+            }
+          },
+          "input_predicate": {
+            "block_state": {
+              "id": "minecraft:red_stained_glass_pane",
+              "properties": {
+                "west": "true",
+                "waterlogged": "false",
+                "south": "false",
+                "north": "false",
+                "east": "true"
+              }
+            },
+            "predicate_type": "minecraft:blockstate_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:carrots",
+            "properties": {
+              "age": "0"
+            }
+          },
+          "input_predicate": {
+            "block": "minecraft:wheat",
+            "probability": 0.3,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:potatoes",
+            "properties": {
+              "age": "0"
+            }
+          },
+          "input_predicate": {
+            "block": "minecraft:wheat",
+            "probability": 0.2,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:melon_stem",
+            "properties": {
+              "age": "0"
+            }
+          },
+          "input_predicate": {
+            "block": "minecraft:wheat",
+            "probability": 0.1,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        }
+      ],
+      "processor_type": "minecraft:rule"
+    },
+    {
+      "processor_type": "horizon:bottom_pillar",
+      "pillar_processor_list": {
+        "processors": [
+          {
+            "rules": [
+              {
+                "output_state": {
+                  "id": "minecraft:cherry_planks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:hay_block",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:brick_wall"
+                },
+                "input_predicate": {
+                  "block": "minecraft:potted_pink_tulip",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:brick_wall"
+                },
+                "input_predicate": {
+                  "block": "minecraft:potted_allium",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:brick_wall"
+                },
+                "input_predicate": {
+                  "block": "minecraft:potted_flowering_azalea_bush",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:campfire",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:brick_stairs",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:pink_bed",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:chest",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cherry_planks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cherry_stairs",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cherry_door",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:brick_wall",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cherry_fence"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cherry_fence",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:structure_void"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cherry_trapdoor",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:smooth_stone_slab",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:dirt"
+                },
+                "input_predicate": {
+                  "block": "minecraft:water_cauldron",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:dirt"
+                },
+                "input_predicate": {
+                  "block": "minecraft:grass_block",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:dirt"
+                },
+                "input_predicate": {
+                  "block": "minecraft:dirt_path",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:dirt"
+                },
+                "input_predicate": {
+                  "block": "minecraft:farmland",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:dirt"
+                },
+                "input_predicate": {
+                  "block": "minecraft:water",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:dirt"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cobweb",
+                  "predicate_type": "minecraft:block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              }
+            ],
+            "processor_type": "minecraft:rule"
+          },
+          {
+            "processor_type": "minecraft:block_ignore",
+            "blocks": [
+              {
+                "id": "minecraft:air"
+              },
+              {
+                "id": "minecraft:structure_void"
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:waterlog_in_world_water"
+          }
+        ]
+      }
+    }
+  ]
+}

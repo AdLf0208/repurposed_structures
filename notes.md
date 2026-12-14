@@ -38,7 +38,10 @@ prepared 26.3 resources). Slice 7 re-cut the 0.1.5 package at the new pin
 **`7ec3f5b46c2cd06bff377e8080bffef3e7edff19`** (content bytes unchanged,
 sha256 identical) and re-proved the pyramid and igloo legs on the re-cut
 bytes with the shared `horizon-7ec3f5b` game/ctl pair before carrying
-shipwreck_end as 0.1.6 at that pin.
+shipwreck_end as 0.1.6 at that pin. Slice 8 (0.1.7, same pin) carries
+the 11 broad-decodable villages after a fresh `minecraft:village/*`
+pool-closure census; village_mushroom, village_ocean and village_swamp
+stay blocked by their Java processors.
 
 ## Licence — read from the artefact, rank 1 (copyleft)
 
@@ -160,6 +163,20 @@ shipwreck_end as 0.1.6 at that pin.
 | biome tags | 1 (`has_structure/shipwrecks/end`; `collections/end` closure) | 81 biome tags |
 | distinct block ids named (verify palette count) | +1 (320 total), all in 26.3 | 320 |
 
+### Slice 8 adds the 11 decodable villages
+
+| Piece | Slice-8 count | Combined total in `content/` |
+|---|---:|---:|
+| structures | 11 (`village_badlands`, `village_bamboo`, `village_birch`, `village_cherry`, `village_crimson`, `village_dark_forest`, `village_giant_taiga`, `village_jungle`, `village_mountains`, `village_oak`, `village_warped`) | 62 |
+| structure sets | 2 (`villages_overworld` pruned to the 9 carried overworld variants, `villages_nether`) | 16 |
+| template pools | 142 | 395 |
+| processor lists | 96 (`minecraft:rule` / `minecraft:block_ignore` plus pillar, bottom-pillar and waterlogging forms) | 198 |
+| structure templates (`.nbt`) | 1098, byte-identical (the vanilla `minecraft:village/common/*` animal templates their jigsaws name are not carried; the game bundle provides them) | 1615 |
+| placed features | 17 | 89 |
+| loot tables | 19 | 61 |
+| biome tags | 13 (`has_structure/villages/*` + collections closure) | 94 biome tags, 5 set tags |
+| distinct block ids named (verify palette count) | +152 (472 total), all in 26.3 | 472 |
+
 Recut first: the root port-record manifest now names pin
 `7ec3f5b46c2cd06bff377e8080bffef3e7edff19` (the shipped content manifest
 carries no pin field, kind `mod` with no `[native]` section, so the re-cut
@@ -193,6 +210,76 @@ shipwreck_end as worldgen data (generic jigsaw, minecraft:empty
 processors, 18 templates), while shipwreck_crimson, shipwreck_nether_bricks
 and shipwreck_warped stay blocked by their Java shipwreck_nether_structure
 type.
+
+Gate first (`gate-villages.log`): fresh census of all 14 villages at pin
+`7ec3f5b`, following the full pool closure including the vanilla
+`minecraft:village/*` pools (common animals/butcher_animals/cats/
+iron_golem/sheep, and plains/trees for badlands; weights, per-template
+placed counts, features and processor types per variant). The 11
+decodable variants close over only pin-decodable forms: `minecraft:rule`,
+`minecraft:block_ignore` (pin `processor.rs:753`), the mapped
+`repurposed_structures:pillar_processor` / `bottom_pillar_processor`
+(`horizon:pillar` :846, `horizon:bottom_pillar` :849) and
+`waterlogging_when_replacing_water_processor`
+(`horizon:waterlog_in_world_water` :868, carry `PROCESSORS`); predicates
+are all in the pin set (`rule_test.rs:150-193`, PosRule :105-140), every
+RS template block id exists in 26.3, and no structure key survives the
+carry mapping unhandled. The vanilla pools' templates target only
+`minecraft:empty` and their features exist in 26.3, so they stay
+vanilla-bundle external and are never written into this namespace (the
+carry and verify walks skip `minecraft:` pools, templates and features
+for exactly that reason). The other three stay blocked with citations:
+`village_mushroom` `blocked(force_place_mushroom_blocks_processor)`
+(`villages/mushroom/general_randomizer.json:143`), `village_ocean`
+`blocked(noise_replace_with_properties_processor)`
+(`villages/ocean/crop_randomizer.json:4`; also coral_alive_dead :203,
+super_gravity `path_randomizer.json:47`, structure_void :200),
+`village_swamp` `blocked(structure_void_processor)`
+(`villages/swamp/zombify.json:415`; also post_process_list_processor
+`path_randomizer.json:210`). `blocked(force_place_mushroom_blocks_processor)`
+was re-checked at `7ec3f5b` for the census header row: `processor.rs` is
+byte-identical to `11cd443` (2358 lines both, decode :752-876, unknown
+refused :876, no mushroom arm), so the igloo_grassy / igloo_mangrove /
+pyramid_mushroom / village_mushroom rows stand. Signature thresholds
+(minimum over start-pool elements for a processor-untouched block, gate
+log): bell ≥1 for bamboo, birch, cherry, crimson, dark_forest,
+giant_taiga, jungle, mountains, oak and warped, and bell ≥2 for badlands
+(both its start templates hold 2 bells; its higher census candidate
+orange_terracotta ≥62 is terrain-ubiquitous in the badlands biome, so
+its delta cannot prove placement). Cherry and mountains are the
+exception that proves the method: over all four start elements (two
+weight-50, two weight-1 zombie) their only common blocks are
+dirt/grass_block/dirt_path/jigsaw, the first three rule inputs, so the
+bell ≥1 threshold is taken over the two weight-50 elements — the proven
+chunks below deterministically pick a bell template in each fresh
+same-seed world. Kind stays `mod` (content-only); no native code was
+needed. Version 0.1.7 was unused (previous package 0.1.6). Changelog
+0.1.7: carry the 11 decodable villages as worldgen data (generic and
+generic-nether jigsaws with rule, block_ignore, pillar, bottom-pillar
+and waterlogging processors; the vanilla village common pools they
+attach to stay game-provided), prune the villages_overworld set to the
+carried variants, and record village_mushroom, village_ocean and
+village_swamp blocked by their Java processors.
+
+Placement needs the villages' own start checks to pass, which is a
+harness fact, not a carry defect: `/place structure` at an arbitrary
+chunk answers `Failed to place structure` for every village (and for
+outpost_oak) because `horizon:start_checks` (biome_radius 1 for all
+eleven; terrain_range 22 for nine of them) still run under `/place`
+against the structure's own biome set — stripped in a scratch copy,
+oak, cherry and badlands place at arbitrary sites, with the shipped
+checks birch does not (`diag-villages3.log`, `diag-villages4.log`).
+Every village in the slice-8 e2e therefore places at a located,
+start-check-passing chunk found by search probes in the seed-20261214
+world (`diag-villages5.log` through `diag-villages11.log`); generation
+is chunk-seeded, so those chunks reproduce in each fresh same-seed
+world. Crimson and warped only pass in their nether biomes and are
+placed in the Nether; mountains is counted from y=200 (jagged_peaks
+surface ~200-250). Two counting lessons from the probes: count promptly
+at the tp height (a tp above the nether build height unloads and
+regenerates the placed chunks), and terrain-ubiquitous candidates
+(dirt, orange_terracotta in badlands, warped_stem in warped forest)
+prove nothing — bell is the signature throughout.
 
 Gate first (`gate-nextfamily.log`): full census of the 60 remaining jar
 structures (107 total minus 47 carried) by structure type and processor
@@ -373,7 +460,11 @@ subset uses was renamed between 1.21.1 and 26.3 (checked against the prepared
 | pyramid_jungle (1) | blocked(`random_replace_with_properties_processor`) | gate-nextfamily.log: pyramids/jungle_hidden_room.json:264 (also structure_void_processor :267) |
 | pyramid_mushroom (1) | blocked(`force_place_mushroom_blocks_processor`) | gate-nextfamily.log: pyramids/mushroom.json:49 |
 | pyramid_ocean (1) | blocked(`tick_blocks_processor`) | gate-nextfamily.log: pyramids/ocean.json:18 |
-| villages (14), temples (7), ancient cities (3), city_overworld (1), fortress_jungle (1), bastion_underground (1), stronghold_nether (1) | not ported | per-variant verdicts in gate-nextfamily.log census table: Java processors with no data form (`noise_replace_with_properties`, `structure_surface`, `tick_blocks`, `flood_with_water`, `end_gateway`, `coral_alive_dead`, convex-list items, …) or, for 11 villages, only strict-gate extra forms (`minecraft:block_ignore`, `waterlogging_when_replacing_water_processor`) that a later broad slice can carry; re-gate per family per variant before any carry |
+| villages (11 decodable: badlands, bamboo, birch, cherry, crimson, dark_forest, giant_taiga, jungle, mountains, oak, warped) | tested | `e2e-villages-pass.log`: each answered `Generated structure "…"` at a proven start-check-passing chunk (overworld, or the Nether for crimson/warped) at the census bell threshold (badlands +3 bell ≥2; the other ten +1 or +2 bell ≥1, mountains counted from y=200); unknown-id refusal in the same run, `SELFTEST=1` and `NO_CONTENT=1` legs exit 1; bounded `shipwreck_end` +141 purpur_block (≥129), `pyramid_snowy` +7940 (≥2606) and `igloo_mushroom` +49 (≥49) prior legs in the same run. Arbitrary chunks are refused by the villages' own `horizon:start_checks` (`Failed to place structure`, diag-villages3/4 logs) |
+| village_mushroom (1) | blocked(`force_place_mushroom_blocks_processor`) | gate-villages.log: `villages/mushroom/general_randomizer.json:143`; id refused with exact text in `e2e-villages-pass.log`; not carried, kind unchanged |
+| village_ocean (1) | blocked(`noise_replace_with_properties_processor`) | gate-villages.log: `villages/ocean/crop_randomizer.json:4` (also coral_alive_dead :203, super_gravity `path_randomizer.json:47`, structure_void :200, and the Java-only `legacy_ocean_bottom_single_pool_element` element type); id refused in same run |
+| village_swamp (1) | blocked(`structure_void_processor`) | gate-villages.log: `villages/swamp/zombify.json:415` (also post_process_list_processor `path_randomizer.json:210`); id refused in same run |
+| temples (7), ancient cities (3), city_overworld (1), fortress_jungle (1), bastion_underground (1), stronghold_nether (1) | not ported | per-variant verdicts in gate-nextfamily.log census table: Java processors with no data form (`noise_replace_with_properties`, `structure_surface`, `tick_blocks`, `flood_with_water`, `end_gateway`, `coral_alive_dead`, convex-list items, …); re-gate per family per variant before any carry |
 | shipwreck_end (1) | tested | `e2e-shipwreckend-pass.log`: fresh-site delta of +141 purpur_block (≥129, census minimum over the 18 weight-1 templates); unknown-id and the three blocked shipwreck ids refused with exact text in the same run, `SELFTEST=1` and `NO_CONTENT=1` legs exit 1; bounded `pyramid_snowy` +7940 snow_block (≥2606), `igloo_mushroom` +49 (≥49) and `ruins_nether` +405 (≥32) prior legs in same run. Recut re-proof at pin 7ec3f5b first (`e2e-recut-pass.log`) |
 | shipwreck_crimson, shipwreck_nether_bricks, shipwreck_warped (3) | blocked(`shipwreck_nether_structure`) | gate-nextfamily.log and gate-shipwreckend.log: Java structure type, no data form; all three ids refused with exact text in `e2e-shipwreckend-pass.log`; not carried, kind unchanged. city_nether blocked(`city_nether_structure`), stronghold_end blocked(`stronghold_end`) |
 | `decor/*` placed features (10) + ruins feature elements (4) | not ported (elements) | mod Java configured-feature types (`decor/*`, and the ruins' `decor/icy_ruins_powder_snow` whose configured type is `repurposed_structures:structure_powder_snow`); the ruins' `dense_tall_grass`/`dense_large_fern` point at vanilla `minecraft:random_patch` configured features the carry does not write, so those pool elements place nothing (same shape as the End shulker gap); `dense_dead_bush` points at the vanilla configured feature and can work |
@@ -420,7 +511,17 @@ stay in the logs (see Verification).
    GREEN-deferred row from that census after re-cutting 0.1.5 at the new
    pin and re-proving the pyramid/igloo legs; the three nether shipwrecks
    stay `blocked(shipwreck_nether_structure)`.
-   Two gaps inside the carried mineshafts are recorded too:
+   Slice 8 (villages, 0.1.7) carried the 11 broad-decodable villages
+after the fresh `minecraft:village/*` pool-closure census in
+`gate-villages.log` (the vanilla common pools stay game-provided);
+village_mushroom, village_ocean and village_swamp stay blocked per
+processor there. The villages feature elements keep the mineshaft
+decor shape: placed features pointing at vanilla configured
+features work from the carried placed-feature files, while the
+RS-configured ones (`azalea_bees_05`/`cherry_bees_05` trees,
+`lily_of_the_valley`, `pile_cobblestone`) are not carried and place
+nothing.
+Two gaps inside the carried mineshafts are recorded too:
    `structure_void_processor` (69) and `spawner_randomizing_processor` (15)
    have no data form and are dropped; the ten `decor/*` placed features are
    mod Java configured features, so their jigsaw feature elements place
@@ -907,21 +1008,122 @@ uses the pin's shared game and control binaries: `env CTL=… GAME=… tools/e2e
   the 0.1.6 Update record (the re-cut 0.1.5 was published at `11cd443`;
   this slice ships only 0.1.6 bytes).
 
+### Slice 8 verification (villages, pin 7ec3f5b)
+
+- Slot status first: 5/5 running with a deep waiting list and no orphan
+  `repurposed_structures` lease. Gate census ran FIRST and was logged to
+  `gate-villages.log` before any edit (full pool closure per variant
+  including `minecraft:village/*`, processors with file+line, weights,
+  per-template placed counts and signature thresholds; the
+  `force_place_mushroom_blocks_processor` row re-checked at `7ec3f5b`
+  and standing, `processor.rs` byte-identical to `11cd443`). Duplicate
+  check: the slice list ended at slice 7 (0.1.6) and its Next slice
+  named this villages gate; 0.1.7 was unused (previous package 0.1.6).
+- TDD red first: `tools/verify.py` extended to require the 11 decodable
+  villages and refuse village_mushroom/ocean/swamp; against the 0.1.6
+  tree it failed for exactly that reason (`verify-villages-red.log`,
+  EXIT:1). Then `tools/carry.py` extended (village family plus skipping
+  vanilla-bundle `minecraft:` pools/templates/features, which the
+  census proved target only `minecraft:empty`). `verify.py` then caught
+  its own checker gap — MC template locations are external, not
+  uncarried RS templates — fixed in the checker, not the content.
+- `tools/carry.py --check` → `carry --check: content/ matches the jar`
+  (exit 0, `carry-villages-check.log`): 62 structures (of which villages
+  11), 16 sets, 395 pools, 198 processor lists, 1615 templates, 89
+  placed features, 61 loot tables, 99 tags. The carry log also records
+  the vanilla-namespace loot tables the village house templates name
+  (`minecraft:chests/village/*`, provided by the 26.3 bundle, not in
+  the RS jar).
+- `tools/verify.py --resources <prepared 26.3>` → `PASS: every reference
+  resolves and every shape is 26.3` (exit 0, `verify-villages.log`): 62
+  structures, 16 sets, 395 pools, 198 processor lists, 1615 templates,
+  89 placed features, 61 loot tables, 94 biome tags, 5 set tags, 472
+  block ids all in 26.3.
+- Build through the slot runner with BUILD_LOCAL unset (forwarded,
+  queue 5/5 running and 9 waiting, so compile steps forwarded per the
+  2026-12-14 queue ruling; `build-villages.log` exit 0 first try):
+  `cargo horizon-mod build` in `content/`, copied to the port root.
+  Final package (0.1.7): `repurposed_structures.hmod`, **3,110,501 B**,
+  sha256 `168a3e06277d1db7a869f13f04fff5e707bd7b668c5ae29185cd3548d8132f1b`,
+  **2538 entries** (re-measured from disk after the pull-back).
+- `cargo horizon-mod check repurposed_structures.hmod` (forwarded,
+  exit 0, `sdk-check-villages.log`) → `repurposed_structures 0.1.7
+  (mod, API 0.2, both)`, `no code: content only, nothing to run`.
+  `fits` (forwarded) answers "doesn't apply" for a content mod (exit 2
+  from the tool, the recorded n/a marker, `sdk-fits-villages.log`).
+- Placement diagnosis, before the harness was trusted: the first
+  villages e2e run failed at arbitrary sites with `Failed to place
+  structure` (`runner-villages.log`); vanilla `minecraft:village_plains`
+  placed at the same site, located-biome sites still failed, and a
+  scratch copy with `horizon:start_checks` stripped placed oak, cherry
+  and badlands at arbitrary sites while unstripped birch (and
+  outpost_oak) still failed (`diag-villages3.log`,
+  `diag-villages4.log`) — the villages' own biome/terrain start checks
+  refuse arbitrary chunks under `/place`. Site-search probes in the
+  seed-20261214 world (`diag-villages5.log` through
+  `diag-villages11.log`) then found one passing chunk per village:
+  oak 485,64; badlands 1988,-1248; birch 896,-544; cherry 1476,1182;
+  dark_forest -2844,-1473; giant_taiga -188,766; jungle 3168,309;
+  bamboo -3585,-1760; mountains -548,-2331 (counted from y=200);
+  crimson 992,1416 and warped 1024,1216 in the Nether. Warped counting
+  notes from the probes: bells count at tp110 after a 60-tick wait
+  (3 bells at radius 48), and a tp above the nether build height
+  unloads and regenerates the placed chunks, so the harness never
+  counts from above the roof.
+- `tools/e2e-villages.sh` through `build-slot.sh run --step e2e`
+  (BUILD_LOCAL unset forwarded attempt; queue 5/5 running, 10 waiting;
+  the runner kept the offscreen legs local under its e2e guard — the
+  scoped-local step, stated here per step, slices 3-7 precedent in
+  form, with the queue state named as above), all three legs in one
+  lease (`runner-villages2.log`), count-agnostic content grep (≥1 mod).
+  No screenshot was taken (offscreen run; proof is the parsed
+  `ctl find-block` deltas):
+  - `e2e-villages-pass.log` — `PASS` + `EXIT:0`: unknown id
+    `village_nope` and the three blocked villages refused in the same
+    run with the exact parsed chat text `There is no structure with
+    type "…"`; all 11 villages answered `Generated structure "…"` at
+    their proven chunks and added bells over their census thresholds
+    (badlands +3 bell ≥2; bamboo, birch, cherry, dark_forest,
+    giant_taiga, jungle, mountains, oak and warped +1 bell ≥1;
+    crimson +2 bell ≥1 in the Nether). Bounded prior legs in the same
+    run: `shipwreck_end` +141 purpur_block (≥129), `pyramid_snowy`
+    +7940 snow_block (≥2606), `igloo_mushroom` +49 red_mushroom_block
+    (≥49).
+  - `e2e-villages-selftest.log` — `SELFTEST=1`: `FAIL: selftest: the
+    village_badlands has no purpur_block, so this assertion fails as
+    designed` + `EXIT:1` (after the same placements).
+  - `e2e-villages-nocontent.log` — `NO_CONTENT=1`: `FAIL: village_oak
+    is not carried: There is no structure with type
+    "repurposed_structures:village_oak"` + `EXIT:1`.
+- `check-e2e-logs.py repurposed_structures --strict`,
+  `verify-sdk-package.py repurposed_structures` and
+  `check-slice.py repurposed_structures --strict`: run fresh after this
+  section; see the slice report
+  `var/migration/slice-repurposed_structures-villages.md` for the
+  recorded exits. No publishing in this slice: the orchestrator appends
+  the 0.1.7 Update record via the publisher.
+
 ## Next slice
 
-Gate the broad villages slice first: 11 villages whose only strict-gate
-extras are the pin-decodable `minecraft:block_ignore` and
-`waterlogging_when_replacing_water_processor` forms (`processor.rs`
-block_ignore arm at the current pin; carry `PROCESSORS` waterlog
-mapping), which needs its own census for the vanilla `minecraft:village/*`
-pool closure (weights, per-template placed counts, signature threshold =
-minimum over elements for a processor-untouched block) before any carry,
-exactly like the shipwreck_end gate. Carry as content (kind stays `mod`)
-only the variants whose closure decodes, and prove a fresh-site
-`/place structure repurposed_structures:<village>` whose parsed
-`ctl find-block` delta meets the census threshold, plus unknown-id
-refusal with exact text, `SELFTEST=1` inversion, `NO_CONTENT=1` control,
-and bounded `shipwreck_end` purpur_block ≥129, `pyramid_snowy` snow_block
-≥2606 and `igloo_mushroom` red_mushroom_block ≥49 prior legs in the same
-run. Re-check `blocked(force_place_mushroom_blocks_processor)` at every
-new pin before other work.
+Gate the temples family first (7 variants in the jar, census rows in
+`gate-nextfamily.log`): per-variant processor closure with file+line
+citations, including whether `spawner_randomizing_processor` can ride
+the pin's `horizon:spawner_mobs` data form (the `horizon-port-pack`
+mapping with the mod's `rs_spawners` lists written in, as
+`docs/modpacks.md` describes for Repurposed Structures) instead of
+being dropped as in the mineshafts. Carry only variants whose closure
+decodes as content (kind stays `mod`; a variant needing a Java
+processor with no data form stays `blocked(<processor>)` with its
+citation), census a processor-untouched signature threshold per carried
+variant (minimum over start-pool elements), and prove a fresh-site
+`/place structure repurposed_structures:<temple>` at a
+start-check-passing chunk (locate the variant's biome, then search
+offsets as in `diag-villages5.log` through `diag-villages11.log` —
+arbitrary chunks are refused by `horizon:start_checks`) whose parsed
+`ctl find-block` delta meets that threshold, plus unknown-id refusal
+with exact text, the three blocked-village refusals still exact,
+`SELFTEST=1` inversion, `NO_CONTENT=1` control, and bounded priors
+`village_oak` bell ≥1, `shipwreck_end` purpur_block ≥129 and
+`pyramid_snowy` snow_block ≥2606 in the same run. Re-check
+`blocked(force_place_mushroom_blocks_processor)` at every new pin
+before other work.
