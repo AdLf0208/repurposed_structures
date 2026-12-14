@@ -1,0 +1,71 @@
+{
+  "processors": [
+    {
+      "rules": [
+        {
+          "output_state": {
+            "id": "minecraft:packed_ice"
+          },
+          "input_predicate": {
+            "block": "minecraft:blue_ice",
+            "probability": 0.02,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        }
+      ],
+      "processor_type": "minecraft:rule"
+    },
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:red_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:packed_ice"
+          }
+        }
+      ],
+      "pillar_processor_list": {
+        "processors": [
+          {
+            "rules": [
+              {
+                "output_state": {
+                  "id": "minecraft:blue_ice"
+                },
+                "input_predicate": {
+                  "block": "minecraft:packed_ice",
+                  "probability": 0.02,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:ice"
+                },
+                "input_predicate": {
+                  "block": "minecraft:packed_ice",
+                  "probability": 0.05,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              }
+            ],
+            "processor_type": "minecraft:rule"
+          }
+        ]
+      }
+    }
+  ]
+}

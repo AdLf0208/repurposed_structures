@@ -439,6 +439,15 @@ def main() -> int:
             return "igloo"
         if short in ("igloo_grassy", "igloo_mangrove"):
             return ""
+        if short in ("pyramid_giant_tree_taiga", "pyramid_icy", "pyramid_snowy"):
+            # Gate-green variants (gate-nextfamily.log): minecraft:rule /
+            # pillar_processor closures only. The other eight pyramid
+            # variants name a Java processor with no pin data form
+            # (spawner_randomizing, noise_replace, tick_blocks, air,
+            # random_replace, force_place_mushroom) and stay blocked.
+            return "pyramid"
+        if short.startswith("pyramid_"):
+            return ""
         if short.startswith("mineshaft_"):
             # `mineshaft_end` is a Java structure type (`min_island_thickness_allowed`
             # and End-specific placement); the other 15 are carryable.
@@ -448,7 +457,7 @@ def main() -> int:
     carried_structures = {
         sid: name for sid, name in wg["structure"].items()
         if family(sid) in {"outpost", "witch", "mineshaft", "ruins_land",
-                            "ruined_portal_end", "ruins_nether", "igloo"}
+                            "ruined_portal_end", "ruins_nether", "igloo", "pyramid"}
     }
     if not carried_structures:
         print("no carried structure found", file=sys.stderr)
@@ -766,8 +775,12 @@ def main() -> int:
     n_igloos = sum(
         family(sid) == "igloo" for sid in carried_structures
     )
+    n_pyramids = sum(
+        family(sid) == "pyramid" for sid in carried_structures
+    )
     print(f"structures {n_structures} (of which mineshafts {n_mineshafts}, "
-          f"ruins/portal {n_ruins}, ruins_nether {n_nether}, igloos {n_igloos})  "
+          f"ruins/portal {n_ruins}, ruins_nether {n_nether}, igloos {n_igloos}, "
+          f"pyramids {n_pyramids})  "
           f"sets {n_sets}  pools {n_pools}  "
           f"processor lists {n_processors}  templates {n_templates}  "
           f"placed features {n_features}  loot tables {n_loot}  tags {n_tags}")

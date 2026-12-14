@@ -1,0 +1,18 @@
+{
+  "processors": [
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:red_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:snow_block"
+          }
+        }
+      ]
+    }
+  ]
+}

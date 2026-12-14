@@ -18,15 +18,17 @@ the target cannot read are rewritten into the game's own data keys
 **Status:** `ported-partial` — slice 1 (the outpost and witch-hut families,
 24 structures), slice 2 (the mineshaft family, 15 carryable structures),
 slice 3 (ruins_land cold/hot/icy/warm plus ruined_portal_end, 5 structures),
-slice 4 (ruins_nether, 1 structure) and slice 5 (igloo_mushroom and
+slice 4 (ruins_nether, 1 structure), slice 5 (igloo_mushroom and
 igloo_stone, 2 structures; igloo_grassy and igloo_mangrove are
-`blocked(force_place_mushroom_blocks_processor)`) are carried; the mod's other
+`blocked(force_place_mushroom_blocks_processor)`) and slice 6 (3 of 11
+pyramids: giant_tree_taiga, icy, snowy; the other eight are blocked by
+named Java processors, see the census below) are carried; the mod's other
 families are listed as gaps below. The package
 is a content `.hmod` and the in-game leg uses the shared unmodded 26.3 game;
 no native pin field exists in the shipped manifest (the root
 `horizon-mod.toml` carries the campaign pin as a port record only, the
 `underground_villages` precedent). Slices 1–2 were built at the retired
-`0a875da`/`1d63e0a` pins; slices 3 (0.1.2), 4 (0.1.3) and 5 (0.1.4) are built, checked
+`0a875da`/`1d63e0a` pins; slices 3 (0.1.2), 4 (0.1.3), 5 (0.1.4) and 6 (0.1.5) are built, checked
 and proven at
 pin **`11cd4438f756aa5ed1fb90802dfde0cf7a9e38be`** with the shared
 `horizon-11cd443` game/ctl pair and the default prepared 26.3 resources
@@ -123,6 +125,58 @@ pin **`11cd4438f756aa5ed1fb90802dfde0cf7a9e38be`** with the shared
 | loot tables | 2 (`chests/igloos/mushroom`, `chests/igloos/stone`; `chests/lucky_pool` already carried) | 36 |
 | biome tags | 3 (`has_structure/igloos/mushroom`, `has_structure/igloos/stone`, new `collections/mushrooms`; giant_taigas/rocky_mountains already carried) | 77 |
 | distinct block ids named (verify palette count) | +28 (298 total), all in 26.3 | 298 |
+
+### Slice 6 adds three pyramids (giant_tree_taiga, icy, snowy)
+
+| Piece | Slice-6 count | Combined total in `content/` |
+|---|---:|---:|
+| structures | 3 (`pyramid_giant_tree_taiga`, `pyramid_icy`, `pyramid_snowy`) | 50 |
+| structure sets | 1 (`pyramids_overworld`, pruned to the 3 carried variants) | 13 |
+| template pools | 6 (body + pit per variant) | 252 |
+| processor lists | 5 (`giant_tree_taiga`, `snowy`, `icy`, `icy_pillar`, `icy_pit`: minecraft:rule / pillar only) | 102 |
+| structure templates (`.nbt`) | 6 (3 bodies, 3 pits), byte-identical | 499 |
+| placed features | 0 | 72 |
+| loot tables | 3 (`chests/pyramids/{giant_tree_taiga,icy,snowy}`) | 39 |
+| biome tags | 3 (`has_structure/pyramids/{giant_tree_taiga,icy,snowy}` + collections closure) | 80 biome tags |
+| distinct block ids named (verify palette count) | +21 (319 total), all in 26.3 | 319 |
+
+Gate first (`gate-nextfamily.log`): full census of the 60 remaining jar
+structures (107 total minus 47 carried) by structure type and processor
+closure, with file+line citations per variant. Strict gate per the brief:
+closure consists only of `minecraft:rule` / `minecraft:capped` /
+`pillar_processor` / `bottom_pillar_processor` forms (pin
+`processor.rs` capped :783, rule :795, pillar :846, bottom_pillar :849),
+structure type in the carry `JIGSAWS` set, decodable predicates and
+handled structure keys only. Villages have no strict-green variant
+(11 are broad-decodable only via `minecraft:block_ignore` +
+`waterlogging_when_replacing_water_processor`, recorded
+NOT-CARRIED(strict-gate extra forms) in the gate log); pyramids are the
+first strict-green family (3 of 11). The other eight pyramids are
+`blocked(spawner_randomizing_processor)` (badlands `pyramids/badlands.json:19`,
+end `pyramids/end.json:4`, nether `pyramids/nether.json:131`),
+`blocked(noise_replace_with_properties_processor)` (dark_forest
+`pyramids/dark_forest.json:4`),
+`blocked(air_processor)` (flower_forest `pyramids/flower_forest_pit.json:52`),
+`blocked(random_replace_with_properties_processor)` (jungle
+`pyramids/jungle_hidden_room.json:264`),
+`blocked(force_place_mushroom_blocks_processor)` (mushroom
+`pyramids/mushroom.json:49`) and
+`blocked(tick_blocks_processor)` (ocean `pyramids/ocean.json:18`).
+`blocked(force_place_mushroom_blocks_processor)` was re-checked at the
+same pin 11cd443: still no pin data form, stands for igloo_grassy /
+igloo_mangrove. `shipwreck_end` is census-GREEN with an empty processor
+closure but deferred (first-family-only; pyramids precede shipwrecks in
+Gaps order). Census thresholds from the single weight-1 body template
+per variant: spruce_wood 2598 (giant_tree_taiga, rule input is
+cobblestone only), packed_ice 1475 (icy, rule input is blue_ice only),
+snow_block 2606 (snowy, pillar only) — each signature block is only
+added to by its pillar processor, never removed. Version 0.1.5 was
+unused (previous package 0.1.4). Changelog 0.1.5: carry
+pyramid_giant_tree_taiga, pyramid_icy and pyramid_snowy as worldgen
+data with their rule and pillar processors, prune the pyramids set to
+the carried variants, and record the other eight pyramids and every
+other remaining variant blocked per processor in the gate census.
+Kind stays `mod` (content-only); no native code was needed.
 
 Gate first (`gate-igloos.log`), per variant: all four igloos are
 `generic_jigsaw_structure` in the jar (`worldgen/structure/igloo_<v>.json:2`).
@@ -256,7 +310,17 @@ subset uses was renamed between 1.21.1 and 26.3 (checked against the prepared
 | igloo_mushroom (1) | tested | `e2e-igloos-pass.log`: fresh-site delta of +49 red_mushroom_block (≥49, exact census minimum over top/top_trapdoor); unknown-id refusal in same run, `SELFTEST=1` and `NO_CONTENT=1` legs exit 1 |
 | igloo_stone (1) | tested | `e2e-igloos-pass.log`: fresh-site delta of +48 cobblestone (≥48, census minimum); bounded `ruins_nether` prior leg +896 chiseled_polished_blackstone (≥32) in same run |
 | igloo_grassy, igloo_mangrove (2) | blocked(`force_place_mushroom_blocks_processor`) | gate-igloos.log: their processor lists name the Java processor with no pin data form (`processor.rs:876` refuses unknown types); in-game both ids refused with exact text in `e2e-igloos-pass.log`; not carried, kind unchanged |
-| villages (14), pyramids (11), temples (7), ancient cities (3), shipwrecks / cities / fortress / bastion / strongholds (15) | not ported | need Java processors with no data form (`noise_replace_with_properties`, `structure_surface`, `tick_blocks`, `flood_with_water`, …) or Java structure types; re-gate per family per variant before any carry |
+| pyramid_giant_tree_taiga (1) | tested | `e2e-pyramids-pass.log`: fresh-site delta of +9916 spruce_wood (≥2598 exact body census, pillar adds more); unknown-id refusal in same run, `SELFTEST=1` and `NO_CONTENT=1` legs exit 1 |
+| pyramid_icy (1) | tested | `e2e-pyramids-pass.log`: fresh-site delta of +7487 packed_ice (≥1475 exact body census) |
+| pyramid_snowy (1) | tested | `e2e-pyramids-pass.log`: fresh-site delta of +7940 snow_block (≥2606 exact body census); bounded `igloo_mushroom` +49 (≥49) and `ruins_nether` +405 (≥32) prior legs in same run |
+| pyramid_badlands, pyramid_end, pyramid_nether (3) | blocked(`spawner_randomizing_processor`) | gate-nextfamily.log: pyramids/badlands.json:19, pyramids/end.json:4, pyramids/nether.json:131; all eight blocked pyramid ids refused with exact text in `e2e-pyramids-pass.log`; not carried, kind unchanged |
+| pyramid_dark_forest (1) | blocked(`noise_replace_with_properties_processor`) | gate-nextfamily.log: pyramids/dark_forest.json:4 (also tick_blocks_processor :26) |
+| pyramid_flower_forest (1) | blocked(`air_processor`) | gate-nextfamily.log: pyramids/flower_forest_pit.json:52 |
+| pyramid_jungle (1) | blocked(`random_replace_with_properties_processor`) | gate-nextfamily.log: pyramids/jungle_hidden_room.json:264 (also structure_void_processor :267) |
+| pyramid_mushroom (1) | blocked(`force_place_mushroom_blocks_processor`) | gate-nextfamily.log: pyramids/mushroom.json:49 |
+| pyramid_ocean (1) | blocked(`tick_blocks_processor`) | gate-nextfamily.log: pyramids/ocean.json:18 |
+| villages (14), temples (7), ancient cities (3), city_overworld (1), fortress_jungle (1), bastion_underground (1), stronghold_nether (1) | not ported | per-variant verdicts in gate-nextfamily.log census table: Java processors with no data form (`noise_replace_with_properties`, `structure_surface`, `tick_blocks`, `flood_with_water`, `end_gateway`, `coral_alive_dead`, convex-list items, …) or, for 11 villages, only strict-gate extra forms (`minecraft:block_ignore`, `waterlogging_when_replacing_water_processor`) that a later broad slice can carry; re-gate per family per variant before any carry |
+| shipwreck_end (1) | not ported (green-deferred) | gate-nextfamily.log: generic_jigsaw_structure with empty processor closure, 18 templates in 1 pool — decodable but not carried this slice (first-family-only); shipwreck_crimson / shipwreck_nether_bricks / shipwreck_warped blocked(`shipwreck_nether_structure`), city_nether blocked(`city_nether_structure`), stronghold_end blocked(`stronghold_end`) |
 | `decor/*` placed features (10) + ruins feature elements (4) | not ported (elements) | mod Java configured-feature types (`decor/*`, and the ruins' `decor/icy_ruins_powder_snow` whose configured type is `repurposed_structures:structure_powder_snow`); the ruins' `dense_tall_grass`/`dense_large_fern` point at vanilla `minecraft:random_patch` configured features the carry does not write, so those pool elements place nothing (same shape as the End shulker gap); `dense_dead_bush` points at the vanilla configured feature and can work |
 | `structure_void_processor` (69), `spawner_randomizing_processor` (15) | not ported | Java processors with no data form; dropped by the carry and recorded |
 | advancements, `structure_map_trades`, `loot_modifiers`, `rs_spawners`, `structure` tags, `rs_pieces_spawn_counts` | not ported | read by the mod's Java code; neither carried family references them |
@@ -290,6 +354,13 @@ stay in the logs (see Verification).
    only `minecraft:rule` plus pillar processors, 2 pools, 5 templates), was
    carried in slice 4 — its `ledge_spot_offset` gated green as
    `horizon:piece_limited.ledge_offset_y` (see slice 4 above).
+   Slice 6 (pyramids) re-measured the whole remainder per variant
+   (`gate-nextfamily.log`): 3 of 11 pyramids are strict rule/pillar-only
+   and carried; the other eight and every other remaining variant carry
+   the blocked/not-carried verdict cited there, including 11 villages
+   whose only strict-gate extras are the pin-decodable
+   `minecraft:block_ignore` and
+   `waterlogging_when_replacing_water_processor` forms.
    Two gaps inside the carried mineshafts are recorded too:
    `structure_void_processor` (69) and `spawner_randomizing_processor` (15)
    have no data form and are dropped; the ten `decor/*` placed features are
@@ -627,25 +698,98 @@ uses the pin's shared game and control binaries: `env CTL=… GAME=… tools/e2e
   exits. No publishing in this slice: the orchestrator appends the 0.1.4
   Update record via the publisher.
 
+### Slice 6 verification (pyramids, pin 11cd443)
+
+- Gate log `gate-nextfamily.log`: census of all 60 remaining structures
+  by structure type, processor closure (pools, templates, nested pillar
+  lists), predicates and structure keys, with file+line citations;
+  strict rule/capped/pillar gate defined from pin `processor.rs`
+  (capped :783, rule :795, pillar :846); pyramids named first
+  strict-green family (giant_tree_taiga, icy, snowy), every other
+  variant blocked/not-carried per processor; thresholds pinned from
+  the body templates (spruce_wood 2598, packed_ice 1475, snow_block
+  2606); `blocked(force_place_mushroom_blocks_processor)` re-checked at
+  the same pin and stands. Slot status first: no orphan
+  `repurposed_structures` lease. Version 0.1.5 verified unused.
+- TDD red first: `tools/verify.py` extended to require the 3 pyramid
+  structures and refuse the 8 blocked variants; against the 0.1.4 tree
+  it failed for exactly that reason (`verify-pyramids-red.log`, EXIT:1).
+  Then `tools/carry.py` extended (pyramid family, green variants only).
+- `tools/carry.py --check` → `carry --check: content/ matches the jar`
+  (exit 0, `carry-pyramids-check.log`): 50 structures (of which pyramids
+  3), 13 sets, 252 pools, 102 processor lists, 499 templates, 72 placed
+  features, 39 loot tables, 83 tags.
+- `tools/verify.py --resources <prepared 26.3>` → `PASS: every reference
+  resolves and every shape is 26.3` (exit 0, `verify-pyramids.log`): 50
+  structures, 13 sets, 252 pools, 102 processor lists, 499 templates, 72
+  placed features, 39 loot tables, 80 biome tags, 3 set tags, 319 block
+  ids all in 26.3.
+- Build through the slot runner with BUILD_LOCAL unset (forwarded; exit 0
+  first try, `build-pyramids.log`): `cargo horizon-mod build` in
+  `content/`, copied to the port root. Final package (0.1.5):
+  `repurposed_structures.hmod`, **1,295,821 B**, sha256
+  `b4ec7386d957a80815036765de30b94a81102329c3d1f641b95cb617e63cd0e1`,
+  **1113 entries**.
+- `cargo horizon-mod check repurposed_structures.hmod` (forwarded, exit 0)
+  → `repurposed_structures 0.1.5 (mod, API 0.2, both)`, `no code: content
+  only, nothing to run` (`sdk-check-pyramids.log`). `fits` answers
+  "doesn't apply" for a content mod (exit 2 from the tool, the recorded
+  content-only n/a marker, `sdk-fits-pyramids.log`).
+- `tools/e2e-pyramids.sh` through `build-slot.sh run --step e2e` on the
+  shared `horizon-11cd443` pair, BUILD_LOCAL unset, all three legs in one
+  lease (`runner-pyramids.log`); the runner took a local slot under its
+  offscreen guard for this e2e step (build/check/fits forwarded remote;
+  e2e is the scoped-local step, as in slices 3-5). Blocking to the last
+  `EXIT:` line. The harness grep is count-agnostic (>=1 mod, igloos
+  lesson). No screenshot was taken (offscreen headless run; proof is the
+  parsed `ctl find-block` deltas):
+  - `e2e-pyramids-pass.log` — `PASS` + `EXIT:0`: unknown id
+    `pyramid_nope` and all eight blocked pyramid variants refused in the
+    same run with the exact parsed chat text
+    `There is no structure with type "…"`; `pyramid_giant_tree_taiga`
+    added **+9916 spruce_wood** (≥2598), `pyramid_icy` **+7487
+    packed_ice** (≥1475), `pyramid_snowy` **+7940 snow_block** (≥2606),
+    each answering `Generated structure "…"` at a fresh site (attempt 0).
+    Bounded prior legs in the same run: `igloo_mushroom` +49
+    red_mushroom_block (≥49) and `ruins_nether` +405
+    chiseled_polished_blackstone (≥32).
+  - `e2e-pyramids-selftest.log` — `SELFTEST=1`: `FAIL: selftest: the
+    pyramid_giant_tree_taiga has no purpur block, so this assertion
+    fails as designed` + `EXIT:1` (after the same placements).
+  - `e2e-pyramids-nocontent.log` — `NO_CONTENT=1`: `FAIL:
+    pyramid_giant_tree_taiga is not carried: There is no structure
+    with type "repurposed_structures:pyramid_giant_tree_taiga"` +
+    `EXIT:1`.
+- `check-e2e-logs.py repurposed_structures --strict` →
+  `logs=22 ok=22 missing-exit=0 bad-exit=0` (exit 0);
+  `verify-sdk-package.py repurposed_structures` → `1/1 package(s)
+  verified` (exit 0, `sdk-gate-pyramids.log`); `check-slice.py
+  repurposed_structures --strict` run fresh after this section; see the
+  slice report `var/migration/slice-repurposed_structures-nextfamily.md`
+  for the recorded exits. No publishing in this slice: the orchestrator
+  appends the 0.1.5 Update record via the publisher.
+
 ## Next slice
 
-Gate the next Gaps family first, per variant, from `processors` census
-with file+line citations (villages, pyramids, temples, ancient cities,
-shipwrecks/cities/fortress/bastion/strongholds in Gaps item 1): whichever
-variants sit only on pin-decodable processor forms (`minecraft:rule`,
-`minecraft:capped`, `horizon:pillar`/`bottom_pillar`/`waterlog` and the
-other `processor.rs` arms) carry exactly as igloos/ruins did at the data
-tier (content carry, kind stays `mod`); any variant naming a Java
-processor with no pin data form is recorded
-`blocked(<processor>)` for that variant only and not carried. In-game
-proof shape from the gate census: `/place structure
-repurposed_structures:<variant>` at a fresh site must add the census
-minimum of its signature block as a parsed `ctl find-block` before/after
-delta ≥ the gate-pinned threshold, plus the unknown-id refusal with
-exact text, `SELFTEST=1` inversion, `NO_CONTENT=1` control, and one
-bounded prior leg (an `igloo_mushroom` red_mushroom_block ≥49 placement)
-in the same run. Re-check `blocked(force_place_mushroom_blocks_processor)`
-at every new pin before other work: a pin delta adding a force-place
-data form is exactly the missing piece for `igloo_grassy`/`igloo_mangrove`.
-The icy ruins' powder-snow feature gap from slice 3 stays a recorded gap
-unless re-gated with citations in that slice.
+Gate `shipwreck_end` first (the one GREEN-deferred row in
+`gate-nextfamily.log`: `generic_jigsaw_structure`
+`shipwrecks/end.json:2`, empty processor closure, 18 templates in the
+single `shipwrecks/end` pool): census the pool element weights and
+per-template placed-block counts to pin a signature threshold (minimum
+over the pool elements for a block no processor touches, since there
+are none), carry it as content exactly like slices 3-6 (kind stays
+`mod`), and prove a fresh-site `/place structure
+repurposed_structures:shipwreck_end` whose parsed `ctl find-block`
+delta meets that threshold, plus the unknown-id refusal with exact
+text, `SELFTEST=1` inversion, `NO_CONTENT=1` control, and bounded
+`pyramid_snowy` snow_block ≥2606 and `igloo_mushroom`
+red_mushroom_block ≥49 prior legs in the same run. If that gate fails
+for a template/pool reason, the next gate is the broad villages slice:
+11 villages whose only strict-gate extras are the pin-decodable
+`minecraft:block_ignore` and
+`waterlogging_when_replacing_water_processor` forms
+(`processor.rs` block_ignore arm; carry `PROCESSORS` waterlog mapping),
+which needs its own census for the vanilla `minecraft:village/*` pool
+closure before any carry. Re-check
+`blocked(force_place_mushroom_blocks_processor)` at every new pin
+before other work.

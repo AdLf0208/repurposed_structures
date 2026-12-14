@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "repurposed_structures:pyramid_snowy",
+      "weight": 1
+    },
+    {
+      "structure": "repurposed_structures:pyramid_icy",
+      "weight": 1
+    },
+    {
+      "structure": "repurposed_structures:pyramid_giant_tree_taiga",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1755529804,
+    "spacing": 52,
+    "separation": 29
+  }
+}
