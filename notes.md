@@ -41,7 +41,9 @@ bytes with the shared `horizon-7ec3f5b` game/ctl pair before carrying
 shipwreck_end as 0.1.6 at that pin. Slice 8 (0.1.7, same pin) carries
 the 11 broad-decodable villages after a fresh `minecraft:village/*`
 pool-closure census; village_mushroom, village_ocean and village_swamp
-stay blocked by their Java processors.
+stay blocked by their Java processors. Slice 9 (0.1.8, same pin) carries
+6 temples (the five `temple_nether_*` and `temple_taiga`);
+`temple_ocean` stays `blocked(structure_surface_processor)`.
 
 ## Licence — read from the artefact, rank 1 (copyleft)
 
@@ -177,6 +179,20 @@ stay blocked by their Java processors.
 | biome tags | 13 (`has_structure/villages/*` + collections closure) | 94 biome tags, 5 set tags |
 | distinct block ids named (verify palette count) | +152 (472 total), all in 26.3 | 472 |
 
+### Slice 9 adds the 6 decodable temples
+
+| Piece | Slice-9 count | Combined total in `content/` |
+|---|---:|---:|
+| structures | 6 (`temple_nether_basalt`, `temple_nether_crimson`, `temple_nether_soul`, `temple_nether_warped`, `temple_nether_wasteland`, `temple_taiga`) | 68 |
+| structure sets | 2 (`temples_nether`, `temples_overworld` pruned to `temple_taiga`) | 18 |
+| template pools | 6 (one per temple) | 401 |
+| processor lists | 6 (`temples/*_randomizer`: minecraft:rule plus the mapped spawner form, and taiga's mapped structure void) | 204 |
+| structure templates (`.nbt`) | 6 (one per temple), byte-identical | 1621 |
+| placed features | 0 | 89 |
+| loot tables | 14 | 75 |
+| biome tags | 7 (`has_structure/temples/*` + collections closure) | 101 biome tags, 5 set tags |
+| distinct block ids named (verify palette count) | +13 (485 total), all in 26.3 | 485 |
+
 Recut first: the root port-record manifest now names pin
 `7ec3f5b46c2cd06bff377e8080bffef3e7edff19` (the shipped content manifest
 carries no pin field, kind `mod` with no `[native]` section, so the re-cut
@@ -260,6 +276,39 @@ and waterlogging processors; the vanilla village common pools they
 attach to stay game-provided), prune the villages_overworld set to the
 carried variants, and record village_mushroom, village_ocean and
 village_swamp blocked by their Java processors.
+
+Gate first (`gate-temples.log`, raw dump `gate-temples-census-raw.log`):
+all 7 temples are single-pool, single-template jigsaws. The five nether
+temples close over `minecraft:rule` plus
+`spawner_randomizing_processor` whose only field is
+`rs_spawner_resourcelocation`, and each named `rs_spawners/temples/*.json`
+exists in the jar with one nonzero mob (basalt magma_cube, crimson zoglin,
+soul skeleton, warped strider, wasteland zombified_piglin). That processor
+RIDES the pin form: `horizon-port-pack` `processors.rs:351-361` maps it to
+`horizon:spawner_mobs` with the `rs_spawners` list written in (parse
+`:82-90`, fields/light `:553-605`; `docs/modpacks.md:638-643`), and the game
+decodes it (`processor.rs:814`). Ours writes exactly that form in the five
+nether lists (verified mob-for-mob in `verify.py`); the mineshaft lists
+keep their recorded drops, so the forms are scoped to `temples/*` lists.
+`temple_taiga` closes over `structure_void_processor` only, which rides
+`minecraft:block_ignore` over `structure_void` (pin `processors.rs:332-334`,
+game decode `processor.rs:753`; its template places 0 voids, so the mapped
+processor is a no-op there). `temple_ocean` stays
+`blocked(structure_surface_processor)` (`temples/ocean_randomizer.json:4`;
+also `noise_replace_with_properties_processor` at `:146`, `:154`, `:162`,
+`:170` - zero pin hits for either name). Signature thresholds (minimum over
+the sole start element, processor-untouched): basalt blackstone_stairs ≥39
+(lava ≥62 is terrain-ubiquitous in basalt_deltas), crimson
+stripped_crimson_stem ≥48, soul gray_terracotta ≥25, warped
+stripped_warped_stem ≥46, wasteland nether_brick_stairs ≥24, taiga
+spruce_wood ≥971. Kind stays `mod`. Version 0.1.8 was unused (previous
+package 0.1.7). Changelog 0.1.8: carry the five nether temples with their
+rule processors and spawner_randomizing_processor written in as
+horizon:spawner_mobs (rs_spawners lists inlined), and temple_taiga with its
+structure_void_processor as minecraft:block_ignore; temple_ocean stays
+blocked(structure_surface_processor). One pin gap rides along: the temple
+spawner block entities are lost at placement (gap 8 below), so the carried
+spawners place as empty blocks at this pin even though the lists decode.
 
 Placement needs the villages' own start checks to pass, which is a
 harness fact, not a carry defect: `/place structure` at an arbitrary
@@ -428,7 +477,9 @@ jigsaw block's target pool resolves, every block id exists in 26.3, and no
 | capped delegate `append_loot` archaeology tables | carried as loot tables so the suspicious gravel/sand the delegate creates brushes non-empty | 4 (`archaeology/ruins_land_*`) |
 | `ledge_spot_offset: -1` (ruins_nether, slice 4; the jar's only ledge key) | `horizon:piece_limited.ledge_offset_y: -1` (the pin's ledge data form; `land_search_direction: LOWEST_LAND` rides along as `land_search`) | 1 |
 | `minecraft:chain` palette entry in templates `ruins/nether/large_1..3` (slice 4) | `minecraft:iron_chain` (26.3 id), spliced in the NBT string with its length prefix; every other template byte unchanged | 3 templates |
-| `structure_void_processor`, `spawner_randomizing_processor` | **dropped** (Java-only; no data form) — recorded gaps, not defects | 69 and 15 |
+| `structure_void_processor`, `spawner_randomizing_processor` | **dropped in the mineshaft lists** (recorded gaps, slices 1-2); in the temples lists only (slice 9) they ride the pin forms in the next two rows | 69 and 15 dropped |
+| `repurposed_structures:spawner_randomizing_processor` (temples lists, slice 9) | `horizon:spawner_mobs` with the mod's `rs_spawners/<path>` mob list written in ({entity:{id}, weight} per mob, weight-0 removed; the processor's integer fields and light ranges copied as the pin does, `processors.rs:351-361,553-605`) | 5 |
+| `repurposed_structures:structure_void_processor` (temples/taiga_randomizer only, slice 9) | `minecraft:block_ignore` with `blocks: ["minecraft:structure_void"]` (pin `processors.rs:332-334`) | 1 |
 
 Templates are copied **byte-identical**: 26.3's template reader accepts both
 `Name`/`Properties` and `id`/`properties`, and none of the 219 block ids the
@@ -464,12 +515,15 @@ subset uses was renamed between 1.21.1 and 26.3 (checked against the prepared
 | village_mushroom (1) | blocked(`force_place_mushroom_blocks_processor`) | gate-villages.log: `villages/mushroom/general_randomizer.json:143`; id refused with exact text in `e2e-villages-pass.log`; not carried, kind unchanged |
 | village_ocean (1) | blocked(`noise_replace_with_properties_processor`) | gate-villages.log: `villages/ocean/crop_randomizer.json:4` (also coral_alive_dead :203, super_gravity `path_randomizer.json:47`, structure_void :200, and the Java-only `legacy_ocean_bottom_single_pool_element` element type); id refused in same run |
 | village_swamp (1) | blocked(`structure_void_processor`) | gate-villages.log: `villages/swamp/zombify.json:415` (also post_process_list_processor `path_randomizer.json:210`); id refused in same run |
-| temples (7), ancient cities (3), city_overworld (1), fortress_jungle (1), bastion_underground (1), stronghold_nether (1) | not ported | per-variant verdicts in gate-nextfamily.log census table: Java processors with no data form (`noise_replace_with_properties`, `structure_surface`, `tick_blocks`, `flood_with_water`, `end_gateway`, `coral_alive_dead`, convex-list items, …); re-gate per family per variant before any carry |
+| temple_nether_basalt, temple_nether_crimson, temple_nether_soul, temple_nether_warped, temple_nether_wasteland (5) | tested | `e2e-temples-pass.log`: each answered `Generated structure "…"` in its own nether biome at a proven chunk and added its census signature (basalt +39 blackstone_stairs ≥39, crimson +48 stripped_crimson_stem ≥48, soul +25 gray_terracotta ≥25, warped +46 stripped_warped_stem ≥46, wasteland +24 nether_brick_stairs ≥24); unknown-id refusal in the same run, `SELFTEST=1` and `NO_CONTENT=1` legs exit 1; bounded `village_oak` +1 bell (≥1), `shipwreck_end` +141 purpur_block (≥129) and `pyramid_snowy` +7940 snow_block (≥2606) prior legs in the same run. Their spawner block entities are lost at placement by a pin bug (gap 8), so the spawners place empty at this pin; the processor lists themselves decode as written (the structures generate with exact signatures) |
+| temple_taiga (1) | tested | `e2e-temples-pass.log`: fresh-site delta of +971 spruce_wood (≥971, exact census count) in the taiga; its structure-void list rides `minecraft:block_ignore` |
+| temple_ocean (1) | blocked(`structure_surface_processor`) | gate-temples.log: `temples/ocean_randomizer.json:4` (also `noise_replace_with_properties_processor` at `:146`); id refused with exact text in `e2e-temples-pass.log`; not carried, kind unchanged |
+| ancient cities (3), city_overworld (1), fortress_jungle (1), bastion_underground (1), stronghold_nether (1) | not ported | per-variant verdicts in gate-nextfamily.log census table: Java processors with no data form (`noise_replace_with_properties`, `structure_surface`, `tick_blocks`, `flood_with_water`, `end_gateway`, `coral_alive_dead`, convex-list items, …); re-gate per family per variant before any carry |
 | shipwreck_end (1) | tested | `e2e-shipwreckend-pass.log`: fresh-site delta of +141 purpur_block (≥129, census minimum over the 18 weight-1 templates); unknown-id and the three blocked shipwreck ids refused with exact text in the same run, `SELFTEST=1` and `NO_CONTENT=1` legs exit 1; bounded `pyramid_snowy` +7940 snow_block (≥2606), `igloo_mushroom` +49 (≥49) and `ruins_nether` +405 (≥32) prior legs in same run. Recut re-proof at pin 7ec3f5b first (`e2e-recut-pass.log`) |
 | shipwreck_crimson, shipwreck_nether_bricks, shipwreck_warped (3) | blocked(`shipwreck_nether_structure`) | gate-nextfamily.log and gate-shipwreckend.log: Java structure type, no data form; all three ids refused with exact text in `e2e-shipwreckend-pass.log`; not carried, kind unchanged. city_nether blocked(`city_nether_structure`), stronghold_end blocked(`stronghold_end`) |
 | `decor/*` placed features (10) + ruins feature elements (4) | not ported (elements) | mod Java configured-feature types (`decor/*`, and the ruins' `decor/icy_ruins_powder_snow` whose configured type is `repurposed_structures:structure_powder_snow`); the ruins' `dense_tall_grass`/`dense_large_fern` point at vanilla `minecraft:random_patch` configured features the carry does not write, so those pool elements place nothing (same shape as the End shulker gap); `dense_dead_bush` points at the vanilla configured feature and can work |
-| `structure_void_processor` (69), `spawner_randomizing_processor` (15) | not ported | Java processors with no data form; dropped by the carry and recorded |
-| advancements, `structure_map_trades`, `loot_modifiers`, `rs_spawners`, `structure` tags, `rs_pieces_spawn_counts` | not ported | read by the mod's Java code; neither carried family references them |
+| `structure_void_processor` (69 in mineshaft lists), `spawner_randomizing_processor` (15 in mineshaft lists) | not ported (mineshaft lists) | pin data forms exist and the temples lists ride them (slice 9, rows above); the mineshaft lists keep the recorded drops from slices 1-2 - widening the forms to them is a separate slice. The temple spawners' block entities are lost at placement by the pin bug in gap 8 |
+| advancements, `structure_map_trades`, `loot_modifiers`, `structure` tags, `rs_pieces_spawn_counts` | not ported | read by the mod's Java code; neither carried family references them. The temples' `rs_spawners` lists ARE carried, written into `horizon:spawner_mobs` (slice 9); other families' lists stay uncarried with their processors |
 
 Every in-game assertion is fail-capable: the unmodded control (`EXIT:1`) and
 the `SELFTEST=1` leg (`EXIT:1`) invert the same reads, and their verdict lines
@@ -482,7 +536,7 @@ stay in the logs (see Verification).
    Mineshafts (15 of 16) were carried in slice 2; `mineshaft_end` is a Java End
    type and stays `not ported`. Ruins_land and ruined_portal_end were carried
    in slice 3 (vanilla `rule`/`capped` processors only, gate-green).
-   Villages, pyramids, temples, ancient cities, the other igloos, shipwrecks, cities,
+   Villages, pyramids, ancient cities, the other igloos, shipwrecks, cities,
    the jungle fortress, the underground bastion and the strongholds each need
    at least one Java processor with no data form (`noise_replace_with_properties`,
    `structure_surface`, `tick_blocks`, `force_place_mushroom_blocks`,
@@ -520,10 +574,21 @@ decor shape: placed features pointing at vanilla configured
 features work from the carried placed-feature files, while the
 RS-configured ones (`azalea_bees_05`/`cherry_bees_05` trees,
 `lily_of_the_valley`, `pile_cobblestone`) are not carried and place
-nothing.
+nothing. Slice 9 (temples, 0.1.8) carried 6 of 7 temples after the
+fresh census in `gate-temples.log`: the five nether temples ride
+`horizon:spawner_mobs` with their `rs_spawners` lists written in and
+`temple_taiga` rides `minecraft:block_ignore` for its structure void;
+`temple_ocean` stays `blocked(structure_surface_processor)`. Unlike
+the villages, the temples carry no `horizon:start_checks`, so located
+biome chunks place at attempt 0 (`diag-temples.log`,
+`diag-temples2.log`); only the basalt site needed one 256 offset
+because some chunks' counted delta is 0 (the piece lands past the
+count radius there).
 Two gaps inside the carried mineshafts are recorded too:
    `structure_void_processor` (69) and `spawner_randomizing_processor` (15)
-   have no data form and are dropped; the ten `decor/*` placed features are
+   are dropped in the mineshaft lists (the pin forms exist and the temples
+   lists ride them since slice 9; widening them to the mineshafts is a
+   separate slice); the ten `decor/*` placed features are
    mod Java configured features, so their jigsaw feature elements place
    nothing (the rails, planks and fences do place). The ruins' feature
    elements have the same shape (see the parity table): the icy powder-snow
@@ -553,11 +618,26 @@ Two gaps inside the carried mineshafts are recorded too:
 6. **No `horizon:piece_limited.pieces`.** The outpost and witch-hut families
    ship no `rs_pieces_spawn_counts` file, so the piece caps list is empty (the
    mod has none for them either).
-7. **Advancements, `structure_map_trades`, `loot_modifiers`, `rs_spawners`,
+7. **Advancements, `structure_map_trades`, `loot_modifiers`,
    `structure` tags (`explorer_maps`)** are read by the mod's Java code and are
    not used by these two families; the End outpost's shulker box names
    `repurposed_structures:explorer_maps/ancient_city_end`, which the mod builds
-   in code, so that one chest entry is empty.
+   in code, so that one chest entry is empty. (The temples' `rs_spawners`
+   lists are carried since slice 9, written into `horizon:spawner_mobs`.)
+8. **Temple spawner block entities are lost at placement (pin bug).** The
+   carried nether temples' `horizon:spawner_mobs` lists decode and the
+   structures generate with exact signature deltas, and each template's
+   spawner block places - but `data get block` on the placed basalt temple
+   spawner answers "The target block is not a block entity"
+   (`diag-temples5.log`, where the two natural fortress spawners in the
+   same chunk read back full `mob_spawner` data). Root cause at the pin:
+   `SpawnerMobs::nbt()` writes the seven fields, `SpawnPotentials` and
+   `SpawnData` but no `id` (`processor.rs:656-676`), and
+   `decode_block_entity` returns None without an `id` (`save.rs:1179`), so
+   `load_block_entity` inserts nothing. The temple spawners therefore
+   place as empty blocks and spawn nothing at this pin; no content-side
+   form can repair it (the decoder reads only `mobs`/fields/`replacement`).
+   Worth an upstream report; the structures themselves are unaffected.
 
 ## Upstream defects fixed
 
@@ -1103,27 +1183,126 @@ uses the pin's shared game and control binaries: `env CTL=… GAME=… tools/e2e
   recorded exits. No publishing in this slice: the orchestrator appends
   the 0.1.7 Update record via the publisher.
 
+### Slice 9 verification (temples, pin 7ec3f5b)
+
+- Slot status first (resumed session): 1/5 running, 0 waiting, no orphan
+  `repurposed_structures` lease (the pre-stop diag waiter died with the
+  stop; adoption recorded in `STOPPED.md`). The slice was stopped by owner
+  order mid-diag on 2026-12-14 and resumed under the capacity-tier ruling;
+  gate/carry/build/check/fits evidence below the stop line is the pre-stop
+  run, re-measured identical after resume (`carry-temples-check2.log`,
+  `verify-temples2.log`).
+- Gate census FIRST (`gate-temples.log`, raw dump
+  `gate-temples-census-raw.log`): `force_place` row re-measured standing
+  (`processor.rs` byte-identical `11cd443`..`7ec3f5b`, sha256 `45b813a9…`,
+  decode `:751-876`); per-variant closures with file+line; the
+  spawner-randomizing verdict per variant (rides `horizon:spawner_mobs`
+  with `rs_spawners` written in for the five nether temples, n/a for
+  taiga/ocean); taiga's structure void rides `minecraft:block_ignore`;
+  ocean `blocked(structure_surface_processor)`; thresholds as in the
+  census paragraph above. Package re-measured 0.1.7 (3,110,501 B,
+  `168a3e06…`); 0.1.8 verified unused.
+- TDD red first: `verify.py` extended (require the 6 temples, refuse
+  temple_ocean, require the written-in spawner mobs and taiga's
+  block_ignore); against the 0.1.7 tree it failed for exactly that reason
+  (`verify-temples-red.log`, EXIT:1). Then `carry.py` extended (temple
+  family; spawner + structure-void forms scoped to `temples/*` lists).
+  Verify then caught its own checker gap — spawner mob entity ids flagged
+  as unknown blocks — fixed in `verify.py` to skip `entity` compounds,
+  not in the content.
+- `carry.py --check` → `carry --check: content/ matches the jar`
+  (exit 0, `carry-temples-check.log`): 68 structures (of which temples 6),
+  18 sets, 401 pools, 204 processor lists, 1621 templates, 89 placed
+  features, 75 loot tables, 106 tags.
+- `verify.py --resources <prepared 26.3>` → `PASS: every reference
+  resolves and every shape is 26.3` (exit 0, `verify-temples.log`): 68
+  structures, 485 block ids all in 26.3.
+- Build through the slot runner with BUILD_LOCAL unset (forwarded,
+  `build-temples.log` exit 0): `cargo horizon-mod build` in `content/`,
+  copied to the port root. Final package (0.1.8): `repurposed_structures.hmod`,
+  **3,166,280 B**, sha256
+  `668716b186cae09c081df41f37d33702b7214a482828047d25bf6695ac384175`,
+  **2585 entries** (re-measured from disk after the pull-back and again
+  after resume; identical).
+- `cargo horizon-mod check repurposed_structures.hmod` (forwarded,
+  exit 0, `sdk-check-temples.log`) → `repurposed_structures 0.1.8 (mod, API
+  0.2, both)`, `no code: content only, nothing to run`. `fits` (forwarded)
+  answers "doesn't apply" for a content mod (exit 2, the recorded n/a
+  marker, `sdk-fits-temples.log`).
+- Site-search probes in the seed-20261214 world (`diag-temples.log`,
+  `diag-temples2.log`): locate-biome bases basalt_deltas [-96,160],
+  crimson_forest [-288,-512], soul_sand_valley [-480,-1344], warped_forest
+  [-320,-1824], nether_wastes [-448,-2464], taiga [192,160]. First
+  census-meeting chunks: basalt -352,160 (+39 blackstone_stairs; the base
+  chunk and two others counted 0 - the piece lands past the count radius
+  there, recorded in `diag-temples.log`), crimson -32,-512 (+48), soul
+  -480,-1344 (+25), warped -320,-1824 (+46), wasteland -192,-2464 (+24),
+  taiga 192,160 (+971 spruce_wood, before=0). The temples carry no
+  `horizon:start_checks`, so located chunks place at attempt 0.
+- Spawner probe (`diag-temples5.log`): at the basalt site the placed
+  spawner block (-354,63,163) answers `data get block` with "The target
+  block is not a block entity" while the two natural fortress spawners in
+  the same chunks read back full `mob_spawner` data (SpawnData blaze).
+  Root cause at the pin: `SpawnerMobs::nbt()` writes no `id`
+  (`processor.rs:656-676`) and `decode_block_entity` requires one
+  (`save.rs:1179`), so `load_block_entity` inserts nothing. Recorded as
+  gap 8; the signature deltas are the assertions, and the final harness
+  dumps the same readback as a diagnostic line.
+- `tools/e2e-temples.sh` through `build-slot.sh run --step e2e`
+  (BUILD_LOCAL unset forwarded attempt; queue 4/5 running, 0 waiting at
+  launch; the runner kept the offscreen legs local under its e2e guard —
+  the scoped-local step, slices 3-8 precedent), all three legs in one
+  lease (`runner-temples.log`), count-agnostic content grep (≥1 mod).
+  No screenshot was taken (offscreen run; proof is the parsed
+  `ctl find-block` deltas):
+  - `e2e-temples-pass.log` — `PASS` + `EXIT:0`: unknown `temple_nope`,
+    blocked `temple_ocean` and the three blocked villages refused in the
+    same run with the exact parsed chat text `There is no structure with
+    type "…"`; all 6 temples answered `Generated structure "…"` at their
+    proven chunks at attempt 0 and added exactly their census thresholds
+    (taiga +971 spruce_wood ≥971; basalt +39 blackstone_stairs ≥39;
+    crimson +48 stripped_crimson_stem ≥48; soul +25 gray_terracotta ≥25;
+    warped +46 stripped_warped_stem ≥46; wasteland +24
+    nether_brick_stairs ≥24). Bounded prior legs in the same run:
+    `village_oak` +1 bell (≥1), `shipwreck_end` +141 purpur_block (≥129),
+    `pyramid_snowy` +7940 snow_block (≥2606). The basalt spawner dump
+    line reads "The target block is not a block entity" (gap 8).
+  - `e2e-temples-selftest.log` — `SELFTEST=1`: `FAIL: selftest: the
+    temple_taiga has no purpur_block, so this assertion fails as
+    designed` + `EXIT:1` (after the same placements).
+  - `e2e-temples-nocontent.log` — `NO_CONTENT=1`: `FAIL: temple_taiga is
+    not carried: There is no structure with type
+    "repurposed_structures:temple_taiga"` + `EXIT:1`.
+- `check-e2e-logs.py repurposed_structures --strict`,
+  `verify-sdk-package.py repurposed_structures` and
+  `check-slice.py repurposed_structures --strict`: run fresh after this
+  section; see the slice report
+  `var/migration/slice-repurposed_structures-temples.md` for the
+  recorded exits. No publishing in this slice: the orchestrator appends
+  the 0.1.8 Update record via the publisher.
+
 ## Next slice
 
-Gate the temples family first (7 variants in the jar, census rows in
-`gate-nextfamily.log`): per-variant processor closure with file+line
-citations, including whether `spawner_randomizing_processor` can ride
-the pin's `horizon:spawner_mobs` data form (the `horizon-port-pack`
-mapping with the mod's `rs_spawners` lists written in, as
-`docs/modpacks.md` describes for Repurposed Structures) instead of
-being dropped as in the mineshafts. Carry only variants whose closure
-decodes as content (kind stays `mod`; a variant needing a Java
-processor with no data form stays `blocked(<processor>)` with its
-citation), census a processor-untouched signature threshold per carried
-variant (minimum over start-pool elements), and prove a fresh-site
-`/place structure repurposed_structures:<temple>` at a
-start-check-passing chunk (locate the variant's biome, then search
-offsets as in `diag-villages5.log` through `diag-villages11.log` —
-arbitrary chunks are refused by `horizon:start_checks`) whose parsed
-`ctl find-block` delta meets that threshold, plus unknown-id refusal
-with exact text, the three blocked-village refusals still exact,
-`SELFTEST=1` inversion, `NO_CONTENT=1` control, and bounded priors
-`village_oak` bell ≥1, `shipwreck_end` purpur_block ≥129 and
-`pyramid_snowy` snow_block ≥2606 in the same run. Re-check
-`blocked(force_place_mushroom_blocks_processor)` at every new pin
-before other work.
+Re-gate the three spawner-blocked pyramids first (`pyramid_badlands`,
+`pyramid_end`, `pyramid_nether`; census rows `gate-nextfamily.log:40,42,48`):
+their closures are pillar/rule plus `spawner_randomizing_processor` only,
+and slice 9 proved that processor rides `horizon:spawner_mobs` with its
+`rs_spawners` list written in (`pyramids/badlands.json:19`,
+`pyramids/end.json:4`, `pyramids/nether.json:131`), so they are the
+closest remaining decodable candidates - subject to a fresh per-variant
+census at the then-pin (including `pyramid_nether`'s
+`search_for_highest_land` structure key at `pyramid_nether.json:5`, which
+must gate against `horizon:piece_limited` before any carry) and to the
+spawner-BE pin bug in gap 8, which applies equally and stays a recorded
+gap, not a blocker. Carry only variants whose closure decodes as content
+(kind stays `mod`), census a processor-untouched signature threshold per
+carried variant (minimum over start-pool elements), and prove a fresh-site
+`/place structure repurposed_structures:pyramid_<v>` at a located-biome
+chunk (offset search as in `diag-temples.log`) whose parsed
+`ctl find-block` delta meets that threshold, plus unknown-id refusal with
+exact text, `temple_ocean` and the three blocked-village refusals still
+exact, `SELFTEST=1` inversion, `NO_CONTENT=1` control, and bounded priors
+`temple_taiga` spruce_wood ≥971, `village_oak` bell ≥1 and
+`pyramid_snowy` snow_block ≥2606 in the same run. Bump 0.1.9 only if a
+variant lands. Re-check `blocked(force_place_mushroom_blocks_processor)`
+at every new pin before other work.

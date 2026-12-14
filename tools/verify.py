@@ -116,6 +116,10 @@ def main() -> int:
                       "village_cherry", "village_crimson", "village_dark_forest",
                       "village_giant_taiga", "village_jungle", "village_mountains",
                       "village_oak", "village_warped")
+                  else "temple" if short in (
+                      "temple_nether_basalt", "temple_nether_crimson",
+                      "temple_nether_soul", "temple_nether_warped",
+                      "temple_nether_wasteland", "temple_taiga")
                   else None)
         if family is None:
             fail(f"{sid}: outside the carried families")
@@ -198,6 +202,16 @@ def main() -> int:
                     "village_cherry", "village_crimson", "village_dark_forest",
                     "village_giant_taiga", "village_jungle", "village_mountains",
                     "village_oak", "village_warped"):
+        if f"{NS}:{variant}" not in structures:
+            fail(f"expected {variant} structure, carried none")
+    temples = [s for s in structures if s.split(":", 1)[1].startswith("temple_")]
+    if len(temples) != 6:
+        fail(f"expected 6 temple structures (5 nether, taiga), carried {len(temples)}")
+    if f"{NS}:temple_ocean" in structures:
+        fail("temple_ocean: carried but blocked(structure_surface_processor) (gate-temples.log)")
+    for variant in ("temple_nether_basalt", "temple_nether_crimson",
+                    "temple_nether_soul", "temple_nether_warped",
+                    "temple_nether_wasteland", "temple_taiga"):
         if f"{NS}:{variant}" not in structures:
             fail(f"expected {variant} structure, carried none")
     # The jar's ledge_spot_offset (-1) must reach the pin's data form
@@ -321,6 +335,46 @@ def main() -> int:
         for table in re.findall(r'"loot_table": "([^"]+)"', text):
             if table.startswith(f"{NS}:") and table not in loot:
                 fail(f"{pid}: processor loot table {table} is not carried")
+    # The temples' spawner processors must ride the pin's horizon:spawner_mobs
+    # form with the mod's rs_spawners lists written in (gate-temples.log;
+    # pin horizon-port-pack processors.rs:351-361), not be dropped as the
+    # mineshafts' were. Each nether temple list names exactly one mob.
+    expected_spawner_mobs = {
+        "temples/basalt_randomizer": [("minecraft:magma_cube", 10)],
+        "temples/crimson_randomizer": [("minecraft:zoglin", 10)],
+        "temples/soul_randomizer": [("minecraft:skeleton", 10)],
+        "temples/warped_randomizer": [("minecraft:strider", 10)],
+        "temples/wasteland_randomizer": [("minecraft:zombified_piglin", 10)],
+    }
+    for path, want in expected_spawner_mobs.items():
+        pid = f"{NS}:{path}"
+        value = processors.get(pid)
+        if value is None:
+            fail(f"{pid}: temple processor list is not carried")
+            continue
+        forms = [p for p in value.get("processors", [])
+                 if p.get("processor_type") == "horizon:spawner_mobs"]
+        if len(forms) != 1:
+            fail(f"{pid}: expected exactly one horizon:spawner_mobs, carried {len(forms)}")
+            continue
+        got = [(m.get("entity", {}).get("id"), m.get("weight"))
+               for m in forms[0].get("mobs", [])]
+        if got != want:
+            fail(f"{pid}: horizon:spawner_mobs mobs {got} != rs_spawners list {want}")
+        if "rs_spawner_resourcelocation" in json.dumps(forms[0]):
+            fail(f"{pid}: the jar spawner field survived the carry")
+    # temple_taiga's list is only the mapped structure void: it must ride
+    # minecraft:block_ignore over structure_void (port-pack processors.rs:332-334).
+    taiga = processors.get(f"{NS}:temples/taiga_randomizer")
+    if taiga is None:
+        fail(f"{NS}:temples/taiga_randomizer: processor list is not carried")
+    else:
+        forms = [p for p in taiga.get("processors", [])
+                 if p.get("processor_type") == "minecraft:block_ignore"]
+        if forms != [{"processor_type": "minecraft:block_ignore",
+                      "blocks": ["minecraft:structure_void"]}]:
+            fail(f"{NS}:temples/taiga_randomizer: structure void did not ride "
+                 f"minecraft:block_ignore: {forms}")
 
     # 6. Every biome tag a carried tag names is carried too.
     for tid in biome_tags:
@@ -351,6 +405,10 @@ def main() -> int:
                     out |= block_ids(v)
             elif isinstance(value, dict):
                 for key, val in value.items():
+                    # A spawner mob's entity compound names an ENTITY id
+                    # (horizon:spawner_mobs mobs[].entity.id), not a block.
+                    if key == "entity" and isinstance(val, dict):
+                        continue
                     if key in ("id", "block", "Name") and isinstance(val, str) \
                        and val.startswith("minecraft:"):
                         out.add(val)
@@ -366,7 +424,7 @@ def main() -> int:
           f"{len(ruins)} ruins_land, {len(portals)} ruined_portal_end, "
           f"{len(nether_ruins)} ruins_nether, {len(igloos)} igloos, "
           f"{len(pyramids)} pyramids, {len(shipwrecks)} shipwrecks, "
-          f"{len(villages)} villages)  sets {len(sets)}  "
+          f"{len(villages)} villages, {len(temples)} temples)  sets {len(sets)}  "
           f"pools {len(pools)}  processor lists {len(processors)}  templates {len(templates)}  "
           f"placed features {len(placed)}  loot tables {len(loot)}  "
           f"biome tags {len(biome_tags)}  set tags {len(set_tags)}  "

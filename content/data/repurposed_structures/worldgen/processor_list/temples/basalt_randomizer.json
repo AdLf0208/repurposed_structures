@@ -1,0 +1,88 @@
+{
+  "processors": [
+    {
+      "rules": [
+        {
+          "output_state": {
+            "id": "minecraft:magma_block"
+          },
+          "input_predicate": {
+            "block": "minecraft:blackstone",
+            "probability": 0.065,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:cracked_polished_blackstone_bricks"
+          },
+          "input_predicate": {
+            "block": "minecraft:blackstone",
+            "probability": 0.055,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:obsidian"
+          },
+          "input_predicate": {
+            "block": "minecraft:blackstone",
+            "probability": 0.05,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:basalt",
+            "properties": {
+              "axis": "y"
+            }
+          },
+          "input_predicate": {
+            "block": "minecraft:blackstone",
+            "probability": 0.085,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:gilded_blackstone"
+          },
+          "input_predicate": {
+            "block": "minecraft:blackstone",
+            "probability": 0.012,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        }
+      ],
+      "processor_type": "minecraft:rule"
+    },
+    {
+      "processor_type": "horizon:spawner_mobs",
+      "mobs": [
+        {
+          "entity": {
+            "id": "minecraft:magma_cube"
+          },
+          "weight": 10.0
+        }
+      ]
+    }
+  ]
+}

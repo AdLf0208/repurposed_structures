@@ -379,12 +379,92 @@ def rewrite_placement(jar: Jar, value: dict, states: list[str]) -> dict:
     return placement
 
 
-def rewrite_processors(list_json: dict, report: Counter, dropped: Counter) -> dict:
-    """Rewrite one processor list: states, Java types, then nested copies."""
+# The pin's spawner form (horizon-port-pack processors.rs:553-575) copies
+# these fields of the mod's spawner processor when they are integers.
+SPAWNER_FIELDS = ("delay", "min_spawn_delay", "max_spawn_delay", "spawn_count",
+                  "max_nearby_entities", "required_player_range", "spawn_range")
+
+
+def _light_range(processor: dict, key: str):
+    """One Repurposed light range as (present, (lo, hi)).
+
+    Mirrors repurposed_light (processors.rs:580-590): absent is fine, a
+    number is its own range, an object reads min/max_inclusive, anything
+    else fails (the pin then leaves the processor out).
+    """
+    if key not in processor:
+        return False, None
+    value = processor[key]
+    if type(value) is int:
+        return True, (value, value)
+    if isinstance(value, dict) and type(value.get("min_inclusive")) is int \
+            and type(value.get("max_inclusive")) is int:
+        return True, (value["min_inclusive"], value["max_inclusive"])
+    raise ValueError(key)
+
+
+def spawner_mobs_form(processor: dict, spawners: dict):
+    """`spawner_randomizing_processor` -> `horizon:spawner_mobs`, or None.
+
+    Exactly the pin's as_data arm (processors.rs:351-361): the mob list is
+    the mod's rs_spawners list the processor names, written in.
+    """
+    loc = processor.get("rs_spawner_resourcelocation")
+    if not isinstance(loc, str) or loc not in spawners:
+        return None
+    try:
+        block_present, block = _light_range(processor, "valid_block_light_level")
+        sky_present, sky = _light_range(processor, "valid_sky_light_level")
+    except ValueError:
+        return None
+    out = {"processor_type": "horizon:spawner_mobs",
+           "mobs": [{"entity": {"id": mob_id}, "weight": weight}
+                    for mob_id, weight in spawners[loc]]}
+    for key in SPAWNER_FIELDS:
+        if type(processor.get(key)) is int:
+            out[key] = processor[key]
+    if block_present or sky_present:
+        rules = {}
+        if block_present:
+            rules["block_light_limit"] = {"min_inclusive": block[0],
+                                            "max_inclusive": block[1]}
+        if sky_present:
+            # The sky light's upper bound is max_exclusive, as the mod does.
+            rules["sky_light_limit"] = {"min_inclusive": sky[0],
+                                         "max_exclusive": sky[1]}
+        out["custom_spawn_rules"] = rules
+    if "spawner_replacement_block" in processor:
+        out["replacement"] = rewrite_states(processor["spawner_replacement_block"])
+    return out
+
+
+def rewrite_processors(list_json: dict, report: Counter, dropped: Counter,
+                       spawners: dict | None = None,
+                       temple_forms: bool = False) -> dict:
+    """Rewrite one processor list: states, Java types, then nested copies.
+
+    `temple_forms` applies the pin's two remaining Repurposed data forms
+    (spawner_randomizing_processor -> horizon:spawner_mobs with its
+    rs_spawners list written in, processors.rs:351; structure_void_processor
+    -> minecraft:block_ignore, processors.rs:332) to the temples lists
+    only. The mineshaft lists keep their recorded drops (notes.md gaps);
+    widening the forms to them is a separate slice, not this carry.
+    """
     processors = []
     for processor in list_json.get("processors", []):
         kind = processor.get("processor_type", "")
-        if kind in PROCESSORS:
+        if temple_forms and kind == f"{NS}:spawner_randomizing_processor":
+            form = spawner_mobs_form(processor, spawners or {})
+            if form is None:
+                dropped[kind] += 1
+                continue
+            report[kind] += 1
+            processors.append(form)
+        elif temple_forms and kind == f"{NS}:structure_void_processor":
+            report[kind] += 1
+            processors.append({"processor_type": "minecraft:block_ignore",
+                               "blocks": ["minecraft:structure_void"]})
+        elif kind in PROCESSORS:
             target = PROCESSORS[kind]
             report[kind] += 1
             out = rewrite_states(processor)
@@ -475,6 +555,21 @@ def main() -> int:
             return "village"
         if short.startswith("village_"):
             return ""
+        if short in ("temple_nether_basalt", "temple_nether_crimson",
+                     "temple_nether_soul", "temple_nether_warped",
+                     "temple_nether_wasteland", "temple_taiga"):
+            # Gate-census decodable (gate-temples.log): the five nether
+            # temples close over minecraft:rule plus
+            # spawner_randomizing_processor, which rides the pin's
+            # horizon:spawner_mobs form with the rs_spawners list written
+            # in (pin horizon-port-pack processors.rs:351-361); temple_taiga
+            # closes over structure_void_processor only, which rides
+            # minecraft:block_ignore (processors.rs:332-334). temple_ocean
+            # stays blocked(structure_surface_processor) (ocean_randomizer
+            # :4; also noise_replace_with_properties_processor :146).
+            return "temple"
+        if short.startswith("temple_"):
+            return ""
         if short.startswith("mineshaft_"):
             # `mineshaft_end` is a Java structure type (`min_island_thickness_allowed`
             # and End-specific placement); the other 15 are carryable.
@@ -485,7 +580,7 @@ def main() -> int:
         sid: name for sid, name in wg["structure"].items()
         if family(sid) in {"outpost", "witch", "mineshaft", "ruins_land",
                             "ruined_portal_end", "ruins_nether", "igloo", "pyramid",
-                            "shipwreck", "village"}
+                            "shipwreck", "village", "temple"}
     }
     if not carried_structures:
         print("no carried structure found", file=sys.stderr)
@@ -651,10 +746,26 @@ def main() -> int:
         write_json(f"data/{NS}/worldgen/template_pool/{pid.split(':', 1)[1]}.json",
                    jar.json(name))
         n_pools += 1
+    # The mod's rs_spawners lists by id, as the pin reads them
+    # (processors.rs:82-90): each entry's name and weight, weight-0 removed.
+    spawners: dict[str, list] = {}
+    for name in sorted(jar.files):
+        if name.startswith(f"data/{NS}/rs_spawners/") and name.endswith(".json"):
+            path = name[len(f"data/{NS}/rs_spawners/"):-len(".json")]
+            kept = []
+            for mob in jar.json(name).get("mobs", []):
+                weight = mob.get("weight")
+                if isinstance(mob.get("name"), str) \
+                        and isinstance(weight, (int, float)) \
+                        and not isinstance(weight, bool) and weight != 0:
+                    kept.append((mob["name"], float(weight)))
+            spawners[f"{NS}:{path}"] = kept
     rewritten: dict[str, dict] = {}
     for pid, name in sorted(resolved.items()):
         before = Counter(dropped)
-        rewritten[pid] = rewrite_processors(jar.json(name), report, dropped)
+        rewritten[pid] = rewrite_processors(
+            jar.json(name), report, dropped, spawners,
+            temple_forms=pid.startswith(f"{NS}:temples/"))
         delta = dropped - before
         if delta:
             print(f"{pid}: dropped processors {dict(delta)}", file=sys.stderr)
@@ -828,9 +939,13 @@ def main() -> int:
     n_villages = sum(
         family(sid) == "village" for sid in carried_structures
     )
+    n_temples = sum(
+        family(sid) == "temple" for sid in carried_structures
+    )
     print(f"structures {n_structures} (of which mineshafts {n_mineshafts}, "
           f"ruins/portal {n_ruins}, ruins_nether {n_nether}, igloos {n_igloos}, "
-          f"pyramids {n_pyramids}, shipwrecks {n_shipwrecks}, villages {n_villages})  "
+          f"pyramids {n_pyramids}, shipwrecks {n_shipwrecks}, villages {n_villages}, "
+          f"temples {n_temples})  "
           f"sets {n_sets}  pools {n_pools}  "
           f"processor lists {n_processors}  templates {n_templates}  "
           f"placed features {n_features}  loot tables {n_loot}  tags {n_tags}")
