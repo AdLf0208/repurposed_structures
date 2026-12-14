@@ -1,0 +1,4598 @@
+{
+  "processors": [
+    {
+      "rules": [
+        {
+          "output_state": {
+            "id": "minecraft:gilded_blackstone"
+          },
+          "input_predicate": {
+            "block": "minecraft:blackstone",
+            "probability": 0.01,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:blackstone"
+          },
+          "input_predicate": {
+            "block": "minecraft:gilded_blackstone",
+            "probability": 0.8,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:gilded_blackstone"
+          },
+          "input_predicate": {
+            "block": "minecraft:gold_block",
+            "probability": 0.33,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:blackstone"
+          },
+          "input_predicate": {
+            "block": "minecraft:gold_block",
+            "probability": 0.933,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:cracked_polished_blackstone_bricks"
+          },
+          "input_predicate": {
+            "block": "minecraft:polished_blackstone",
+            "probability": 0.08,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:cracked_polished_blackstone_bricks"
+          },
+          "input_predicate": {
+            "block": "minecraft:chiseled_polished_blackstone",
+            "probability": 0.09,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:cracked_polished_blackstone_bricks"
+          },
+          "input_predicate": {
+            "block": "minecraft:polished_blackstone_bricks",
+            "probability": 0.1,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:air"
+          },
+          "input_predicate": {
+            "block": "minecraft:fire",
+            "probability": 0.25,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:air"
+          },
+          "input_predicate": {
+            "block": "minecraft:soul_fire",
+            "probability": 0.15,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:nether_gold_ore"
+          },
+          "input_predicate": {
+            "block": "minecraft:netherrack",
+            "probability": 0.08,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:netherrack"
+          },
+          "input_predicate": {
+            "block": "minecraft:magma_block",
+            "probability": 0.33,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:magma_block"
+          },
+          "input_predicate": {
+            "block": "minecraft:netherrack",
+            "probability": 0.1,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:magma_block"
+          },
+          "input_predicate": {
+            "block": "minecraft:blackstone",
+            "probability": 0.015,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:magma_block"
+          },
+          "input_predicate": {
+            "block": "minecraft:cracked_polished_blackstone_bricks",
+            "probability": 0.015,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:soul_lantern",
+            "properties": {
+              "hanging": "true",
+              "waterlogged": "false"
+            }
+          },
+          "input_predicate": {
+            "block": "minecraft:lantern",
+            "probability": 0.15,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:air"
+          },
+          "input_predicate": {
+            "block": "minecraft:lantern",
+            "probability": 0.25,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:air"
+          },
+          "input_predicate": {
+            "block": "minecraft:light_gray_banner",
+            "probability": 0.65,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        },
+        {
+          "output_state": {
+            "id": "minecraft:air"
+          },
+          "input_predicate": {
+            "block": "minecraft:light_gray_wall_banner",
+            "probability": 0.65,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          }
+        }
+      ],
+      "processor_type": "minecraft:rule"
+    },
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_length": 5,
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:red_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:netherrack"
+          }
+        }
+      ]
+    },
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_length": 5,
+      "original_replaced_block": {
+        "id": "minecraft:magma_block"
+      },
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:orange_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:netherrack"
+          }
+        }
+      ],
+      "pillar_processor_list": {
+        "processors": [
+          {
+            "rules": [
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.01,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gilded_blackstone",
+                  "probability": 0.8,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.933,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:chiseled_polished_blackstone",
+                  "probability": 0.09,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone_bricks",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:fire",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:soul_fire",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:nether_gold_ore"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:netherrack"
+                },
+                "input_predicate": {
+                  "block": "minecraft:magma_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cracked_polished_blackstone_bricks",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:soul_lantern",
+                  "properties": {
+                    "hanging": "true",
+                    "waterlogged": "false"
+                  }
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_wall_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              }
+            ],
+            "processor_type": "minecraft:rule"
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:red_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:black_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:light_gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:chiseled_polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:white_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:blue_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:warped_planks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:yellow_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:crimson_planks"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_length": 5,
+      "original_replaced_block": {
+        "id": "minecraft:magma_block"
+      },
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:orange_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:netherrack"
+          }
+        }
+      ],
+      "pillar_processor_list": {
+        "processors": [
+          {
+            "rules": [
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.01,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gilded_blackstone",
+                  "probability": 0.8,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.933,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:chiseled_polished_blackstone",
+                  "probability": 0.09,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone_bricks",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:fire",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:soul_fire",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:nether_gold_ore"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:netherrack"
+                },
+                "input_predicate": {
+                  "block": "minecraft:magma_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cracked_polished_blackstone_bricks",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:soul_lantern",
+                  "properties": {
+                    "hanging": "true",
+                    "waterlogged": "false"
+                  }
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_wall_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              }
+            ],
+            "processor_type": "minecraft:rule"
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:red_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:black_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:light_gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:chiseled_polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:white_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:blue_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:warped_planks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:yellow_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:crimson_planks"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_length": 5,
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:black_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:blackstone"
+          }
+        }
+      ],
+      "pillar_processor_list": {
+        "processors": [
+          {
+            "rules": [
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.01,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gilded_blackstone",
+                  "probability": 0.8,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.933,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:chiseled_polished_blackstone",
+                  "probability": 0.09,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone_bricks",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:fire",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:soul_fire",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:nether_gold_ore"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:netherrack"
+                },
+                "input_predicate": {
+                  "block": "minecraft:magma_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cracked_polished_blackstone_bricks",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:soul_lantern",
+                  "properties": {
+                    "hanging": "true",
+                    "waterlogged": "false"
+                  }
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_wall_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              }
+            ],
+            "processor_type": "minecraft:rule"
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:red_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:black_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:light_gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:chiseled_polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:white_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:blue_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:warped_planks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:yellow_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:crimson_planks"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_length": 5,
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:gray_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:polished_blackstone_bricks"
+          }
+        }
+      ],
+      "pillar_processor_list": {
+        "processors": [
+          {
+            "rules": [
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.01,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gilded_blackstone",
+                  "probability": 0.8,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.933,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:chiseled_polished_blackstone",
+                  "probability": 0.09,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone_bricks",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:fire",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:soul_fire",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:nether_gold_ore"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:netherrack"
+                },
+                "input_predicate": {
+                  "block": "minecraft:magma_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cracked_polished_blackstone_bricks",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:soul_lantern",
+                  "properties": {
+                    "hanging": "true",
+                    "waterlogged": "false"
+                  }
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_wall_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              }
+            ],
+            "processor_type": "minecraft:rule"
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:red_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:black_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:light_gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:chiseled_polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:white_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:blue_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:warped_planks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:yellow_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:crimson_planks"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_length": 5,
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:light_gray_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:chiseled_polished_blackstone"
+          }
+        }
+      ],
+      "pillar_processor_list": {
+        "processors": [
+          {
+            "rules": [
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.01,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gilded_blackstone",
+                  "probability": 0.8,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.933,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:chiseled_polished_blackstone",
+                  "probability": 0.09,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone_bricks",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:fire",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:soul_fire",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:nether_gold_ore"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:netherrack"
+                },
+                "input_predicate": {
+                  "block": "minecraft:magma_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cracked_polished_blackstone_bricks",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:soul_lantern",
+                  "properties": {
+                    "hanging": "true",
+                    "waterlogged": "false"
+                  }
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_wall_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              }
+            ],
+            "processor_type": "minecraft:rule"
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:red_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:black_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:light_gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:chiseled_polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:white_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:blue_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:warped_planks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:yellow_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:crimson_planks"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_length": 5,
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:brown_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:cracked_polished_blackstone_bricks"
+          }
+        }
+      ],
+      "pillar_processor_list": {
+        "processors": [
+          {
+            "rules": [
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.01,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gilded_blackstone",
+                  "probability": 0.8,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.933,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:chiseled_polished_blackstone",
+                  "probability": 0.09,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone_bricks",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:fire",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:soul_fire",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:nether_gold_ore"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:netherrack"
+                },
+                "input_predicate": {
+                  "block": "minecraft:magma_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cracked_polished_blackstone_bricks",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:soul_lantern",
+                  "properties": {
+                    "hanging": "true",
+                    "waterlogged": "false"
+                  }
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_wall_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              }
+            ],
+            "processor_type": "minecraft:rule"
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:red_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:black_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:light_gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:chiseled_polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:white_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:blue_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:warped_planks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:yellow_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:crimson_planks"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_length": 5,
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:brown_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:cracked_polished_blackstone_bricks"
+          }
+        }
+      ],
+      "pillar_processor_list": {
+        "processors": [
+          {
+            "rules": [
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.01,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gilded_blackstone",
+                  "probability": 0.8,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.933,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:chiseled_polished_blackstone",
+                  "probability": 0.09,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone_bricks",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:fire",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:soul_fire",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:nether_gold_ore"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:netherrack"
+                },
+                "input_predicate": {
+                  "block": "minecraft:magma_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cracked_polished_blackstone_bricks",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:soul_lantern",
+                  "properties": {
+                    "hanging": "true",
+                    "waterlogged": "false"
+                  }
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_wall_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              }
+            ],
+            "processor_type": "minecraft:rule"
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:red_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:black_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:light_gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:chiseled_polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:white_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:blue_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:warped_planks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:yellow_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:crimson_planks"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_length": 5,
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:white_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:polished_blackstone"
+          }
+        }
+      ],
+      "pillar_processor_list": {
+        "processors": [
+          {
+            "rules": [
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.01,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gilded_blackstone",
+                  "probability": 0.8,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.933,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:chiseled_polished_blackstone",
+                  "probability": 0.09,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone_bricks",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:fire",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:soul_fire",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:nether_gold_ore"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:netherrack"
+                },
+                "input_predicate": {
+                  "block": "minecraft:magma_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cracked_polished_blackstone_bricks",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:soul_lantern",
+                  "properties": {
+                    "hanging": "true",
+                    "waterlogged": "false"
+                  }
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_wall_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              }
+            ],
+            "processor_type": "minecraft:rule"
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:red_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:black_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:light_gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:chiseled_polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:white_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:blue_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:warped_planks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:yellow_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:crimson_planks"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_length": 5,
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:blue_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:warped_planks"
+          }
+        }
+      ],
+      "pillar_processor_list": {
+        "processors": [
+          {
+            "rules": [
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.01,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gilded_blackstone",
+                  "probability": 0.8,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.933,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:chiseled_polished_blackstone",
+                  "probability": 0.09,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone_bricks",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:fire",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:soul_fire",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:nether_gold_ore"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:netherrack"
+                },
+                "input_predicate": {
+                  "block": "minecraft:magma_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cracked_polished_blackstone_bricks",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:soul_lantern",
+                  "properties": {
+                    "hanging": "true",
+                    "waterlogged": "false"
+                  }
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_wall_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              }
+            ],
+            "processor_type": "minecraft:rule"
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:red_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:black_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:light_gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:chiseled_polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:white_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:blue_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:warped_planks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:yellow_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:crimson_planks"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_length": 5,
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:yellow_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:crimson_planks"
+          }
+        }
+      ],
+      "pillar_processor_list": {
+        "processors": [
+          {
+            "rules": [
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.01,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gilded_blackstone",
+                  "probability": 0.8,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:gilded_blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:blackstone"
+                },
+                "input_predicate": {
+                  "block": "minecraft:gold_block",
+                  "probability": 0.933,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:chiseled_polished_blackstone",
+                  "probability": 0.09,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                },
+                "input_predicate": {
+                  "block": "minecraft:polished_blackstone_bricks",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:fire",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:soul_fire",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:nether_gold_ore"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.08,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:netherrack"
+                },
+                "input_predicate": {
+                  "block": "minecraft:magma_block",
+                  "probability": 0.33,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:netherrack",
+                  "probability": 0.1,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:blackstone",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:magma_block"
+                },
+                "input_predicate": {
+                  "block": "minecraft:cracked_polished_blackstone_bricks",
+                  "probability": 0.015,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:soul_lantern",
+                  "properties": {
+                    "hanging": "true",
+                    "waterlogged": "false"
+                  }
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.15,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:lantern",
+                  "probability": 0.25,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              },
+              {
+                "output_state": {
+                  "id": "minecraft:air"
+                },
+                "input_predicate": {
+                  "block": "minecraft:light_gray_wall_banner",
+                  "probability": 0.65,
+                  "predicate_type": "minecraft:random_block_match"
+                },
+                "location_predicate": {
+                  "predicate_type": "minecraft:always_true"
+                }
+              }
+            ],
+            "processor_type": "minecraft:rule"
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:red_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "original_replaced_block": {
+              "id": "minecraft:magma_block"
+            },
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:orange_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:netherrack"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:black_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:light_gray_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:chiseled_polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:brown_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:cracked_polished_blackstone_bricks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:white_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:polished_blackstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:blue_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:warped_planks"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_length": 5,
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:yellow_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:crimson_planks"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:jigsaw",
+  "start_pool": "repurposed_structures:ruins/nether/start_pool",
+  "size": 1,
+  "biomes": "#repurposed_structures:has_structure/ruins/nether",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "start_height": {
+    "absolute": -2
+  },
+  "spawn_overrides": {},
+  "horizon:piece_limited": {
+    "library": "repurposed",
+    "land_search": "lowest_land",
+    "ledge_offset_y": -1
+  }
+}

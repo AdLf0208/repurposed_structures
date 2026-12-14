@@ -66,7 +66,7 @@ START_RULES = [
 # assembler takes them under `horizon:piece_limited`.
 LAYOUT_RULES = ["y_allowance", "burying_type", "use_bounding_box_hack",
                 "pools_that_ignore_boundaries", "land_search_direction",
-                "ledge_offset_y"]
+                "ledge_offset_y", "ledge_spot_offset"]
 # The mod's Java processors the game runs as data (`horizon-world`'s
 # `structure::processor`), by type.
 PROCESSORS = {
@@ -150,6 +150,28 @@ class Nbt:
         if tag == 12:
             return [self.i8() for _ in range(self.i4())]
         raise ValueError(f"nbt tag {tag}")
+
+
+def rewrite_template(raw: bytes) -> bytes:
+    """26.3 renamed 1.21.1 `minecraft:chain` to `minecraft:iron_chain`.
+
+    The ruins_nether templates (large_1..3, one palette entry each) carry the
+    old id; the 26.3 registry has no `minecraft:chain`, so the palette entry
+    would not resolve. NBT strings are length-prefixed and sequential, so
+    splicing the one string (and its length) in the decompressed stream and
+    re-gzipping deterministically (mtime 0) preserves every other byte.
+    Templates without the old id are copied byte-identical.
+    """
+    decompressed = gzip.decompress(raw)
+    old = b"\x00\x0fminecraft:chain"
+    if old not in decompressed:
+        return raw
+    import io
+    patched = decompressed.replace(old, b"\x00\x14minecraft:iron_chain")
+    out = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=out, mtime=0) as fh:
+        fh.write(patched)
+    return out.getvalue()
 
 
 def read_nbt(raw: bytes) -> dict:
@@ -285,6 +307,10 @@ def carry_properties(value, states: list[str], mineshaft: bool = False) -> dict:
         limited["land_search"] = search.lower()
     if "ledge_offset_y" in obj:
         limited["ledge_offset_y"] = obj["ledge_offset_y"]
+    # The jar's ruins_nether names the same ledge offset ledge_spot_offset;
+    # the pin's data form is piece_limited.ledge_offset_y (piece_limited.rs).
+    if "ledge_spot_offset" in obj:
+        limited["ledge_offset_y"] = obj["ledge_spot_offset"]
     for key in LAYOUT_RULES:
         obj.pop(key, None)
     if checks:
@@ -403,6 +429,8 @@ def main() -> int:
             return "ruins_land"
         if short == "ruined_portal_end":
             return "ruined_portal_end"
+        if short == "ruins_nether":
+            return "ruins_nether"
         if short.startswith("mineshaft_"):
             # `mineshaft_end` is a Java structure type (`min_island_thickness_allowed`
             # and End-specific placement); the other 15 are carryable.
@@ -412,7 +440,7 @@ def main() -> int:
     carried_structures = {
         sid: name for sid, name in wg["structure"].items()
         if family(sid) in {"outpost", "witch", "mineshaft", "ruins_land",
-                            "ruined_portal_end"}
+                            "ruined_portal_end", "ruins_nether"}
     }
     if not carried_structures:
         print("no carried structure found", file=sys.stderr)
@@ -596,7 +624,7 @@ def main() -> int:
         n_processors += 1
     for tid in sorted(templates):
         write(f"data/{NS}/structure/{tid.split(':', 1)[1]}.nbt",
-              jar.files[f"data/{NS}/structure/{tid.split(':', 1)[1]}.nbt"])
+              rewrite_template(jar.files[f"data/{NS}/structure/{tid.split(':', 1)[1]}.nbt"]))
         n_templates += 1
     # The placed feature the End outpost's chorus pool names.
     for fid in sorted(f for f in features if f):
@@ -715,8 +743,11 @@ def main() -> int:
         family(sid) in {"ruins_land", "ruined_portal_end"}
         for sid in carried_structures
     )
+    n_nether = sum(
+        family(sid) == "ruins_nether" for sid in carried_structures
+    )
     print(f"structures {n_structures} (of which mineshafts {n_mineshafts}, "
-          f"ruins/portal {n_ruins})  "
+          f"ruins/portal {n_ruins}, ruins_nether {n_nether})  "
           f"sets {n_sets}  pools {n_pools}  "
           f"processor lists {n_processors}  templates {n_templates}  "
           f"placed features {n_features}  loot tables {n_loot}  tags {n_tags}")

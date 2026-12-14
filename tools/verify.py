@@ -106,6 +106,7 @@ def main() -> int:
                   else "mineshaft" if short.startswith("mineshaft_")
                   else "ruins_land" if short.startswith("ruins_land_")
                   else "ruined_portal_end" if short == "ruined_portal_end"
+                  else "ruins_nether" if short == "ruins_nether"
                   else None)
         if family is None:
             fail(f"{sid}: outside the carried families")
@@ -143,6 +144,23 @@ def main() -> int:
         fail(f"expected 4 ruins_land structures, carried {len(ruins)}")
     if len(portals) != 1:
         fail(f"expected 1 ruined_portal_end structure, carried {len(portals)}")
+    nether_ruins = [s for s in structures if s.split(":", 1)[1] == "ruins_nether"]
+    if len(nether_ruins) != 1:
+        fail(f"expected 1 ruins_nether structure, carried {len(nether_ruins)}")
+    # The jar's ledge_spot_offset (-1) must reach the pin's data form
+    # (horizon:piece_limited.ledge_offset_y), never survive as a jar key.
+    for sid, s in structures.items():
+        if "ledge_spot_offset" in json.dumps(s):
+            fail(f"{sid}: jar key ledge_spot_offset survived the carry")
+    rn = structures.get(f"{NS}:ruins_nether")
+    if rn is not None:
+        limited = rn.get("horizon:piece_limited", {})
+        if limited.get("ledge_offset_y") != -1:
+            fail(f"ruins_nether: piece_limited.ledge_offset_y is "
+                 f"{limited.get('ledge_offset_y')!r}, expected -1 (jar ledge_spot_offset)")
+        if limited.get("land_search") != "lowest_land":
+            fail(f"ruins_nether: piece_limited.land_search is "
+                 f"{limited.get('land_search')!r}, expected 'lowest_land'")
 
     # 2. Structure sets name carried structures only.
     for sid, s in sets.items():
@@ -289,7 +307,8 @@ def main() -> int:
                     fail(f"{pid}: block {name} is not in the 26.3 registry")
 
     print(f"structures {len(structures)} (18 outposts, 6 witch huts, 15 mineshafts, "
-          f"{len(ruins)} ruins_land, {len(portals)} ruined_portal_end)  sets {len(sets)}  "
+          f"{len(ruins)} ruins_land, {len(portals)} ruined_portal_end, "
+          f"{len(nether_ruins)} ruins_nether)  sets {len(sets)}  "
           f"pools {len(pools)}  processor lists {len(processors)}  templates {len(templates)}  "
           f"placed features {len(placed)}  loot tables {len(loot)}  "
           f"biome tags {len(biome_tags)}  set tags {len(set_tags)}  "
