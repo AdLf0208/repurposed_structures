@@ -1,11 +1,11 @@
-# Package receipt — repurposed_structures 0.1.5
+# Package receipt — repurposed_structures 0.1.6
 
 | field | value |
 |---|---|
-| version | `0.1.5` |
+| version | `0.1.6` |
 | file | `repurposed_structures.hmod` |
-| bytes | 1,295,821 |
-| sha256 | `b4ec7386d957a80815036765de30b94a81102329c3d1f641b95cb617e63cd0e1` |
+| bytes | 1,347,581 |
+| sha256 | `2f6ddfdbcf72ca175cfddb0412c30d2574f5b6cc07eb040f03c65b683cd109bd` |
 | source | this tag — the tree here is the source that produced the archive |
 | game | 26.3 |
 | horizon | `unknown` |

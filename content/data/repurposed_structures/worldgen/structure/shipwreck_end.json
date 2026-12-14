@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:jigsaw",
+  "start_pool": "repurposed_structures:shipwrecks/end",
+  "size": 1,
+  "biomes": "#repurposed_structures:has_structure/shipwrecks/end",
+  "step": "surface_structures",
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "terrain_adaptation": "none",
+  "start_height": {
+    "absolute": -3
+  },
+  "spawn_overrides": {},
+  "horizon:start_checks": {
+    "terrain_radius": 1,
+    "min_y": 35
+  },
+  "horizon:piece_limited": {
+    "library": "repurposed",
+    "min_y": 35,
+    "burying": "lowest_side"
+  }
+}

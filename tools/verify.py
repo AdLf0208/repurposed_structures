@@ -110,6 +110,7 @@ def main() -> int:
                   else "igloo" if short in ("igloo_mushroom", "igloo_stone")
                   else "pyramid" if short in ("pyramid_giant_tree_taiga",
                                              "pyramid_icy", "pyramid_snowy")
+                  else "shipwreck" if short == "shipwreck_end"
                   else None)
         if family is None:
             fail(f"{sid}: outside the carried families")
@@ -171,6 +172,15 @@ def main() -> int:
     for variant in ("pyramid_giant_tree_taiga", "pyramid_icy", "pyramid_snowy"):
         if f"{NS}:{variant}" not in structures:
             fail(f"expected {variant} structure, carried none")
+    shipwrecks = [s for s in structures if s.split(":", 1)[1].startswith("shipwreck_")]
+    if len(shipwrecks) != 1:
+        fail(f"expected 1 shipwreck structure (shipwreck_end), carried {len(shipwrecks)}")
+    for blocked_variant in ("shipwreck_crimson", "shipwreck_nether_bricks",
+                            "shipwreck_warped"):
+        if f"{NS}:{blocked_variant}" in structures:
+            fail(f"{blocked_variant}: carried but blocked(shipwreck_nether_structure)")
+    if f"{NS}:shipwreck_end" not in structures:
+        fail("expected shipwreck_end structure, carried none")
     # The jar's ledge_spot_offset (-1) must reach the pin's data form
     # (horizon:piece_limited.ledge_offset_y), never survive as a jar key.
     for sid, s in structures.items():
@@ -333,7 +343,7 @@ def main() -> int:
     print(f"structures {len(structures)} (18 outposts, 6 witch huts, 15 mineshafts, "
           f"{len(ruins)} ruins_land, {len(portals)} ruined_portal_end, "
           f"{len(nether_ruins)} ruins_nether, {len(igloos)} igloos, "
-          f"{len(pyramids)} pyramids)  sets {len(sets)}  "
+          f"{len(pyramids)} pyramids, {len(shipwrecks)} shipwrecks)  sets {len(sets)}  "
           f"pools {len(pools)}  processor lists {len(processors)}  templates {len(templates)}  "
           f"placed features {len(placed)}  loot tables {len(loot)}  "
           f"biome tags {len(biome_tags)}  set tags {len(set_tags)}  "

@@ -448,6 +448,16 @@ def main() -> int:
             return "pyramid"
         if short.startswith("pyramid_"):
             return ""
+        if short == "shipwreck_end":
+            # Gate-green (gate-shipwreckend.log): generic_jigsaw_structure
+            # (shipwrecks/end.json:2 in the jar's structure file; the def
+            # itself is worldgen/structure/shipwreck_end.json:2), 1 pool,
+            # 18 weight-1 templates, processors all minecraft:empty.
+            # The other three shipwrecks are shipwreck_nether_structure
+            # (Java type) and stay blocked.
+            return "shipwreck"
+        if short.startswith("shipwreck_"):
+            return ""
         if short.startswith("mineshaft_"):
             # `mineshaft_end` is a Java structure type (`min_island_thickness_allowed`
             # and End-specific placement); the other 15 are carryable.
@@ -457,7 +467,8 @@ def main() -> int:
     carried_structures = {
         sid: name for sid, name in wg["structure"].items()
         if family(sid) in {"outpost", "witch", "mineshaft", "ruins_land",
-                            "ruined_portal_end", "ruins_nether", "igloo", "pyramid"}
+                            "ruined_portal_end", "ruins_nether", "igloo", "pyramid",
+                            "shipwreck"}
     }
     if not carried_structures:
         print("no carried structure found", file=sys.stderr)
@@ -778,9 +789,12 @@ def main() -> int:
     n_pyramids = sum(
         family(sid) == "pyramid" for sid in carried_structures
     )
+    n_shipwrecks = sum(
+        family(sid) == "shipwreck" for sid in carried_structures
+    )
     print(f"structures {n_structures} (of which mineshafts {n_mineshafts}, "
           f"ruins/portal {n_ruins}, ruins_nether {n_nether}, igloos {n_igloos}, "
-          f"pyramids {n_pyramids})  "
+          f"pyramids {n_pyramids}, shipwrecks {n_shipwrecks})  "
           f"sets {n_sets}  pools {n_pools}  "
           f"processor lists {n_processors}  templates {n_templates}  "
           f"placed features {n_features}  loot tables {n_loot}  tags {n_tags}")

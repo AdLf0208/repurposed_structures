@@ -1,7 +1,7 @@
 id = "repurposed_structures"
 name = "Repurposed Structures (Outposts, Witch Huts, Mineshafts and Ruins)"
-version = "0.1.5"
-description = """Repurposed Structures' outposts (18), witch huts (6), mineshafts (15: 10 Overworld starts laid out under the terrain with horizon:piece_limited layout=mineshaft, and 5 Nether jigsaw variants), ruins_land (4: cold, hot, icy, warm, with vanilla rule/capped processors) and ruined_portal_end (1) and ruins_nether (1, its ledge_spot_offset carried as horizon:piece_limited.ledge_offset_y), igloos igloo_mushroom and igloo_stone (2, minecraft:rule processors only; igloo_grassy and igloo_mangrove stay blocked(force_place_mushroom_blocks_processor)), and pyramids pyramid_giant_tree_taiga, pyramid_icy and pyramid_snowy (3, minecraft:rule and pillar processors only; the other eight pyramid variants stay blocked by their Java processors), carried as worldgen data: structures, structure sets, template pools, processor lists and their 499 structure templates, biome tags and chest loot. The mod's other families are not carried yet (see the port's notes.md)."""
+version = "0.1.6"
+description = """Repurposed Structures' outposts (18), witch huts (6), mineshafts (15: 10 Overworld starts laid out under the terrain with horizon:piece_limited layout=mineshaft, and 5 Nether jigsaw variants), ruins_land (4: cold, hot, icy, warm, with vanilla rule/capped processors) and ruined_portal_end (1) and ruins_nether (1, its ledge_spot_offset carried as horizon:piece_limited.ledge_offset_y), igloos igloo_mushroom and igloo_stone (2, minecraft:rule processors only; igloo_grassy and igloo_mangrove stay blocked(force_place_mushroom_blocks_processor)), and pyramids pyramid_giant_tree_taiga, pyramid_icy and pyramid_snowy (3, minecraft:rule and pillar processors only; the other eight pyramid variants stay blocked by their Java processors), and shipwreck_end (1, generic jigsaw with minecraft:empty processors only; shipwreck_crimson, shipwreck_nether_bricks and shipwreck_warped stay blocked(shipwreck_nether_structure)), carried as worldgen data: structures, structure sets, template pools, processor lists and their 517 structure templates, biome tags and chest loot. The mod's other families are not carried yet (see the port's notes.md)."""
 authors = ["TelepathicGrunt (original mod)", "Horizon port: ATM10 campaign"]
 # A content mod: worldgen data, no code (API 0.2).
 api = "0.2"
@@ -13,9 +13,10 @@ capabilities = ["registries"]
 # this is a content-only .hmod (registry kind = "mod"), and a [native]
 # section in the shipped manifest would make fetch reject it as a native
 # package. The section below records the campaign pin this package was
-# built, checked and proven at 11cd443; do not build a package from this
-# root manifest. (Precedent: ports/underground_villages/horizon-mod.toml.)
+# built, checked and proven at 7ec3f5b (re-cut from 11cd443, whose 0.1.5
+# package is superseded by the re-cut bytes); do not build a package from
+# this root manifest. (Precedent: ports/underground_villages/horizon-mod.toml.)
 [native]
 game = "26.3"
-horizon = "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be"
+horizon = "7ec3f5b46c2cd06bff377e8080bffef3e7edff19"
 mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

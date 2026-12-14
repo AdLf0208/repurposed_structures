@@ -20,19 +20,25 @@ the target cannot read are rewritten into the game's own data keys
 slice 3 (ruins_land cold/hot/icy/warm plus ruined_portal_end, 5 structures),
 slice 4 (ruins_nether, 1 structure), slice 5 (igloo_mushroom and
 igloo_stone, 2 structures; igloo_grassy and igloo_mangrove are
-`blocked(force_place_mushroom_blocks_processor)`) and slice 6 (3 of 11
+`blocked(force_place_mushroom_blocks_processor)`), slice 6 (3 of 11
 pyramids: giant_tree_taiga, icy, snowy; the other eight are blocked by
-named Java processors, see the census below) are carried; the mod's other
+named Java processors, see the census below) and slice 7 (shipwreck_end,
+1 structure; the three nether shipwrecks stay
+`blocked(shipwreck_nether_structure)`) are carried; the mod's other
 families are listed as gaps below. The package
 is a content `.hmod` and the in-game leg uses the shared unmodded 26.3 game;
 no native pin field exists in the shipped manifest (the root
 `horizon-mod.toml` carries the campaign pin as a port record only, the
 `underground_villages` precedent). Slices 1–2 were built at the retired
-`0a875da`/`1d63e0a` pins; slices 3 (0.1.2), 4 (0.1.3), 5 (0.1.4) and 6 (0.1.5) are built, checked
+`0a875da`/`1d63e0a` pins; slices 3 (0.1.2), 4 (0.1.3), 5 (0.1.4) and 6 (0.1.5) were built, checked
 and proven at
 pin **`11cd4438f756aa5ed1fb90802dfde0cf7a9e38be`** with the shared
-`horizon-11cd443` game/ctl pair and the default prepared 26.3 resources
-(which now carry `block-tags.json`).
+`horizon-11cd443` game/ctl pair (which now carry `block-tags.json` in the
+prepared 26.3 resources). Slice 7 re-cut the 0.1.5 package at the new pin
+**`7ec3f5b46c2cd06bff377e8080bffef3e7edff19`** (content bytes unchanged,
+sha256 identical) and re-proved the pyramid and igloo legs on the re-cut
+bytes with the shared `horizon-7ec3f5b` game/ctl pair before carrying
+shipwreck_end as 0.1.6 at that pin.
 
 ## Licence — read from the artefact, rank 1 (copyleft)
 
@@ -139,6 +145,54 @@ pin **`11cd4438f756aa5ed1fb90802dfde0cf7a9e38be`** with the shared
 | loot tables | 3 (`chests/pyramids/{giant_tree_taiga,icy,snowy}`) | 39 |
 | biome tags | 3 (`has_structure/pyramids/{giant_tree_taiga,icy,snowy}` + collections closure) | 80 biome tags |
 | distinct block ids named (verify palette count) | +21 (319 total), all in 26.3 | 319 |
+
+### Slice 7 adds shipwreck_end (and re-cuts 0.1.5 at pin 7ec3f5b)
+
+| Piece | Slice-7 count | Combined total in `content/` |
+|---|---:|---:|
+| structures | 1 (`shipwreck_end`) | 51 |
+| structure sets | 1 (`shipwrecks_end`) | 14 |
+| template pools | 1 (`shipwrecks/end`) | 253 |
+| processor lists | 0 (every pool element names `minecraft:empty`) | 102 |
+| structure templates (`.nbt`) | 18, byte-identical | 517 |
+| placed features | 0 | 72 |
+| loot tables | 3 (the templates' chest tables) | 42 |
+| biome tags | 1 (`has_structure/shipwrecks/end`; `collections/end` closure) | 81 biome tags |
+| distinct block ids named (verify palette count) | +1 (320 total), all in 26.3 | 320 |
+
+Recut first: the root port-record manifest now names pin
+`7ec3f5b46c2cd06bff377e8080bffef3e7edff19` (the shipped content manifest
+carries no pin field, kind `mod` with no `[native]` section, so the re-cut
+package bytes are unchanged: 1,295,821 B, sha256
+`b4ec7386d957a80815036765de30b94a81102329c3d1f641b95cb617e63cd0e1`).
+`verify.py` PASS and `carry.py --check` on the re-cut tree, then the
+pyramids e2e legs re-proved on the re-cut bytes at `7ec3f5b` before any
+shipwreck work (`e2e-recut-pass.log`): giant_tree_taiga +9916 spruce_wood,
+icy +7487 packed_ice, snowy +7940 snow_block, igloo_mushroom +49 and
+ruins_nether +405 priors, unknown and eight blocked pyramid ids refused
+with exact text.
+`blocked(force_place_mushroom_blocks_processor)` re-checked at `7ec3f5b`:
+`processor.rs` is byte-identical between the pins (empty diff, 2358 lines
+both) and its decode match (`:752-876`, unknown refused `:876`) still has
+no mushroom/force-place arm, so igloo_grassy, igloo_mangrove and
+pyramid_mushroom rows stand blocked; nothing is carried on that processor
+and kind stays `mod`.
+
+Gate first (`gate-shipwreckend.log`): `shipwreck_end` is
+`repurposed_structures:generic_jigsaw_structure` (jar
+`worldgen/structure/shipwreck_end.json:2`), start pool
+`repurposed_structures:shipwrecks/end` with 18 elements, all weight 1,
+`minecraft:single_pool_element`, projection rigid, processors
+`minecraft:empty` on every element — processor closure empty, no feature
+elements, no nested pools. Per-template placed purpur_block counts run
+129..329, so the signature threshold (minimum over elements for the
+processor-untouched purpur_block) is **129**. Gate green; kind stays
+`mod` (content-only), no native code needed. Version 0.1.6 was unused
+(previous package 0.1.5). Changelog 0.1.6: re-cut at pin 7ec3f5b and carry
+shipwreck_end as worldgen data (generic jigsaw, minecraft:empty
+processors, 18 templates), while shipwreck_crimson, shipwreck_nether_bricks
+and shipwreck_warped stay blocked by their Java shipwreck_nether_structure
+type.
 
 Gate first (`gate-nextfamily.log`): full census of the 60 remaining jar
 structures (107 total minus 47 carried) by structure type and processor
@@ -320,7 +374,8 @@ subset uses was renamed between 1.21.1 and 26.3 (checked against the prepared
 | pyramid_mushroom (1) | blocked(`force_place_mushroom_blocks_processor`) | gate-nextfamily.log: pyramids/mushroom.json:49 |
 | pyramid_ocean (1) | blocked(`tick_blocks_processor`) | gate-nextfamily.log: pyramids/ocean.json:18 |
 | villages (14), temples (7), ancient cities (3), city_overworld (1), fortress_jungle (1), bastion_underground (1), stronghold_nether (1) | not ported | per-variant verdicts in gate-nextfamily.log census table: Java processors with no data form (`noise_replace_with_properties`, `structure_surface`, `tick_blocks`, `flood_with_water`, `end_gateway`, `coral_alive_dead`, convex-list items, …) or, for 11 villages, only strict-gate extra forms (`minecraft:block_ignore`, `waterlogging_when_replacing_water_processor`) that a later broad slice can carry; re-gate per family per variant before any carry |
-| shipwreck_end (1) | not ported (green-deferred) | gate-nextfamily.log: generic_jigsaw_structure with empty processor closure, 18 templates in 1 pool — decodable but not carried this slice (first-family-only); shipwreck_crimson / shipwreck_nether_bricks / shipwreck_warped blocked(`shipwreck_nether_structure`), city_nether blocked(`city_nether_structure`), stronghold_end blocked(`stronghold_end`) |
+| shipwreck_end (1) | tested | `e2e-shipwreckend-pass.log`: fresh-site delta of +141 purpur_block (≥129, census minimum over the 18 weight-1 templates); unknown-id and the three blocked shipwreck ids refused with exact text in the same run, `SELFTEST=1` and `NO_CONTENT=1` legs exit 1; bounded `pyramid_snowy` +7940 snow_block (≥2606), `igloo_mushroom` +49 (≥49) and `ruins_nether` +405 (≥32) prior legs in same run. Recut re-proof at pin 7ec3f5b first (`e2e-recut-pass.log`) |
+| shipwreck_crimson, shipwreck_nether_bricks, shipwreck_warped (3) | blocked(`shipwreck_nether_structure`) | gate-nextfamily.log and gate-shipwreckend.log: Java structure type, no data form; all three ids refused with exact text in `e2e-shipwreckend-pass.log`; not carried, kind unchanged. city_nether blocked(`city_nether_structure`), stronghold_end blocked(`stronghold_end`) |
 | `decor/*` placed features (10) + ruins feature elements (4) | not ported (elements) | mod Java configured-feature types (`decor/*`, and the ruins' `decor/icy_ruins_powder_snow` whose configured type is `repurposed_structures:structure_powder_snow`); the ruins' `dense_tall_grass`/`dense_large_fern` point at vanilla `minecraft:random_patch` configured features the carry does not write, so those pool elements place nothing (same shape as the End shulker gap); `dense_dead_bush` points at the vanilla configured feature and can work |
 | `structure_void_processor` (69), `spawner_randomizing_processor` (15) | not ported | Java processors with no data form; dropped by the carry and recorded |
 | advancements, `structure_map_trades`, `loot_modifiers`, `rs_spawners`, `structure` tags, `rs_pieces_spawn_counts` | not ported | read by the mod's Java code; neither carried family references them |
@@ -361,6 +416,10 @@ stay in the logs (see Verification).
    whose only strict-gate extras are the pin-decodable
    `minecraft:block_ignore` and
    `waterlogging_when_replacing_water_processor` forms.
+   Slice 7 (shipwreck_end, 0.1.6 at pin `7ec3f5b`) carried the one
+   GREEN-deferred row from that census after re-cutting 0.1.5 at the new
+   pin and re-proving the pyramid/igloo legs; the three nether shipwrecks
+   stay `blocked(shipwreck_nether_structure)`.
    Two gaps inside the carried mineshafts are recorded too:
    `structure_void_processor` (69) and `spawner_randomizing_processor` (15)
    have no data form and are dropped; the ten `decor/*` placed features are
@@ -769,27 +828,100 @@ uses the pin's shared game and control binaries: `env CTL=… GAME=… tools/e2e
   for the recorded exits. No publishing in this slice: the orchestrator
   appends the 0.1.5 Update record via the publisher.
 
+### Slice 7 verification (recut at 7ec3f5b + shipwreck_end, pin 7ec3f5b)
+
+- Slot status first: no orphan `repurposed_structures` lease. Repin state
+  recorded in `gate-shipwreckend.log`: `repin-execution-7ec3f5b.md` absent
+  at dispatch (adoption in flight; not a stop condition), local pin
+  checkout, SDK `7ec3f5b` (`sdk.json` build commit, package_format 6,
+  content_api 0.2) and launcher 0.2.109 verified; the shared pair was
+  published by the queued `repin-7ec3f5b-sharedbin` ensure job mid-slice
+  (BUILD-INFO horizon_revision `7ec3f5b46c…`). First recut e2e attempt
+  failed at launch on stale slot-cache binaries through the runner shim
+  (`runner-recut.log`); diagnosed with a manual launch against the
+  published pair (`launch-diag.log`, LAUNCH_EXIT:0), then re-run with
+  explicit shared CTL/GAME.
+- Recut: root port-record pin `11cd443…` → `7ec3f5b…`; `verify.py` PASS
+  (`verify-recut.log`): 50 structures, 319 blocks; `carry.py --check`
+  matches the jar (`carry-recut-check.log`). Rebuild forwarded (BUILD_LOCAL
+  unset, remote slot, `build-recut.log`): package 0.1.5 re-cut bytes
+  identical — 1,295,821 B, sha256
+  `b4ec7386d957a80815036765de30b94a81102329c3d1f641b95cb617e63cd0e1`
+  (content manifest carries no pin field). Pyramids legs green on the
+  re-cut bytes BEFORE shipwreck work (`e2e-recut-pass.log`, runner kept
+  the offscreen e2e local under its guard — the scoped-local step of
+  slices 3-6 precedent; build/check forwarded): giant_tree_taiga +9916
+  spruce_wood (≥2598), icy +7487 packed_ice (≥1475), snowy +7940
+  snow_block (≥2606), priors igloo_mushroom +49 (≥49) and ruins_nether
+  +405 (≥32); unknown + eight blocked pyramid ids refused with exact
+  text; SELFTEST and NO_CONTENT legs `EXIT:1` (`e2e-recut-selftest.log`,
+  `e2e-recut-nocontent.log`).
+- force_place re-check at `7ec3f5b`: `processor.rs` byte-identical to
+  `11cd443` (empty diff); decode match `:752-876` has no mushroom arm.
+  igloo_grassy, igloo_mangrove, pyramid_mushroom rows stand
+  `blocked(force_place_mushroom_blocks_processor)`; kind stays `mod`.
+- Gate log `gate-shipwreckend.log` (+ raw census): type
+  `generic_jigsaw_structure` at jar `shipwreck_end.json:2`; pool census
+  18 weight-1 single templates, all `minecraft:empty` processors (empty
+  closure); purpur_block counts 129..329, threshold = minimum = **129**.
+- TDD red first: `verify.py` extended to require exactly shipwreck_end
+  and refuse the three blocked shipwrecks; against the re-cut 0.1.5 tree
+  it failed for exactly that reason (`verify-shipwreckend-red.log`,
+  EXIT:1). Then `carry.py` extended (shipwreck family).
+  `carry.py --check` → matches the jar (`carry-shipwreckend-check.log`):
+  51 structures, 14 sets, 253 pools, 102 processor lists, 517 templates,
+  72 placed features, 42 loot tables, 84 tags. `verify.py` → PASS
+  (`verify-shipwreckend.log`): 51 structures (…1 shipwrecks), 81 biome
+  tags, 320 block ids all in 26.3.
+- Build forwarded (BUILD_LOCAL unset, `build-shipwreckend.log`): final
+  package 0.1.6, **1,347,581 B**, sha256
+  `2f6ddfdbcf72ca175cfddb0412c30d2574f5b6cc07eb040f03c65b683cd109bd`,
+  **1138 entries**. `cargo horizon-mod check` forwarded →
+  `repurposed_structures 0.1.6 (mod, API 0.2, both)`, `no code: content
+  only, nothing to run` (`sdk-check-shipwreckend.log`). `fits` forwarded
+  → "doesn't apply" for a content mod (exit 2, the recorded n/a marker,
+  `sdk-fits-shipwreckend.log`). Version 0.1.6 verified unused.
+- `tools/e2e-shipwreckend.sh` through `build-slot.sh run --step e2e`
+  (BUILD_LOCAL unset forwarded attempt; the runner kept the offscreen
+  legs local under its e2e guard — scoped-local, slices 3-6 precedent),
+  all three legs in one lease (`runner-shipwreckend.log`), count-agnostic
+  content grep (≥1 mod). No screenshot was taken (offscreen run; proof is
+  the parsed `ctl find-block` deltas):
+  - `e2e-shipwreckend-pass.log` — `PASS` + `EXIT:0`: unknown id
+    `shipwreck_nope` and the three blocked shipwrecks refused with the
+    exact parsed chat text `There is no structure with type "…"`;
+    `shipwreck_end` answered `Generated structure "…"` at a fresh site
+    and added **+141 purpur_block** (≥129 census minimum). Bounded prior
+    legs in the same run: `pyramid_snowy` +7940 snow_block (≥2606),
+    `igloo_mushroom` +49 (≥49), `ruins_nether` +405 (≥32).
+  - `e2e-shipwreckend-selftest.log` — `SELFTEST=1`: `FAIL: selftest: the
+    shipwreck_end has no end_stone block, so this assertion fails as
+    designed` + `EXIT:1`.
+  - `e2e-shipwreckend-nocontent.log` — `NO_CONTENT=1`: `FAIL:
+    shipwreck_end is not carried …` + `EXIT:1`.
+- `check-e2e-logs.py repurposed_structures --strict` and
+  `check-slice.py repurposed_structures --strict`: run fresh after this
+  section; see the slice report
+  `var/migration/slice-repurposed_structures-shipwreckend.md` for the
+  recorded exits. No publishing in this slice: the orchestrator appends
+  the 0.1.6 Update record (the re-cut 0.1.5 was published at `11cd443`;
+  this slice ships only 0.1.6 bytes).
+
 ## Next slice
 
-Gate `shipwreck_end` first (the one GREEN-deferred row in
-`gate-nextfamily.log`: `generic_jigsaw_structure`
-`shipwrecks/end.json:2`, empty processor closure, 18 templates in the
-single `shipwrecks/end` pool): census the pool element weights and
-per-template placed-block counts to pin a signature threshold (minimum
-over the pool elements for a block no processor touches, since there
-are none), carry it as content exactly like slices 3-6 (kind stays
-`mod`), and prove a fresh-site `/place structure
-repurposed_structures:shipwreck_end` whose parsed `ctl find-block`
-delta meets that threshold, plus the unknown-id refusal with exact
-text, `SELFTEST=1` inversion, `NO_CONTENT=1` control, and bounded
-`pyramid_snowy` snow_block ≥2606 and `igloo_mushroom`
-red_mushroom_block ≥49 prior legs in the same run. If that gate fails
-for a template/pool reason, the next gate is the broad villages slice:
-11 villages whose only strict-gate extras are the pin-decodable
-`minecraft:block_ignore` and
-`waterlogging_when_replacing_water_processor` forms
-(`processor.rs` block_ignore arm; carry `PROCESSORS` waterlog mapping),
-which needs its own census for the vanilla `minecraft:village/*` pool
-closure before any carry. Re-check
-`blocked(force_place_mushroom_blocks_processor)` at every new pin
-before other work.
+Gate the broad villages slice first: 11 villages whose only strict-gate
+extras are the pin-decodable `minecraft:block_ignore` and
+`waterlogging_when_replacing_water_processor` forms (`processor.rs`
+block_ignore arm at the current pin; carry `PROCESSORS` waterlog
+mapping), which needs its own census for the vanilla `minecraft:village/*`
+pool closure (weights, per-template placed counts, signature threshold =
+minimum over elements for a processor-untouched block) before any carry,
+exactly like the shipwreck_end gate. Carry as content (kind stays `mod`)
+only the variants whose closure decodes, and prove a fresh-site
+`/place structure repurposed_structures:<village>` whose parsed
+`ctl find-block` delta meets the census threshold, plus unknown-id
+refusal with exact text, `SELFTEST=1` inversion, `NO_CONTENT=1` control,
+and bounded `shipwreck_end` purpur_block ≥129, `pyramid_snowy` snow_block
+≥2606 and `igloo_mushroom` red_mushroom_block ≥49 prior legs in the same
+run. Re-check `blocked(force_place_mushroom_blocks_processor)` at every
+new pin before other work.
