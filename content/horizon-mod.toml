@@ -1,0 +1,10 @@
+id = "repurposed_structures"
+name = "Repurposed Structures (Outposts, Witch Huts, Mineshafts and Ruins)"
+version = "0.1.2"
+description = """Repurposed Structures' outposts (18), witch huts (6), mineshafts (15: 10 Overworld starts laid out under the terrain with horizon:piece_limited layout=mineshaft, and 5 Nether jigsaw variants), ruins_land (4: cold, hot, icy, warm, with vanilla rule/capped processors) and ruined_portal_end (1), carried as worldgen data: structures, structure sets, template pools, processor lists and their 476 structure templates, biome tags and chest loot. The mod's other families are not carried yet (see the port's notes.md)."""
+authors = ["TelepathicGrunt (original mod)", "Horizon port: ATM10 campaign"]
+# A content mod: worldgen data, no code (API 0.2).
+api = "0.2"
+side = "both"
+# registries: "May add blocks, items, mob effects and entity types to your worlds".
+capabilities = ["registries"]

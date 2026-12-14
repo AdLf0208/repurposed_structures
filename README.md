@@ -1,60 +1,54 @@
-# Repurposed Structures — a Horizon port
+# Repurposed Structures (Horizon port) — outposts and witch huts
 
-**Repurposed Structures** is a Minecraft mod. Reusing and modifying vanilla structures for extra variety!. This repository is a **port of it to [Horizon](https://github.com/horizon-rust/horizon)**, the Rust engine for Minecraft Java 26.3. It carries the complete source of the port plus the content files it ships, and installs as a single `.hmod` package.
+A **content** `.hmod` for Minecraft Java 26.3 on Horizon: Repurposed
+Structures' **outposts** (18: 11 overworld, 5 nether, 1 ocean, 1 end) and
+**witch huts** (6), carried as worldgen data — structures, structure sets,
+template pools, processor lists, 211 structure templates, biome tags and chest
+loot.
 
-Upstream: [TelepathicGrunt/RepurposedStructures](https://github.com/TelepathicGrunt/RepurposedStructures) — licence **LGPL-3.0-only**.
+- Original mod: **Repurposed Structures 7.5.22** by **TelepathicGrunt**
+  (<https://github.com/TelepathicGrunt/RepurposedStructures>).
+- Licence: **LGPL-3.0-only**, the original mod's licence (see `LICENSE` and
+  `LICENSE-NOTICE.md`). This port is an alteration of that mod's data for
+  Horizon; its complete source is this repository.
+- Package: `repurposed_structures.hmod` (644,576 B, sha256
+  `7391044b6574e3b932d515ccb3145aec2c2f5349d1f6314787e253e801eec3de`),
+  manifest `api = "0.2"`, `side = "both"`, `capabilities = ["registries"]`.
+- Built and verified against Horizon `1d63e0a5a37a7a708eb0b32b49bf0dfeb28ed8a9`.
 
-| | |
-|---|---|
-| Upstream mod | Repurposed Structures ([source](https://github.com/TelepathicGrunt/RepurposedStructures)) |
-| Ported to | Horizon 0b14f8a, Minecraft Java 26.3, mod API `0.2` |
-| Package | `repurposed_structures.hmod` (install it with the Horizon launcher) |
-| Licence | **LGPL-3.0-only** — the upstream mod's licence; see [Licence and credit](#licence-and-credit) |
+## What it does
 
-## What this port implements
+The 24 structures join their biome tags' biomes (forests, taigas, savannas,
+badlands, deserts, jungles, icy, mangrove, mushroom fields, the Nether's
+crimson/warped/soul/basalt, the ocean floor and the End's outer islands), with
+the mod's own start rules (a biome radius check, terrain height band, no start
+in liquid) and its layout rules (burying, height allowance, land search for the
+Nether variants) carried as the game's `horizon:start_checks` and
+`horizon:piece_limited` data. Their pillar processors become the game's own
+`horizon:pillar`/`horizon:bottom_pillar`, and the waterlogging one becomes
+`horizon:waterlog_in_world_water`, so the outposts stand on pillars and the
+witch huts' trigger blocks become log columns. Chests use the mod's own loot
+tables.
 
-The port's behaviour is recorded in the repository's `notes.md` (the campaign's per-mod record); this slice ships what that file describes.
+## What it does not
 
-## Not yet ported
+The rest of Repurposed Structures is not carried yet: mansions, monuments,
+mineshafts, villages, pyramids, temples, ancient cities, igloos, ruins, ruined
+portals, shipwrecks, cities, the jungle fortress, the underground bastion and
+the strongholds. Their Java structure types and processors have no data form at
+this Horizon pin (mineshafts do and are the next slice). Inside the carried
+subset, three platform limits are recorded in `notes.md`: structure
+`spawn_overrides` are not read for a mod's structures, the End outpost's
+shulker feature is Java-only, and `remove` keys in biome tags are ignored.
 
-- **The rest of the mod is not carried.** Mansions and monuments (12) have no
-- **Structure `spawn_overrides` are not read for a mod's structures.** The
-- **The End outpost spawns no shulkers.** `outposts/end/shulker_pool` names
-- **`remove` keys in biome tags are ignored** by the content loader (it merges
-- **`y_allowance` no longer clips pieces.** The game keeps `min_y`/`max_y` as
-- **No `horizon:piece_limited.pieces`.** The outpost and witch-hut families
-- **Advancements, `structure_map_trades`, `loot_modifiers`, `rs_spawners`,
+## Rebuilding
 
-## Installing
-
-1. Install the [Horizon launcher](https://github.com/horizon-rust/horizon/releases) (0.2.70 or newer).
-2. Add `repurposed_structures.hmod` to the instance's mods.
-3. The package is pinned to a specific Horizon build; the launcher checks that pin.
-
-## Licence and credit
-
-Repurposed Structures was created by its upstream authors; the code, models and assets in the original mod
-remain theirs and are used here under **LGPL-3.0-only**. The Rust in this repository is a clean-room
-rewrite for Horizon, not a translation of the original source.
-
-- `LICENSE` — the upstream licence text.
-- `LICENSE-NOTICE.md` — what this port carries and where it came from.
-- The upstream project: https://github.com/TelepathicGrunt/RepurposedStructures
-
-## Technical details
-
+```sh
+python3 tools/carry.py          # jar -> content/, deterministic
+python3 tools/carry.py --check  # fails if content/ differs from the jar
+python3 tools/verify.py         # every reference resolves, 26.3 shapes only
+cd content && cargo horizon-mod build && cargo horizon-mod check ../repurposed_structures.hmod
 ```
-horizon-mod.toml   package manifest (id, version, api, [native] pin)
-Cargo.toml         the crate; depends on `horizon-mod-api` from the fetched SDK
-src/               lib.rs (the one `impl Hooks`), runtime.rs (pure logic + tests), glue
-assets/ data/      the content the package ships
-tools/             content generators and the e2e scenario
-```
 
-- Build: `cargo horizon-mod build` (packages; it does not compile against the game).
-- Test: `cargo test`, `cargo clippy --all-targets -- -D warnings`.
-- In-game: `ports/tools/launcher-game.sh run repurposed_structures` in the campaign tree, or install the
-  `.hmod` and play; the harness scenario is `tools/e2e.sh`.
-
-This repository is generated from the campaign's port at `ports/repurposed_structures/`; the port's own
-`notes.md` is the full record (decisions, traps, evidence).
+The jar is kept as licence evidence at
+`ports/_shared/licence-cache/repurposed_structures-7.5.22+1.21.1-neoforge.jar`.

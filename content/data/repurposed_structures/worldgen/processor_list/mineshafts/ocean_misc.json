@@ -1,0 +1,52 @@
+{
+  "processors": [
+    {
+      "rules": [
+        {
+          "output_state": {
+            "id": "minecraft:structure_void"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "location_predicate": {
+            "phase_to_test_for": "AIR",
+            "invert_condition": false,
+            "predicate_type": "horizon:matter_phase"
+          }
+        }
+      ],
+      "processor_type": "minecraft:rule"
+    },
+    {
+      "rules": [
+        {
+          "output_state": {
+            "id": "minecraft:structure_void"
+          },
+          "input_predicate": {
+            "block": "minecraft:water",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "block": "minecraft:iron_chain",
+            "predicate_type": "minecraft:block_match"
+          }
+        }
+      ],
+      "processor_type": "minecraft:rule"
+    },
+    {
+      "processor_type": "horizon:mineshaft_sky_view"
+    },
+    {
+      "processor_type": "horizon:close_off_air_sources",
+      "weighted_list_of_replacement_blocks": [
+        {
+          "block": "minecraft:prismarine",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:jigsaw",
+  "start_pool": "repurposed_structures:ruins/land_icy/start_pool",
+  "size": 2,
+  "biomes": "#repurposed_structures:has_structure/ruins/land_icy",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "start_height": {
+    "absolute": 0
+  },
+  "spawn_overrides": {},
+  "horizon:start_checks": {
+    "terrain_radius": 1,
+    "terrain_range": 8,
+    "liquid": "lowest"
+  },
+  "horizon:piece_limited": {
+    "library": "repurposed"
+  }
+}

@@ -1,10 +1,21 @@
 id = "repurposed_structures"
-name = "Repurposed Structures (Outposts and Witch Huts)"
-version = "0.1.0"
-description = """Repurposed Structures' outposts (18: overworld, nether, ocean and end) and witch huts (6), carried as worldgen data: structures, structure sets, template pools, processor lists and their 211 structure templates, biome tags and chest loot. A first slice of TelepathicGrunt's mod for Horizon; the other families are not carried yet (see the port's notes.md)."""
+name = "Repurposed Structures (Outposts, Witch Huts, Mineshafts and Ruins)"
+version = "0.1.2"
+description = """Repurposed Structures' outposts (18), witch huts (6), mineshafts (15: 10 Overworld starts laid out under the terrain with horizon:piece_limited layout=mineshaft, and 5 Nether jigsaw variants), ruins_land (4: cold, hot, icy, warm, with vanilla rule/capped processors) and ruined_portal_end (1), carried as worldgen data: structures, structure sets, template pools, processor lists and their 476 structure templates, biome tags and chest loot. The mod's other families are not carried yet (see the port's notes.md)."""
 authors = ["TelepathicGrunt (original mod)", "Horizon port: ATM10 campaign"]
 # A content mod: worldgen data, no code (API 0.2).
 api = "0.2"
 side = "both"
 # registries: "May add blocks, items, mob effects and entity types to your worlds".
 capabilities = ["registries"]
+# Port record only — NOT shipped. The delivered package is built from
+# content/, whose horizon-mod.toml deliberately has no [native] section:
+# this is a content-only .hmod (registry kind = "mod"), and a [native]
+# section in the shipped manifest would make fetch reject it as a native
+# package. The section below records the campaign pin this package was
+# built, checked and proven at 11cd443; do not build a package from this
+# root manifest. (Precedent: ports/underground_villages/horizon-mod.toml.)
+[native]
+game = "26.3"
+horizon = "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

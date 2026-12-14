@@ -1,0 +1,413 @@
+# Repurposed Structures — port notes
+
+Ported from **Repurposed Structures 7.5.22+1.21.1-neoforge** (TelepathicGrunt),
+the 1.21.1 NeoForge jar ATM10 ships, for Minecraft Java 26.3 on Horizon
+**`1d63e0a5a37a7a708eb0b32b49bf0dfeb28ed8a9`** with horizon-mixins
+**`5a64af938ec86b00d53d16a408aabc0038fb3e57`** (schema 6).
+
+**Class + tier:** `content` / `data` (source map row `repurposed_structures`,
+`ports/_shared/source-map/atm10-sources.csv:399`).
+**Approach:** carry-over, as `docs/modpacks.md` §4 describes for a data-tier
+structure mod — a **content** `.hmod` (API 0.2, `capabilities = ["registries"]`),
+no code, no `.hnmod`, no mixins, no `horizon-native.json`. The worldgen types
+the target cannot read are rewritten into the game's own data keys
+(`horizon:start_checks`, `horizon:piece_limited`, `horizon:pillar`,
+`horizon:bottom_pillar`, `horizon:waterlog_in_world_water`) by
+`tools/carry.py`, exactly as `horizon-port-pack` does for a whole pack.
+
+**Status:** `ported-partial` — slice 1 (the outpost and witch-hut families,
+24 structures), slice 2 (the mineshaft family, 15 carryable structures) and
+slice 3 (ruins_land cold/hot/icy/warm plus ruined_portal_end, 5 structures)
+are carried; the mod's other families are listed as gaps below. The package
+is a content `.hmod` and the in-game leg uses the shared unmodded 26.3 game;
+no native pin field exists in the shipped manifest (the root
+`horizon-mod.toml` carries the campaign pin as a port record only, the
+`underground_villages` precedent). Slices 1–2 were built at the retired
+`0a875da`/`1d63e0a` pins; slice 3 (0.1.2) is built, checked and proven at
+pin **`11cd4438f756aa5ed1fb90802dfde0cf7a9e38be`** with the shared
+`horizon-11cd443` game/ctl pair and the default prepared 26.3 resources
+(which now carry `block-tags.json`).
+
+## Licence — read from the artefact, rank 1 (copyleft)
+
+- The jar's `META-INF/neoforge.mods.toml` says
+  `license="https://github.com/TelepathicGrunt/RepurposedStructures/blob/latest-released/LICENSE"`;
+  the jar ships **no** `LICENSE` file of its own (checked: no `LICEN*`/`NOTICE*`
+  entry anywhere in 8.2 MB), and the source-map row records `LGPL-3.0-only`.
+  That URL is the repository's licence file, the **GNU Lesser General Public
+  License v3.0**.
+- The port therefore ships the **LGPL-3.0 text** (`LICENSE`, 42,098 B,
+  sha256 `996af0513df21f7496288951c41428a03c174e9e4a9d63665c57d670f845ccb1`)
+  and `LICENSE-NOTICE.md` naming the authors and what was taken. The package
+  cannot carry non-content files (the format packs `assets/` and `data/` only),
+  so both texts are also inside it as `data/repurposed_structures/license.txt`
+  and `data/repurposed_structures/license-notice.md`, written by `carry.py`
+  from the port-root copies.
+- Rank 1: publishable under the same licence with the complete corresponding
+  source (this directory); publishing still needs the maintainer's approval
+  (ARCHITECTURE.md §8). Nothing here is ARR.
+
+## What is carried — slice 1 (outposts and witch huts)
+
+| Piece | Count |
+|---|---:|
+| structures | 24 (18 outposts: 11 overworld, 5 nether, ocean, end; 6 witch huts) |
+| structure sets | 5 (`outposts_overworld`, `outposts_nether`, `outposts_ocean`, `outposts_end`, `witch_huts_overworld`) |
+| template pools | 80 |
+| processor lists | 21 |
+| structure templates (`.nbt`) | 211, byte-identical |
+| placed features | 2 (`chorus_plant_checked`, `mobs/shulker_mob`) |
+| loot tables | 19 (`chests/outposts/*`, `shulker_boxes/outposts/end`, `chests/lucky_pool`) |
+| biome tags | 45 (24 `has_structure/*` + 21 `collections/*` they name) |
+| structure-set tags | 3 (the avoidance tags the carried sets name) |
+| distinct block ids in the templates | 219, **all present under the same id in 26.3** |
+| files in the slice-1 package | 413 (superseded by the 0.1.1 package below) |
+| slice-1 package | `repurposed_structures.hmod`, 644,576 B, sha256 `7391044b6574e3b932d515ccb3145aec2c2f5349d1f6314787e253e801eec3de` |
+
+### Slice 2 adds the mineshaft family
+
+| Piece | Slice-2 count | Combined total in `content/` |
+|---|---:|---:|
+| structures | 15 (10 `generic_mineshaft` + 5 Nether jigsaws) | 39 |
+| structure sets | 3 | 8 |
+| template pools | 141 | 221 |
+| processor lists | 69 | 90 |
+| structure templates (`.nbt`) | 211 | 422 |
+| placed features | 66 | 68 |
+| loot tables | 0 new | 19 |
+| biome tags | 22 | 67 |
+| distinct block ids in templates | +15 (234 total), all in 26.3 | 234 |
+
+### Slice 3 adds ruins_land and ruined_portal_end
+
+| Piece | Slice-3 count | Combined total in `content/` |
+|---|---:|---:|
+| structures | 5 (`ruins_land_{cold,hot,icy,warm}`, `ruined_portal_end`) | 44 |
+| structure sets | 2 (`ruins_overworld`, `ruined_portals_end`) | 10 |
+| template pools | 17 (16 ruins + 1 portal) | 238 |
+| processor lists | 4 (the four `*_randomize` rule/capped lists) | 94 |
+| structure templates (`.nbt`) | 54 (52 ruins + 2 portal), byte-identical | 476 |
+| placed features | 4 (`dense_dead_bush`, `dense_large_fern`, `dense_tall_grass`, `decor/icy_ruins_powder_snow`) | 72 |
+| loot tables | 10 chest + 4 archaeology (capped `append_loot`) | 33 |
+| biome tags | 6 | 73 |
+| distinct block ids named (verify palette count) | +20 (254 total), all in 26.3 | 254 |
+
+Gate first (`gate-ruins.log`): both families are
+`repurposed_structures:generic_jigsaw_structure` in the jar (five
+definitions cited file+line there), their processor closures are only
+`minecraft:rule` and `minecraft:capped` (the portal uses `minecraft:empty`),
+and pin 11cd443 decodes both
+(`crates/horizon-world/src/worldgen/structure/processor.rs:783,795`;
+predicates at `rule_test.rs:150,151,162`). No Java-only processor sits on
+either family's processors, so kind stays `mod` (content-only); no native
+code was needed. Version 0.1.2 was unused (publish tree tops at 0.1.0, the
+port's previous package was 0.1.1, and no 0.1.2 record exists in the tree).
+Changelog 0.1.2: carry ruins_land (cold, hot, icy, warm) and
+ruined_portal_end as worldgen data with their vanilla rule and capped
+processors, archaeology loot for their suspicious blocks, and prove all
+five placements in game against census signature thresholds.
+
+The 15 carried structures are `mineshaft_{birch,dark_forest,desert,icy,jungle,
+ocean,savanna,stone,swamp,taiga}` (the ten `generic_mineshaft` starts, which
+get `"layout": "mineshaft"`) and `mineshaft_{basalt,crimson,nether,soul,warped}`
+(the five Nether jigsaw variants, generic layout with their `y_allowance` and
+land search). `mineshaft_end` is a Java End structure type and stays
+**not ported**. The 26.3 `chain` → `iron_chain` rename is applied to all 115
+references in 74 carried worldgen files; no `minecraft:chain` survives in the
+package.
+
+`tools/carry.py --check` proves the tree is reproducible from the jar;
+`tools/verify.py` proves it is whole (every pool, template, processor list,
+placed feature, loot table and tag a carried structure reaches is present, each
+jigsaw block's target pool resolves, every block id exists in 26.3, and no
+1.21.1 shape or mod processor type survived).
+
+## The rewrites, one by one (every one is in `tools/carry.py`)
+
+| From (1.21.1, the mod) | To (26.3, the game) | Files |
+|---|---|---|
+| `type: repurposed_structures:generic_jigsaw_structure` / `…generic_nether_jigsaw_structure` | `minecraft:jigsaw` | 24 |
+| `valid_biome_radius_check` | `horizon:start_checks.biome_radius` | 13 |
+| `terrain_height_radius_check` / `allowed_terrain_height_range` | `horizon:start_checks.terrain_radius` / `.terrain_range` | 1 |
+| `cannot_spawn_in_liquid: true` | `horizon:start_checks.liquid: "lowest"` | 0 in this subset |
+| `y_allowance.{min_y_allowed,max_y_allowed}` | `horizon:start_checks.{min_y,max_y}` and `horizon:piece_limited.{min_y,max_y}` | 2 |
+| `burying_type`, `use_bounding_box_hack`, `land_search_direction` | `horizon:piece_limited.{burying,use_expansion_hack,land_search}` (and `use_expansion_hack` on the structure) | 24 get `horizon:piece_limited`; 18 had `use_bounding_box_hack`, 5 a land search, 1 a burying type |
+| `placement.type: repurposed_structures:advanced_random_spread` | `minecraft:random_spread` | 5 |
+| `placement.min_distance_from_world_origin` | `horizon:min_distance_from_world_origin` | 1 (outposts_end) |
+| `placement.super_exclusion_zone` (a set tag) | `horizon:exclusion_zone` with the tag expanded to set ids | 3 |
+| `{"Name","Properties"}` block states in processor lists | `{"id","properties"}` | all 21 lists that hold states |
+| `repurposed_structures:pillar_processor` | `horizon:pillar` | 9 |
+| `repurposed_structures:bottom_pillar_processor` | `horizon:bottom_pillar` | 13 |
+| `repurposed_structures:waterlogging_when_replacing_water_processor` | `horizon:waterlog_in_world_water` | 15 |
+| `pillar_processor_list: "…:outposts/bottom_pillar_overworld"` | the list written inline (one level, as the game reads it) | 13 |
+| `type: repurposed_structures:generic_mineshaft` | `minecraft:jigsaw` + `horizon:piece_limited.library="repurposed"`, `"layout": "mineshaft"` | 10 |
+| `repurposed_structures:mineshaft_sky_view_processor` | `horizon:mineshaft_sky_view` | 69 |
+| `minecraft:chain` in worldgen JSON (1.21.1 id) | `minecraft:iron_chain` (26.3 id) | 115 references in 74 files |
+| `repurposed_structures:matter_phase_rule_test` / `…piece_origin_axis_aligned_linear_pos_rule_test` | `horizon:matter_phase` / `horizon:piece_origin_axis_aligned_linear_pos` (the engine's data forms, same fields) | 102 + 101 predicates |
+| `minecraft:rule` / `minecraft:capped` processor lists (ruins, slice 3) | unchanged except the `{Name,Properties}` → `{id,properties}` state rewrite; `limit: 5` is the pin's int-provider form | 4 lists (rule + capped append_loot each) |
+| `cannot_spawn_in_liquid: true` (the four ruins_land starts) | `horizon:start_checks.liquid: "lowest"` | 4 |
+| capped delegate `append_loot` archaeology tables | carried as loot tables so the suspicious gravel/sand the delegate creates brushes non-empty | 4 (`archaeology/ruins_land_*`) |
+| `structure_void_processor`, `spawner_randomizing_processor` | **dropped** (Java-only; no data form) — recorded gaps, not defects | 69 and 15 |
+
+Templates are copied **byte-identical**: 26.3's template reader accepts both
+`Name`/`Properties` and `id`/`properties`, and none of the 219 block ids the
+subset uses was renamed between 1.21.1 and 26.3 (checked against the prepared
+`registries.json`), so no NBT was touched.
+
+## Parity coverage (jar family → in-game proof, or the honest reason)
+
+| Family (jar) | Status | Proof / reason |
+|---|---|---|
+| outposts (18) | tested | `e2e-pass.log`: place + oak-plank/fence/chest delta + loot read-back; vanilla end-city differential |
+| witch huts (6) | tested | `e2e-pass.log`: place + oak-plank delta |
+| `generic_mineshaft` (10) | tested | `e2e-mineshaft-pass.log`: each places with a rail delta; nearest rail y ≤ 62 proves `layout=mineshaft` buried it |
+| Nether mineshaft jigsaws (5) | tested | `e2e-mineshaft-pass.log`: each places with a rail delta (generic land-search layout) |
+| mansions (8), monuments (4) | not ported | Java structure types; the jar has **no** pools or templates for them |
+| `mineshaft_end` (1) | not ported | Java End structure type (`min_island_thickness_allowed`), no data form |
+| ruins_land (4: cold, hot, icy, warm) | tested | `e2e-ruins-pass.log`: fresh-site deltas of stone_brick_stairs (cold +29, icy +4, warm +40; census min 2) and sandstone_stairs (hot +38; census min 7); unknown-id refusal in the same run, `SELFTEST=1` and `NO_CONTENT=1` legs exit 1 |
+| ruined_portal_end (1) | tested | `e2e-ruins-pass.log`: fresh-site delta of +20 purpur_block (census min 20 over end_1/end_2) |
+| villages (14), pyramids (11), temples (7), ancient cities (3), igloos / shipwrecks / cities / fortress / bastion / strongholds (15), ruins_nether (1) | not ported | need Java processors with no data form (`noise_replace_with_properties`, `structure_surface`, `tick_blocks`, `flood_with_water`, `force_place_mushroom_blocks`, …) or Java structure types; ruins_nether is the exception measured in slice 3 — only `minecraft:rule` + pillar processors, so it is the next slice (see Next slice) |
+| `decor/*` placed features (10) + ruins feature elements (4) | not ported (elements) | mod Java configured-feature types (`decor/*`, and the ruins' `decor/icy_ruins_powder_snow` whose configured type is `repurposed_structures:structure_powder_snow`); the ruins' `dense_tall_grass`/`dense_large_fern` point at vanilla `minecraft:random_patch` configured features the carry does not write, so those pool elements place nothing (same shape as the End shulker gap); `dense_dead_bush` points at the vanilla configured feature and can work |
+| `structure_void_processor` (69), `spawner_randomizing_processor` (15) | not ported | Java processors with no data form; dropped by the carry and recorded |
+| advancements, `structure_map_trades`, `loot_modifiers`, `rs_spawners`, `structure` tags, `rs_pieces_spawn_counts` | not ported | read by the mod's Java code; neither carried family references them |
+
+Every in-game assertion is fail-capable: the unmodded control (`EXIT:1`) and
+the `SELFTEST=1` leg (`EXIT:1`) invert the same reads, and their verdict lines
+stay in the logs (see Verification).
+
+## Gaps (honest slice boundary)
+
+1. **The rest of the mod is not carried.** Mansions and monuments (12) have no
+   pools or templates at all — they are built by Java structure types.
+   Mineshafts (15 of 16) were carried in slice 2; `mineshaft_end` is a Java End
+   type and stays `not ported`. Ruins_land and ruined_portal_end were carried
+   in slice 3 (vanilla `rule`/`capped` processors only, gate-green).
+   Villages, pyramids, temples, ancient cities, igloos, shipwrecks, cities,
+   the jungle fortress, the underground bastion and the strongholds each need
+   at least one Java processor with no data form (`noise_replace_with_properties`,
+   `structure_surface`, `tick_blocks`, `force_place_mushroom_blocks`,
+   `random_replace_with_properties`, `remove_floating_blocks`,
+   `flood_with_water`, `fill_end_portal_frame`, `block_removal_post`,
+   `coral_alive_dead`, `post_process_list`, `super_gravity`, `air_processor`,
+   `end_gateway`) or a Java structure type (`shipwreck_nether_structure`,
+   `city_nether_structure`, `stronghold_end`, `mineshaft_end`), re-measured
+   per family in slice 3 (igloos, for example, are blocked by
+   `force_place_mushroom_blocks_processor` alone). One measured exception
+   remains: `ruins_nether` (1 structure, `generic_nether_jigsaw_structure`)
+   closes over only `minecraft:rule` plus the already-carried pillar
+   processor (`horizon:pillar`), 2 pools and 5 templates — gate its
+   `ledge_spot_offset` handling at the next pin touch, then carry it.
+   Two gaps inside the carried mineshafts are recorded too:
+   `structure_void_processor` (69) and `spawner_randomizing_processor` (15)
+   have no data form and are dropped; the ten `decor/*` placed features are
+   mod Java configured features, so their jigsaw feature elements place
+   nothing (the rails, planks and fences do place). The ruins' feature
+   elements have the same shape (see the parity table): the icy powder-snow
+   element's configured type is Java-only, and the tall-grass/large-fern
+   patches' configured features are not written by the carry.
+2. **Structure `spawn_overrides` are not read for a mod's structures.** The
+   game loads them from `data/minecraft/worldgen/structure` in the resource
+   root (`mobs/spawn_selection.rs:635`), not from a mod's bundle, so the
+   outposts' pillager/piglin and the witch huts' witch/cat overrides do
+   nothing at this pin. The structures themselves place; only their
+   structure-defined mob spawns are missing.
+3. **The End outpost spawns no shulkers.** `outposts/end/shulker_pool` names
+   the placed feature `repurposed_structures:mobs/shulker_mob`, whose
+   configured feature is the mod's Java type `repurposed_structures:shulker_mob`;
+   the configured feature is not carried, so the element places nothing. The
+   same pool's chorus plants work (`chorus_plant_checked` →
+   `minecraft:chorus_plant`).
+4. **`remove` keys in biome tags are ignored** by the content loader (it merges
+   `values` and honours `replace`; `docs/mods.md`). Every `remove` the carried
+   tags hold subtracts `#repurposed_structures:collections/oceans`, which none
+   of the carried `collections/*` contains, so the effective biome sets are
+   unchanged. Recorded in case a later family's tag relies on it.
+5. **`y_allowance` no longer clips pieces.** The game keeps `min_y`/`max_y` as
+   start/layout rules in `horizon:piece_limited` but does not clip a piece that
+   reaches past them; the two structures with a `y_allowance` (end/backed
+   outposts) could place one piece outside the band the mod would clip.
+6. **No `horizon:piece_limited.pieces`.** The outpost and witch-hut families
+   ship no `rs_pieces_spawn_counts` file, so the piece caps list is empty (the
+   mod has none for them either).
+7. **Advancements, `structure_map_trades`, `loot_modifiers`, `rs_spawners`,
+   `structure` tags (`explorer_maps`)** are read by the mod's Java code and are
+   not used by these two families; the End outpost's shulker box names
+   `repurposed_structures:explorer_maps/ancient_city_end`, which the mod builds
+   in code, so that one chest entry is empty.
+
+## Upstream defects fixed
+
+**None found in this subset.** Checked and found consistent: every pool
+element's `location` is a template the jar ships; every jigsaw block's `pool`
+is a pool in the jar; every `processor_type` in the 21 carried lists is
+`minecraft:` or one of the three the target runs; every `spawn_overrides`
+entity id exists; every loot entry's item id exists; the 219 template block
+ids all exist in 26.3 (the 1.21.1 `chain` → 26.3 `iron_chain` rename the
+campaign records elsewhere does not occur in these templates). One deviation,
+not a defect: the four avoidance tags name RS sets this slice does not carry
+(`villages_overworld`, `villages_mushroom`, `pyramids_overworld`,
+`ancient_cities_*`); the game skips names nobody defines, so the carried
+outposts still keep away from vanilla's `villages`, `pillager_outposts`,
+`ocean_monuments` and `end_cities`, and would from the RS villages too if they
+were carried.
+
+Skills: superpowers/using-superpowers,writing-plans,test-driven-development,systematic-debugging,verification-before-completion; BeautifulRust/rust-best-practices,rust-port
+
+## Verification (fresh evidence in `ports/_shared/evidence/repurposed_structures/`)
+
+1. `python3 tools/carry.py --check` → `carry --check: content/ matches the jar`
+   (exit 0): the 413 content files are exactly what the jar produces.
+2. `python3 tools/verify.py` → `PASS: every reference resolves and every shape
+   is 26.3` (exit 0): 24 structures (18 + 6), 5 sets, 80 pools, 21 processor
+   lists, 211 templates, 2 placed features, 19 loot tables, 45 biome tags,
+   3 set tags, 219 blocks, all in the 26.3 registry.
+3. `cargo horizon-mod build` (in a build slot, `BUILD_LOCAL=1`: the far box has
+   no `cargo-horizon-mod`) twice → the same sha256 both times:
+   `7391044b6574e3b932d515ccb3145aec2c2f5349d1f6314787e253e801eec3de`
+   (644,576 B, 413 files).
+4. `cargo horizon-mod check repurposed_structures.hmod` → `no code: content
+   only, nothing to run`, the manifest parsed, 0 code checks.
+5. In game (`tools/e2e.sh`, run inside a build-slot lease on the shared
+   `1d63e0a` binaries):
+   - `e2e-pass.log` — `PASS` + `EXIT:0`: the content loads
+     (`content from 1 mod(s)`), `/place structure
+     repurposed_structures:outpost_oak` at `896,80,-1536` added **351 oak
+     planks, 191 oak fences, 1 chest**, and the chest held the mod's loot (iron
+     ingot, apple, wheat, experience bottle, oak log); `/place structure
+     repurposed_structures:witch_hut_oak` at `1072,80,-2144` added **84 oak
+     planks**; the vanilla control `minecraft:end_city` at `3064,80,-89`
+     added **1,933 purpur and 0 oak planks / 0 cobblestone**.
+   - `e2e-selftest.log` — `SELFTEST=1`: the same read-back expects
+     `minecraft:purpur_block` among the outpost's added blocks and fails:
+     `FAIL: selftest: the outpost has no purpur block…` with `EXIT:1`. The
+     assertions can fail.
+   - `e2e-nocontent.log` — `NO_CONTENT=1` (launched without `--dev-mod`): the
+     same `/place` answers `There is no structure with type
+     "repurposed_structures:outpost_oak"`, `PASS` + `EXIT:0`. The ids come from
+     the pack.
+6. `python3 ports/tools/check-e2e-logs.py repurposed_structures --strict` →
+   `logs=3 ok=3 missing-exit=0 bad-exit=0` (exit 0).
+
+The e2e is a **content** port's, so it runs under
+`build-slot.sh run --step e2e` (there is no `tools/horizon.py` to rebuild) and
+uses the pin's shared game and control binaries: `env CTL=… GAME=… tools/e2e.sh`.
+
+### Slice 2 verification (mineshafts)
+
+- `tools/gate` evidence `gate-mineshaft.log`: green before any edit (`layout`
+  key, port-pack mapping, three processor data forms, 15 carryable structures).
+- `tools/carry.py --check` → `carry --check: content/ matches the jar` (exit 0),
+  `carry-mineshaft.log`.
+- `tools/verify.py --resources <pin-matched 26.3>` → `PASS: every reference
+  resolves and every shape is 26.3` (exit 0), `verify-mineshaft.log`: 39
+  structures (18 outposts + 6 witch huts + 15 mineshafts), 8 sets, 221 pools,
+  90 processor lists, 422 templates, 68 placed features, 19 loot tables, 67
+  biome tags, 3 set tags, 234 block ids all in 26.3. It also fails on any
+  surviving `repurposed_structures:*_rule_test` id (the defect that dropped
+  every Overworld pool on the first attempt).
+- `tools/e2e-mineshaft.sh`, all four legs through `build-slot.sh run
+  --step e2e`, blocking to the last `EXIT:` line:
+  - `e2e-mineshaft-red.log` — against the slice-1 package: `FAIL: mineshaft_birch
+    added 0 rails, expected at least 1` + `EXIT:1`.
+  - `e2e-mineshaft-pass.log` — `PASS` + `EXIT:0`: all 15 structures answered
+    `Generated structure "…"` and added rails (15–834 each), and all 10
+    `generic_mineshaft` starts read back with their nearest rail at y 9–42,
+    below the surface — the parsed proof that `layout=mineshaft` ran.
+  - `e2e-mineshaft-nocontent.log` — unmodded control: `FAIL: mineshaft_birch is
+    not carried: There is no structure with type …` + `EXIT:1`.
+  - `e2e-mineshaft-selftest.log` — `FAIL: selftest: the birch mineshaft has no
+    purpur block, so this assertion fails as designed` + `EXIT:1`.
+- Final package (0.1.1): `repurposed_structures.hmod`, **1,096,139 B**, sha256
+  `5d6f8898b1b8b4ae08880166545801dbdcc55a272e90ad2f31798882236a786f`,
+  **940 entries**, rebuilt from the final tree after the rule-test fix;
+  `cargo horizon-mod check` → `no code: content only, nothing to run`.
+  `fits` answers "doesn't apply" for a content mod (`sdk-fits.log`): the
+  content-only marker, not a missing gate.
+- `check-e2e-logs.py repurposed_structures --strict` → `logs=7 ok=7
+  missing-exit=0 bad-exit=0` (exit 0); `verify-sdk-package.py
+  repurposed_structures` → `1/1 package(s) verified` (exit 0, `sdk-gate.log`).
+
+### Slice 3 verification (ruins_land + ruined_portal_end, pin 11cd443)
+
+- Gate log `gate-ruins.log` (also in `repin-11cd443/`): jar definitions,
+  pools, processor lists and templates cited file+line for both families;
+  pin `minecraft:rule`/`capped` decode and predicate forms re-derived;
+  template census thresholds (stone_brick_stairs ≥2, sandstone_stairs ≥7,
+  purpur_block ≥20); the one Java-only item in either closure is the icy
+  ruins' powder-snow placed-feature element, recorded as a gap, not a
+  processor blocker. Duplicate check at the top of the gate log: this file's
+  slice list ended at slice 2 and Gaps item 1 named these two families as
+  the next slice — not previously shipped.
+- TDD red first: `tools/verify.py` was extended to require the 4
+  ruins_land + 1 ruined_portal_end structures, pin-decodable predicate
+  types only, and carried `append_loot` tables; against the slice-2 tree it
+  failed for exactly that reason (`verify-ruins-red.log`, EXIT:1). Then
+  `tools/carry.py` was extended (families + processor-loot closure).
+- `tools/carry.py --check` → `carry --check: content/ matches the jar`
+  (exit 0): 44 structures (of which mineshafts 15, ruins/portal 5), 10 sets,
+  238 pools, 94 processor lists, 476 templates, 72 placed features, 33 loot
+  tables, 76 tags.
+- `tools/verify.py --resources <prepared 26.3>` → `PASS: every reference
+  resolves and every shape is 26.3` (exit 0): 44 structures, 10 sets, 238
+  pools, 94 processor lists, 476 templates, 72 placed features, 33 loot
+  tables, 73 biome tags, 3 set tags, 254 block ids all in 26.3.
+- Build through the slot runner with BUILD_LOCAL unset (forwarded; exit 0
+  first try, `build-ruins.log`): `cargo horizon-mod build` in `content/`,
+  copied to the port root. Final package (0.1.2):
+  `repurposed_structures.hmod`, **1,212,040 B**, sha256
+  `f9a60693cd0a5e917fbd66cd09acc9edd4c0fbf4d6adefdd6e141c0c1536b16c`,
+  **1046 entries**.
+- `cargo horizon-mod check repurposed_structures.hmod` (forwarded, exit 0)
+  → `repurposed_structures 0.1.2 (mod, API 0.2, both)`, `no code: content
+  only, nothing to run`. `fits` answers "doesn't apply" for a content mod
+  (exit 2 from the tool, the recorded n/a marker, `sdk-fits-ruins.log`).
+- `tools/e2e-ruins.sh` through `build-slot.sh run --step e2e` on the shared
+  `horizon-11cd443` pair, BUILD_LOCAL unset. The runner kept these legs
+  local (its offscreen/shared-binary guard, printed in each log); that is
+  the scoped-local exception for this offscreen e2e, after the forwarded
+  attempt. Blocking to the last `EXIT:` line:
+  - `e2e-ruins-pass.log` — `PASS` + `EXIT:0`: the unknown id
+    `repurposed_structures:ruins_land_nope` was refused with `There is no
+    structure with type …` in the same run; all five structures answered
+    `Generated structure "…"` at fresh sites and added signature blocks
+    over their census thresholds (cold +29 stone_brick_stairs ≥2, hot +38
+    sandstone_stairs ≥7, icy +4 stone_brick_stairs ≥2, warm +40 ≥2,
+    ruined_portal_end +20 purpur_block ≥20). Bounded prior legs in the
+    same run: `mineshaft_birch` +36 rails (second site; the first site
+    added 0) and the located `outpost_oak` +353 oak planks (≥20) — the
+    earlier families still place from the 0.1.2 package. No village family
+    is carried by this port, so the bounded prior legs are one mineshaft
+    and one outpost, one placement each, not the full slice-1/2 runs.
+  - `e2e-ruins-selftest.log` — `SELFTEST=1`: `FAIL: selftest: the cold
+    ruins has no purpur block, so this assertion fails as designed` +
+    `EXIT:1`.
+  - `e2e-ruins-nocontent.log` — `NO_CONTENT=1`: `FAIL: ruins_land_cold is
+    not carried: There is no structure with type
+    "repurposed_structures:ruins_land_cold"` + `EXIT:1`.
+- `check-e2e-logs.py repurposed_structures --strict` → `logs=10 ok=10
+  missing-exit=0 bad-exit=0` (exit 0); `verify-sdk-package.py
+  repurposed_structures` → `1/1 package(s) verified` (exit 0,
+  `sdk-gate-ruins.log`); `check-slice.py repurposed_structures --strict`
+  green after the root-manifest pin record and the `repin-11cd443/`
+  evidence copies. No publishing in this slice: the orchestrator appends
+  the 0.1.2 Update record.
+
+## Next slice
+
+Carry **`ruins_nether`** (1 structure,
+`repurposed_structures:generic_nether_jigsaw_structure`), from Gaps item 1
+as measured in slice 3: its closure is 2 pools, 5 templates and only
+`minecraft:rule` plus `pillar_processor` (already `horizon:pillar`) — no
+Java-only processor. First gate its `ledge_spot_offset: -1` (the jar
+definition's one field the existing carry does not map) against the pin's
+piece-limited keys; if the pin cannot express it, record
+`blocked(ledge_spot_offset)` with the symbol instead of dropping it
+silently. It fits the data tier exactly as ruins_land did (content carry,
+kind stays `mod`). In-game proof: `/place structure
+repurposed_structures:ruins_nether` at a fresh site must add
+**≥32 `minecraft:chiseled_polished_blackstone`** (the census minimum over
+templates large_1…large_5: 78, 61, 114, 34, 32 placed blocks), read back
+with `ctl find-block minecraft:chiseled_polished_blackstone 48` as a
+before/after delta, plus the unknown-id refusal, `SELFTEST=1` inversion
+and one bounded prior leg (a `ruins_land_cold` stone_brick_stairs ≥2
+placement) in the same run.

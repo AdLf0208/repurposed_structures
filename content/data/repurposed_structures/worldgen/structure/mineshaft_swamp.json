@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:jigsaw",
+  "start_pool": "repurposed_structures:mineshafts/swamp/start_pool",
+  "size": 9,
+  "biomes": "#repurposed_structures:has_structure/mineshafts/swamp",
+  "step": "underground_structures",
+  "terrain_adaptation": "none",
+  "liquid_settings": "ignore_waterlogging",
+  "start_height": {
+    "type": "minecraft:uniform",
+    "max_inclusive": {
+      "absolute": 130
+    },
+    "min_inclusive": {
+      "absolute": 35
+    }
+  },
+  "spawn_overrides": {},
+  "horizon:piece_limited": {
+    "library": "repurposed",
+    "layout": "mineshaft"
+  }
+}

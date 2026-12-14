@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "repurposed_structures:ruined_portal_end",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1048250904,
+    "spacing": 57,
+    "separation": 23,
+    "horizon:min_distance_from_world_origin": 1000
+  }
+}
