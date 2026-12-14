@@ -66,7 +66,8 @@ START_RULES = [
 # assembler takes them under `horizon:piece_limited`.
 LAYOUT_RULES = ["y_allowance", "burying_type", "use_bounding_box_hack",
                 "pools_that_ignore_boundaries", "land_search_direction",
-                "ledge_offset_y", "ledge_spot_offset"]
+                "ledge_offset_y", "ledge_spot_offset",
+                "search_for_highest_land"]
 # The mod's Java processors the game runs as data (`horizon-world`'s
 # `structure::processor`), by type.
 PROCESSORS = {
@@ -311,6 +312,13 @@ def carry_properties(value, states: list[str], mineshaft: bool = False) -> dict:
     # the pin's data form is piece_limited.ledge_offset_y (piece_limited.rs).
     if "ledge_spot_offset" in obj:
         limited["ledge_offset_y"] = obj["ledge_spot_offset"]
+    # pyramid_nether's search_for_highest_land has no pin handler
+    # (horizon-port-pack worldgen.rs piece_limited :649-682); the flag is
+    # dropped and land_search from land_search_direction governs, recorded
+    # in notes.md (gate-pyramids2.log).
+    if "search_for_highest_land" in obj:
+        states.append("structure: search_for_highest_land dropped "
+                      "(no pin handler; land_search governs)")
     for key in LAYOUT_RULES:
         obj.pop(key, None)
     if checks:
@@ -440,27 +448,29 @@ def spawner_mobs_form(processor: dict, spawners: dict):
 
 def rewrite_processors(list_json: dict, report: Counter, dropped: Counter,
                        spawners: dict | None = None,
-                       temple_forms: bool = False) -> dict:
+                       pin_forms: bool = False) -> dict:
     """Rewrite one processor list: states, Java types, then nested copies.
 
-    `temple_forms` applies the pin's two remaining Repurposed data forms
+    `pin_forms` applies the pin's two remaining Repurposed data forms
     (spawner_randomizing_processor -> horizon:spawner_mobs with its
     rs_spawners list written in, processors.rs:351; structure_void_processor
-    -> minecraft:block_ignore, processors.rs:332) to the temples lists
-    only. The mineshaft lists keep their recorded drops (notes.md gaps);
-    widening the forms to them is a separate slice, not this carry.
+    -> minecraft:block_ignore, processors.rs:332) to the temples and
+    pyramids lists only (slices 9-10; the slice-6 pyramid lists hold neither
+    processor, so their bytes are unchanged). The mineshaft lists keep
+    their recorded drops (notes.md gaps); widening the forms to them is a
+    separate slice, not this carry.
     """
     processors = []
     for processor in list_json.get("processors", []):
         kind = processor.get("processor_type", "")
-        if temple_forms and kind == f"{NS}:spawner_randomizing_processor":
+        if pin_forms and kind == f"{NS}:spawner_randomizing_processor":
             form = spawner_mobs_form(processor, spawners or {})
             if form is None:
                 dropped[kind] += 1
                 continue
             report[kind] += 1
             processors.append(form)
-        elif temple_forms and kind == f"{NS}:structure_void_processor":
+        elif pin_forms and kind == f"{NS}:structure_void_processor":
             report[kind] += 1
             processors.append({"processor_type": "minecraft:block_ignore",
                                "blocks": ["minecraft:structure_void"]})
@@ -519,12 +529,19 @@ def main() -> int:
             return "igloo"
         if short in ("igloo_grassy", "igloo_mangrove"):
             return ""
-        if short in ("pyramid_giant_tree_taiga", "pyramid_icy", "pyramid_snowy"):
-            # Gate-green variants (gate-nextfamily.log): minecraft:rule /
-            # pillar_processor closures only. The other eight pyramid
-            # variants name a Java processor with no pin data form
-            # (spawner_randomizing, noise_replace, tick_blocks, air,
-            # random_replace, force_place_mushroom) and stay blocked.
+        if short in ("pyramid_giant_tree_taiga", "pyramid_icy", "pyramid_snowy",
+                     "pyramid_badlands", "pyramid_end", "pyramid_nether"):
+            # Slice-6 gate-green variants (gate-nextfamily.log):
+            # minecraft:rule / pillar_processor closures only. Slice-10
+            # re-gate (gate-pyramids2.log): badlands/end/nether close over
+            # rule/pillar plus spawner_randomizing_processor, which rides
+            # horizon:spawner_mobs with its rs_spawners list written in
+            # (the spawner BE itself is lost at placement by the pin bug
+            # in notes.md gap 8); pyramid_nether's
+            # search_for_highest_land flag is dropped (no pin handler).
+            # The other five pyramid variants stay blocked by their Java
+            # processors (noise_replace, tick_blocks, air, random_replace,
+            # force_place_mushroom).
             return "pyramid"
         if short.startswith("pyramid_"):
             return ""
@@ -765,7 +782,7 @@ def main() -> int:
         before = Counter(dropped)
         rewritten[pid] = rewrite_processors(
             jar.json(name), report, dropped, spawners,
-            temple_forms=pid.startswith(f"{NS}:temples/"))
+            pin_forms=pid.startswith((f"{NS}:temples/", f"{NS}:pyramids/")))
         delta = dropped - before
         if delta:
             print(f"{pid}: dropped processors {dict(delta)}", file=sys.stderr)

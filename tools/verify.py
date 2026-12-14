@@ -109,7 +109,9 @@ def main() -> int:
                   else "ruins_nether" if short == "ruins_nether"
                   else "igloo" if short in ("igloo_mushroom", "igloo_stone")
                   else "pyramid" if short in ("pyramid_giant_tree_taiga",
-                                             "pyramid_icy", "pyramid_snowy")
+                                             "pyramid_icy", "pyramid_snowy",
+                                             "pyramid_badlands", "pyramid_end",
+                                             "pyramid_nether")
                   else "shipwreck" if short == "shipwreck_end"
                   else "village" if short in (
                       "village_badlands", "village_bamboo", "village_birch",
@@ -170,17 +172,23 @@ def main() -> int:
         if f"{NS}:{variant}" not in structures:
             fail(f"expected {variant} structure, carried none")
     pyramids = [s for s in structures if s.split(":", 1)[1].startswith("pyramid_")]
-    if len(pyramids) != 3:
-        fail(f"expected 3 pyramid structures (giant_tree_taiga, icy, snowy), carried {len(pyramids)}")
-    for blocked_variant in ("pyramid_badlands", "pyramid_dark_forest",
-                            "pyramid_end", "pyramid_flower_forest",
-                            "pyramid_jungle", "pyramid_mushroom",
-                            "pyramid_nether", "pyramid_ocean"):
+    if len(pyramids) != 6:
+        fail(f"expected 6 pyramid structures (giant_tree_taiga, icy, snowy, "
+             f"badlands, end, nether), carried {len(pyramids)}")
+    for blocked_variant in ("pyramid_dark_forest", "pyramid_flower_forest",
+                            "pyramid_jungle", "pyramid_mushroom", "pyramid_ocean"):
         if f"{NS}:{blocked_variant}" in structures:
             fail(f"{blocked_variant}: carried but blocked by its Java processor (gate-nextfamily.log)")
-    for variant in ("pyramid_giant_tree_taiga", "pyramid_icy", "pyramid_snowy"):
+    for variant in ("pyramid_giant_tree_taiga", "pyramid_icy", "pyramid_snowy",
+                    "pyramid_badlands", "pyramid_end", "pyramid_nether"):
         if f"{NS}:{variant}" not in structures:
             fail(f"expected {variant} structure, carried none")
+    # pyramid_nether's search_for_highest_land flag has no pin handler
+    # (gate-pyramids2.log): the carry drops it and land_search governs; the
+    # jar key must not survive into the shipped minecraft:jigsaw JSON.
+    for sid, s in structures.items():
+        if "search_for_highest_land" in json.dumps(s):
+            fail(f"{sid}: jar key search_for_highest_land survived the carry")
     shipwrecks = [s for s in structures if s.split(":", 1)[1].startswith("shipwreck_")]
     if len(shipwrecks) != 1:
         fail(f"expected 1 shipwreck structure (shipwreck_end), carried {len(shipwrecks)}")
@@ -345,6 +353,13 @@ def main() -> int:
         "temples/soul_randomizer": [("minecraft:skeleton", 10)],
         "temples/warped_randomizer": [("minecraft:strider", 10)],
         "temples/wasteland_randomizer": [("minecraft:zombified_piglin", 10)],
+        # Slice 10: the three spawner-blocked pyramids ride the same form
+        # (gate-pyramids2.log). Their spawner BEs are lost at placement by
+        # the pin bug (notes gap 8); the lists themselves must still carry
+        # the written-in mobs exactly as the pin's mapping produces them.
+        "pyramids/badlands": [("minecraft:husk", 10)],
+        "pyramids/end": [("minecraft:endermite", 10)],
+        "pyramids/nether": [("minecraft:zombified_piglin", 10)],
     }
     for path, want in expected_spawner_mobs.items():
         pid = f"{NS}:{path}"
@@ -363,6 +378,16 @@ def main() -> int:
             fail(f"{pid}: horizon:spawner_mobs mobs {got} != rs_spawners list {want}")
         if "rs_spawner_resourcelocation" in json.dumps(forms[0]):
             fail(f"{pid}: the jar spawner field survived the carry")
+    # pyramid_badlands' spawner carries valid_block_light_level {0,7} in the
+    # jar; the pin form writes it as custom_spawn_rules.block_light_limit.
+    badlands_list = processors.get(f"{NS}:pyramids/badlands")
+    if badlands_list is not None:
+        forms = [p for p in badlands_list.get("processors", [])
+                 if p.get("processor_type") == "horizon:spawner_mobs"]
+        want_rules = {"block_light_limit": {"min_inclusive": 0, "max_inclusive": 7}}
+        if len(forms) == 1 and forms[0].get("custom_spawn_rules") != want_rules:
+            fail(f"{NS}:pyramids/badlands: custom_spawn_rules "
+                 f"{forms[0].get('custom_spawn_rules')} != {want_rules}")
     # temple_taiga's list is only the mapped structure void: it must ride
     # minecraft:block_ignore over structure_void (port-pack processors.rs:332-334).
     taiga = processors.get(f"{NS}:temples/taiga_randomizer")

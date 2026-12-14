@@ -1,6 +1,10 @@
 {
   "structures": [
     {
+      "structure": "repurposed_structures:pyramid_badlands",
+      "weight": 1
+    },
+    {
       "structure": "repurposed_structures:pyramid_snowy",
       "weight": 1
     },

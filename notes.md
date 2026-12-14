@@ -43,7 +43,10 @@ the 11 broad-decodable villages after a fresh `minecraft:village/*`
 pool-closure census; village_mushroom, village_ocean and village_swamp
 stay blocked by their Java processors. Slice 9 (0.1.8, same pin) carries
 6 temples (the five `temple_nether_*` and `temple_taiga`);
-`temple_ocean` stays `blocked(structure_surface_processor)`.
+`temple_ocean` stays `blocked(structure_surface_processor)`. Slice 10
+(0.1.9, same pin) re-gates the three spawner-blocked pyramids
+(`pyramid_badlands`, `pyramid_end`, `pyramid_nether`) via the slice-9
+spawner ride, carrying all three; the other five pyramids stay blocked.
 
 ## Licence — read from the artefact, rank 1 (copyleft)
 
@@ -193,6 +196,20 @@ stay blocked by their Java processors. Slice 9 (0.1.8, same pin) carries
 | biome tags | 7 (`has_structure/temples/*` + collections closure) | 101 biome tags, 5 set tags |
 | distinct block ids named (verify palette count) | +13 (485 total), all in 26.3 | 485 |
 
+### Slice 10 re-gates three pyramids (badlands, end, nether)
+
+| Piece | Slice-10 count | Combined total in `content/` |
+|---|---:|---:|
+| structures | 3 (`pyramid_badlands`, `pyramid_end`, `pyramid_nether`) | 71 |
+| structure sets | 2 new (`pyramids_nether`, `pyramids_end`; `pyramids_overworld` gains badlands) | 20 |
+| template pools | 5 (body + pit per badlands/end, nether alone) | 406 |
+| processor lists | 3 (`pyramids/badlands`, `pyramids/end`, `pyramids/nether`: pillar/rule plus the mapped spawner form) | 207 |
+| structure templates (`.nbt`) | 5 (2 bodies, 2 pits, nether), byte-identical | 1626 |
+| placed features | 0 | 89 |
+| loot tables | 4 | 79 |
+| biome tags | 3 (`has_structure/pyramids/{badlands,end,nether}`; collections already carried) | 104 biome tags, 5 set tags |
+| distinct block ids named (verify palette count) | +4 (489 total), all in 26.3 | 489 |
+
 Recut first: the root port-record manifest now names pin
 `7ec3f5b46c2cd06bff377e8080bffef3e7edff19` (the shipped content manifest
 carries no pin field, kind `mod` with no `[native]` section, so the re-cut
@@ -309,6 +326,44 @@ structure_void_processor as minecraft:block_ignore; temple_ocean stays
 blocked(structure_surface_processor). One pin gap rides along: the temple
 spawner block entities are lost at placement (gap 8 below), so the carried
 spawners place as empty blocks at this pin even though the lists decode.
+
+Gate first (`gate-pyramids2.log`, raw dump `gate-pyramids2-census-raw.log`):
+re-verification of the slice-6 spots (`pyramids/badlands.json:19`,
+`pyramids/end.json:4`, `pyramids/nether.json:131`) plus every other
+processor in each closure. `pyramid_badlands` closes over its self-list
+pillar (`badlands.json:4`, red_stained_glass → red_sandstone) and the
+spawner processor with `valid_block_light_level {0,7}` — `rs_spawners/
+pyramids/badlands.json` is husk ×10, and the light range rides as
+`custom_spawn_rules.block_light_limit {0,7}`. `pyramid_end` closes over
+the spawner processor alone (endermite ×10) plus `terrain_height_radius_check`
+1 and `y_allowance {min_y_allowed 50}`, which carry to
+`horizon:start_checks {terrain_radius 1, min_y 50}` (at the pin the
+terrain block then only requires the lowest 3×3-chunk surface ≥ 50,
+`start_checks.rs:168-192`). `pyramid_nether` closes over a rule
+(blackstone/weeping_vines inputs), six self-list pillars (stained-glass
+triggers → blackstone) and the spawner processor (zombified_piglin ×10);
+its `search_for_highest_land` key (`pyramid_nether.json:5`) has no pin
+handler (port-pack `piece_limited` mapping `worldgen.rs:649-682` handles
+`land_search_direction` only, and the game's jigsaw decode ignores
+unknown keys, `start.rs:397-416`), so the carry drops the flag and
+`land_search: lowest_land` governs — a recorded deviation, the pin's own
+carry behavior for this structure. No other Java processors sit in any
+of the three closures. Signature thresholds (minimum over the sole
+start-pool body element, processor-untouched): badlands
+cut_red_sandstone ≥93 (its red_sandstone 2598 is pillar-added and
+terrain-ubiquitous in badlands; the pit piece adds more cut red
+sandstone, delta read 278), end obsidian ≥3018 (pit adds more, delta
+read 3471 on an outer island), nether polished_blackstone ≥93 (delta
+read exactly 93). All three spawner lists ride `horizon:spawner_mobs`
+as in slice 9, with the same gap-8 caveat: their spawner block entities
+are lost at placement by the pin bug, so the spawner cells place empty
+(badlands dump: 2 spawner blocks placed, `e2e-pyramids2-pass.log`).
+Kind stays `mod`. Version 0.1.9 was unused (previous package 0.1.8).
+Changelog 0.1.9: carry pyramid_badlands, pyramid_end and pyramid_nether
+with rule/pillar processors and spawner_randomizing_processor written
+in as horizon:spawner_mobs (rs_spawners lists inlined, badlands light
+range as custom_spawn_rules); drop pyramid_nether search_for_highest_land
+(no pin handler, land_search governs).
 
 Placement needs the villages' own start checks to pass, which is a
 harness fact, not a carry defect: `/place structure` at an arbitrary
@@ -478,7 +533,8 @@ jigsaw block's target pool resolves, every block id exists in 26.3, and no
 | `ledge_spot_offset: -1` (ruins_nether, slice 4; the jar's only ledge key) | `horizon:piece_limited.ledge_offset_y: -1` (the pin's ledge data form; `land_search_direction: LOWEST_LAND` rides along as `land_search`) | 1 |
 | `minecraft:chain` palette entry in templates `ruins/nether/large_1..3` (slice 4) | `minecraft:iron_chain` (26.3 id), spliced in the NBT string with its length prefix; every other template byte unchanged | 3 templates |
 | `structure_void_processor`, `spawner_randomizing_processor` | **dropped in the mineshaft lists** (recorded gaps, slices 1-2); in the temples lists only (slice 9) they ride the pin forms in the next two rows | 69 and 15 dropped |
-| `repurposed_structures:spawner_randomizing_processor` (temples lists, slice 9) | `horizon:spawner_mobs` with the mod's `rs_spawners/<path>` mob list written in ({entity:{id}, weight} per mob, weight-0 removed; the processor's integer fields and light ranges copied as the pin does, `processors.rs:351-361,553-605`) | 5 |
+| `repurposed_structures:spawner_randomizing_processor` (temples + pyramids lists, slices 9-10) | `horizon:spawner_mobs` with the mod's `rs_spawners/<path>` mob list written in ({entity:{id}, weight} per mob, weight-0 removed; the processor's integer fields and light ranges copied as the pin does, `processors.rs:351-361,553-605`) | 8 |
+| `search_for_highest_land` structure key (pyramid_nether, slice 10) | **dropped** (no pin handler in port-pack's `piece_limited` mapping; the game's jigsaw decode ignores unknown keys) — `land_search` from `land_search_direction` governs; recorded deviation | 1 |
 | `repurposed_structures:structure_void_processor` (temples/taiga_randomizer only, slice 9) | `minecraft:block_ignore` with `blocks: ["minecraft:structure_void"]` (pin `processors.rs:332-334`) | 1 |
 
 Templates are copied **byte-identical**: 26.3's template reader accepts both
@@ -505,7 +561,9 @@ subset uses was renamed between 1.21.1 and 26.3 (checked against the prepared
 | pyramid_giant_tree_taiga (1) | tested | `e2e-pyramids-pass.log`: fresh-site delta of +9916 spruce_wood (≥2598 exact body census, pillar adds more); unknown-id refusal in same run, `SELFTEST=1` and `NO_CONTENT=1` legs exit 1 |
 | pyramid_icy (1) | tested | `e2e-pyramids-pass.log`: fresh-site delta of +7487 packed_ice (≥1475 exact body census) |
 | pyramid_snowy (1) | tested | `e2e-pyramids-pass.log`: fresh-site delta of +7940 snow_block (≥2606 exact body census); bounded `igloo_mushroom` +49 (≥49) and `ruins_nether` +405 (≥32) prior legs in same run |
-| pyramid_badlands, pyramid_end, pyramid_nether (3) | blocked(`spawner_randomizing_processor`) | gate-nextfamily.log: pyramids/badlands.json:19, pyramids/end.json:4, pyramids/nether.json:131; all eight blocked pyramid ids refused with exact text in `e2e-pyramids-pass.log`; not carried, kind unchanged |
+| pyramid_badlands (1) | tested | `e2e-pyramids2-pass.log`: fresh-site delta of +278 cut_red_sandstone (≥93 body census; the pit piece adds the rest, the pillar adds red_sandstone which is terrain-ubiquitous in badlands and so not the signature); unknown-id refusal in the same run, `SELFTEST=1` and `NO_CONTENT=1` legs exit 1. Its spawner processor rides `horizon:spawner_mobs` (husk, light limit 0-7 written in) with the gap-8 caveat: the 2 placed spawner blocks carry no block entity at this pin |
+| pyramid_end (1) | tested | `e2e-pyramids2-pass.log`: fresh-site delta of +3471 obsidian (≥3018 body census; pit adds more) on an outer End island at before=0 (the main-island site counts 33,555 pillar obsidian before, `diag-pyramids2.log`). Spawner rides (endermite) with the gap-8 caveat |
+| pyramid_nether (1) | tested | `e2e-pyramids2-pass.log`: fresh-site delta of +93 polished_blackstone (≥93 exact census) in the nether. Spawner rides (zombified_piglin) with the gap-8 caveat; its `search_for_highest_land` flag is dropped (no pin handler - deviation recorded in the slice-10 gate paragraph) |
 | pyramid_dark_forest (1) | blocked(`noise_replace_with_properties_processor`) | gate-nextfamily.log: pyramids/dark_forest.json:4 (also tick_blocks_processor :26) |
 | pyramid_flower_forest (1) | blocked(`air_processor`) | gate-nextfamily.log: pyramids/flower_forest_pit.json:52 |
 | pyramid_jungle (1) | blocked(`random_replace_with_properties_processor`) | gate-nextfamily.log: pyramids/jungle_hidden_room.json:264 (also structure_void_processor :267) |
@@ -522,7 +580,7 @@ subset uses was renamed between 1.21.1 and 26.3 (checked against the prepared
 | shipwreck_end (1) | tested | `e2e-shipwreckend-pass.log`: fresh-site delta of +141 purpur_block (≥129, census minimum over the 18 weight-1 templates); unknown-id and the three blocked shipwreck ids refused with exact text in the same run, `SELFTEST=1` and `NO_CONTENT=1` legs exit 1; bounded `pyramid_snowy` +7940 snow_block (≥2606), `igloo_mushroom` +49 (≥49) and `ruins_nether` +405 (≥32) prior legs in same run. Recut re-proof at pin 7ec3f5b first (`e2e-recut-pass.log`) |
 | shipwreck_crimson, shipwreck_nether_bricks, shipwreck_warped (3) | blocked(`shipwreck_nether_structure`) | gate-nextfamily.log and gate-shipwreckend.log: Java structure type, no data form; all three ids refused with exact text in `e2e-shipwreckend-pass.log`; not carried, kind unchanged. city_nether blocked(`city_nether_structure`), stronghold_end blocked(`stronghold_end`) |
 | `decor/*` placed features (10) + ruins feature elements (4) | not ported (elements) | mod Java configured-feature types (`decor/*`, and the ruins' `decor/icy_ruins_powder_snow` whose configured type is `repurposed_structures:structure_powder_snow`); the ruins' `dense_tall_grass`/`dense_large_fern` point at vanilla `minecraft:random_patch` configured features the carry does not write, so those pool elements place nothing (same shape as the End shulker gap); `dense_dead_bush` points at the vanilla configured feature and can work |
-| `structure_void_processor` (69 in mineshaft lists), `spawner_randomizing_processor` (15 in mineshaft lists) | not ported (mineshaft lists) | pin data forms exist and the temples lists ride them (slice 9, rows above); the mineshaft lists keep the recorded drops from slices 1-2 - widening the forms to them is a separate slice. The temple spawners' block entities are lost at placement by the pin bug in gap 8 |
+| `structure_void_processor` (69 in mineshaft lists), `spawner_randomizing_processor` (15 in mineshaft lists) | not ported (mineshaft lists) | pin data forms exist and the temples/pyramids lists ride them (slices 9-10, rows above); the mineshaft lists keep the recorded drops from slices 1-2 - widening the forms to them is a separate slice (and for the spawner form would trade the templates' working spawner BEs for gap-8-empty ones). The temple/pyramid spawners' block entities are lost at placement by the pin bug in gap 8 |
 | advancements, `structure_map_trades`, `loot_modifiers`, `structure` tags, `rs_pieces_spawn_counts` | not ported | read by the mod's Java code; neither carried family references them. The temples' `rs_spawners` lists ARE carried, written into `horizon:spawner_mobs` (slice 9); other families' lists stay uncarried with their processors |
 
 Every in-game assertion is fail-capable: the unmodded control (`EXIT:1`) and
@@ -583,7 +641,12 @@ the villages, the temples carry no `horizon:start_checks`, so located
 biome chunks place at attempt 0 (`diag-temples.log`,
 `diag-temples2.log`); only the basalt site needed one 256 offset
 because some chunks' counted delta is 0 (the piece lands past the
-count radius there).
+count radius there). Slice 10 (pyramids2, 0.1.9) re-gated the three
+spawner-blocked pyramids via the same ride and carried all three
+(`gate-pyramids2.log`); the other five pyramids stay blocked per
+processor there. Site lesson: count pyramid_end on an outer island
+(before=0) - at (0,0) the obsidian gateway pillars put 33,555 obsidian
+in the before-count (`diag-pyramids2.log` vs `diag-pyramids2b.log`).
 Two gaps inside the carried mineshafts are recorded too:
    `structure_void_processor` (69) and `spawner_randomizing_processor` (15)
    are dropped in the mineshaft lists (the pin forms exist and the temples
@@ -624,13 +687,14 @@ Two gaps inside the carried mineshafts are recorded too:
    `repurposed_structures:explorer_maps/ancient_city_end`, which the mod builds
    in code, so that one chest entry is empty. (The temples' `rs_spawners`
    lists are carried since slice 9, written into `horizon:spawner_mobs`.)
-8. **Temple spawner block entities are lost at placement (pin bug).** The
-   carried nether temples' `horizon:spawner_mobs` lists decode and the
+8. **Temple/pyramid spawner block entities are lost at placement (pin bug).** The
+   carried nether temples' and re-gated pyramids' `horizon:spawner_mobs` lists decode and the
    structures generate with exact signature deltas, and each template's
    spawner block places - but `data get block` on the placed basalt temple
    spawner answers "The target block is not a block entity"
    (`diag-temples5.log`, where the two natural fortress spawners in the
-   same chunk read back full `mob_spawner` data). Root cause at the pin:
+   same chunk read back full `mob_spawner` data; the pyramid spawner
+   blocks place the same way, `e2e-pyramids2-pass.log` dump). Root cause at the pin:
    `SpawnerMobs::nbt()` writes the seven fields, `SpawnPotentials` and
    `SpawnData` but no `id` (`processor.rs:656-676`), and
    `decode_block_entity` returns None without an `id` (`save.rs:1179`), so
@@ -1281,28 +1345,108 @@ uses the pin's shared game and control binaries: `env CTL=… GAME=… tools/e2e
   recorded exits. No publishing in this slice: the orchestrator appends
   the 0.1.8 Update record via the publisher.
 
+### Slice 10 verification (pyramids2 re-gate, pin 7ec3f5b)
+
+- Slot status first: 5/5 running, 0 waiting, no orphan
+  `repurposed_structures` lease. Gate census ran FIRST and was logged to
+  `gate-pyramids2.log` before any edit (force_place row re-measured
+  standing; slice-6 spawner spots re-verified with every other processor
+  in each closure stated; `search_for_highest_land` gated against the
+  pin's `piece_limited` mapping and the game's named-key jigsaw decode).
+  Duplicate check: the slice list ended at slice 9 (0.1.8) and its Next
+  slice named this re-gate; 0.1.9 was unused (previous package 0.1.8).
+- TDD red first: `verify.py` extended to require the 3 re-gated pyramids
+  (6 pyramids total), refuse the remaining 5 blocked, require the
+  written-in spawner mobs (husk/endermite/zombified_piglin ×10) with
+  badlands' `custom_spawn_rules {block_light_limit 0-7}`, and refuse a
+  surviving `search_for_highest_land` key; against the 0.1.8 tree it
+  failed for exactly that reason (`verify-pyramids2-red.log`, EXIT:1).
+  Then `carry.py` extended (pyramid family gains the three; pin spawner
+  forms widened from `temples/*` to `temples/` + `pyramids/*` lists -
+  the slice-6 pyramid lists hold neither processor, bytes unchanged;
+  `search_for_highest_land` dropped with a recorded state line).
+- `carry.py --check` → `carry --check: content/ matches the jar`
+  (exit 0, `carry-pyramids2-check.log`): 71 structures (pyramids 6), 20
+  sets, 406 pools, 207 processor lists, 1626 templates, 89 placed
+  features, 79 loot tables, 109 tags.
+- `verify.py --resources <prepared 26.3>` → `PASS: every reference
+  resolves and every shape is 26.3` (exit 0, `verify-pyramids2.log`): 71
+  structures, 489 block ids all in 26.3.
+- Build through the slot runner with BUILD_LOCAL unset (forwarded,
+  queue 3/5 running at launch, `build-pyramids2.log` exit 0):
+  `cargo horizon-mod build` in `content/`, copied to the port root.
+  Final package (0.1.9): `repurposed_structures.hmod`, **3,204,828 B**,
+  sha256 `e070a54bc81a9eff685815fd96b1fe358e5a3d1b2ea99771a627e62faa1b0169`,
+  **2610 entries** (re-measured from disk after the pull-back).
+- `cargo horizon-mod check repurposed_structures.hmod` (forwarded,
+  exit 0, `sdk-check-pyramids2.log`) → `repurposed_structures 0.1.9
+  (mod, API 0.2, both)`, `no code: content only, nothing to run`.
+  `fits` (forwarded) answers "doesn't apply" for a content mod (exit 2
+  from the tool, the recorded n/a marker, `sdk-fits-pyramids2.log`).
+- Site-search probes in the seed-20261214 world (`diag-pyramids2.log`,
+  `diag-pyramids2b.log`): locate-biome bases badlands [2112,-1248],
+  the_end [0,0], end_highlands [-736,768], nether_wastes [-32,-32]. All
+  three placed at attempt 0 at their base chunks: badlands +278
+  cut_red_sandstone (≥93; body 93 + pit), end +3905 obsidian at (0,0)
+  with a 33,555 before-count from the gateway pillars - reproved clean
+  on the outer island at -736,768 (+3471, before=0), nether +93
+  polished_blackstone (≥93 exact). The badlands spawner find-block dump
+  shows its 2 spawner blocks placed (gap 8: no block entity).
+- `tools/e2e-pyramids2.sh` through `build-slot.sh run --step e2e`
+  (BUILD_LOCAL unset forwarded attempt; queue 2/5 running, 0 waiting at
+  launch; the runner kept the offscreen legs local under its e2e guard —
+  the scoped-local step, slices 3-9 precedent), all three legs in one
+  lease (`runner-pyramids2.log`), count-agnostic content grep (≥1 mod).
+  No screenshot was taken (offscreen run; proof is the parsed
+  `ctl find-block` deltas):
+  - `e2e-pyramids2-pass.log` — `PASS` + `EXIT:0`: unknown `temple_nope`
+    and `pyramid_nope`, blocked `temple_ocean` and the three blocked
+    villages refused in the same run with the exact parsed chat text
+    `There is no structure with type "…"`; all three pyramids answered
+    `Generated structure "…"` at their proven chunks at attempt 0 and
+    added over their census thresholds (badlands +278
+    cut_red_sandstone ≥93, end +3471 obsidian ≥3018, nether +93
+    polished_blackstone ≥93). Bounded prior legs in the same run:
+    `temple_taiga` +971 spruce_wood (≥971), `village_oak` +1 bell (≥1),
+    `shipwreck_end` +141 purpur_block (≥129).
+  - `e2e-pyramids2-selftest.log` — `SELFTEST=1`: `FAIL: selftest: the
+    pyramid_badlands has no purpur_block, so this assertion fails as
+    designed` + `EXIT:1` (after the same placements).
+  - `e2e-pyramids2-nocontent.log` — `NO_CONTENT=1`: `FAIL:
+    pyramid_badlands is not carried: There is no structure with type
+    "repurposed_structures:pyramid_badlands"` + `EXIT:1`.
+- `check-e2e-logs.py repurposed_structures --strict`,
+  `verify-sdk-package.py repurposed_structures` and
+  `check-slice.py repurposed_structures --strict`: run fresh after this
+  section; see the slice report
+  `var/migration/slice-repurposed_structures-pyramids2.md` for the
+  recorded exits. No publishing in this slice: the orchestrator appends
+  the 0.1.9 Update record via the publisher.
+
 ## Next slice
 
-Re-gate the three spawner-blocked pyramids first (`pyramid_badlands`,
-`pyramid_end`, `pyramid_nether`; census rows `gate-nextfamily.log:40,42,48`):
-their closures are pillar/rule plus `spawner_randomizing_processor` only,
-and slice 9 proved that processor rides `horizon:spawner_mobs` with its
-`rs_spawners` list written in (`pyramids/badlands.json:19`,
-`pyramids/end.json:4`, `pyramids/nether.json:131`), so they are the
-closest remaining decodable candidates - subject to a fresh per-variant
-census at the then-pin (including `pyramid_nether`'s
-`search_for_highest_land` structure key at `pyramid_nether.json:5`, which
-must gate against `horizon:piece_limited` before any carry) and to the
-spawner-BE pin bug in gap 8, which applies equally and stays a recorded
-gap, not a blocker. Carry only variants whose closure decodes as content
-(kind stays `mod`), census a processor-untouched signature threshold per
-carried variant (minimum over start-pool elements), and prove a fresh-site
-`/place structure repurposed_structures:pyramid_<v>` at a located-biome
-chunk (offset search as in `diag-temples.log`) whose parsed
-`ctl find-block` delta meets that threshold, plus unknown-id refusal with
-exact text, `temple_ocean` and the three blocked-village refusals still
-exact, `SELFTEST=1` inversion, `NO_CONTENT=1` control, and bounded priors
-`temple_taiga` spruce_wood ≥971, `village_oak` bell ≥1 and
-`pyramid_snowy` snow_block ≥2606 in the same run. Bump 0.1.9 only if a
-variant lands. Re-check `blocked(force_place_mushroom_blocks_processor)`
-at every new pin before other work.
+Gate `stronghold_nether` first (census row `gate-nextfamily.log:56`):
+its closure is `minecraft:rule` + `close_off_fluid_sources_processor`
+(mapped since slice 1) + `fill_end_portal_frame_processor` +
+`spawner_randomizing_processor` - and slices 9-10 proved the spawner
+processor now rides `horizon:spawner_mobs` with its `rs_spawners` list
+written in, so `fill_end_portal_frame_processor` is the single deciding
+processor: census it file+line at the then-pin (search the pin's
+`horizon-port-pack` `as_data` arms and the game's `processor.rs` decode
+switch; if no data form exists it stays
+`blocked(fill_end_portal_frame_processor)` and the slice closes as a
+census audit with 0.1.9 legs re-proved, no bump). If it gates green,
+carry only that variant (kind stays `mod`), census a
+processor-untouched signature threshold (minimum over start-pool
+elements), and prove fresh-site `/place structure
+repurposed_structures:stronghold_nether` in the Nether at a
+located-biome chunk whose parsed `ctl find-block` delta meets it, plus
+unknown-id and blocked-variant refusals exact, `SELFTEST=1` inversion,
+`NO_CONTENT=1` control, and bounded priors `temple_taiga` spruce_wood
+≥971, `pyramid_nether` polished_blackstone ≥93 and `village_oak` bell
+≥1 in the same run. Bump 0.1.10 only if it lands. After this gate, the
+ancient cities (3 variants, slice-6 census: `end_gateway_processor`,
+`noise_replace_with_properties_processor`, `block_removal_post_processor`
++ `tick_blocks_processor`) are the next census audit. Re-check
+`blocked(force_place_mushroom_blocks_processor)` at every new pin
+before other work.

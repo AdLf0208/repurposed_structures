@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "repurposed_structures:pyramid_end",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1651947933,
+    "spacing": 68,
+    "separation": 34,
+    "horizon:min_distance_from_world_origin": 1000
+  }
+}

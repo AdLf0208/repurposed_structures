@@ -1,0 +1,70 @@
+{
+  "processors": [
+    {
+      "processor_type": "horizon:pillar",
+      "direction": "down",
+      "pillar_trigger_and_replacements": [
+        {
+          "trigger": {
+            "id": "minecraft:red_stained_glass"
+          },
+          "replacement": {
+            "id": "minecraft:red_sandstone"
+          }
+        }
+      ],
+      "pillar_processor_list": {
+        "processors": [
+          {
+            "processor_type": "horizon:pillar",
+            "direction": "down",
+            "pillar_trigger_and_replacements": [
+              {
+                "trigger": {
+                  "id": "minecraft:red_stained_glass"
+                },
+                "replacement": {
+                  "id": "minecraft:red_sandstone"
+                }
+              }
+            ]
+          },
+          {
+            "processor_type": "horizon:spawner_mobs",
+            "mobs": [
+              {
+                "entity": {
+                  "id": "minecraft:husk"
+                },
+                "weight": 10.0
+              }
+            ],
+            "custom_spawn_rules": {
+              "block_light_limit": {
+                "min_inclusive": 0,
+                "max_inclusive": 7
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "processor_type": "horizon:spawner_mobs",
+      "mobs": [
+        {
+          "entity": {
+            "id": "minecraft:husk"
+          },
+          "weight": 10.0
+        }
+      ],
+      "custom_spawn_rules": {
+        "block_light_limit": {
+          "min_inclusive": 0,
+          "max_inclusive": 7
+        }
+      }
+    }
+  ]
+}
