@@ -431,6 +431,14 @@ def main() -> int:
             return "ruined_portal_end"
         if short == "ruins_nether":
             return "ruins_nether"
+        if short in ("igloo_mushroom", "igloo_stone"):
+            # Gate-green variants: minecraft:rule processor lists only
+            # (gate-igloos.log). grassy/mangrove name
+            # force_place_mushroom_blocks_processor, which has no pin
+            # data form, so they stay blocked and are not carried.
+            return "igloo"
+        if short in ("igloo_grassy", "igloo_mangrove"):
+            return ""
         if short.startswith("mineshaft_"):
             # `mineshaft_end` is a Java structure type (`min_island_thickness_allowed`
             # and End-specific placement); the other 15 are carryable.
@@ -440,7 +448,7 @@ def main() -> int:
     carried_structures = {
         sid: name for sid, name in wg["structure"].items()
         if family(sid) in {"outpost", "witch", "mineshaft", "ruins_land",
-                            "ruined_portal_end", "ruins_nether"}
+                            "ruined_portal_end", "ruins_nether", "igloo"}
     }
     if not carried_structures:
         print("no carried structure found", file=sys.stderr)
@@ -577,6 +585,15 @@ def main() -> int:
         n_structures += 1
     for sid, name in sorted(carried_sets.items()):
         value = jar.json(name)
+        # A set naming only-carried structures is unchanged; the igloos
+        # set also names the two blocked variants, which are pruned so
+        # the carried set never references an uncarried structure.
+        kept = [e for e in value.get("structures", [])
+                if e.get("structure") in carried_structures]
+        if len(kept) != len(value.get("structures", [])):
+            states.append(f"structure_set {sid}: pruned uncarried structures "
+                          f"({len(value.get('structures', [])) - len(kept)} entries)")
+            value["structures"] = kept
         value["placement"] = rewrite_placement(jar, value["placement"], states)
         write_json(f"data/{NS}/worldgen/structure_set/{sid.split(':', 1)[1]}.json", value)
         n_sets += 1
@@ -746,8 +763,11 @@ def main() -> int:
     n_nether = sum(
         family(sid) == "ruins_nether" for sid in carried_structures
     )
+    n_igloos = sum(
+        family(sid) == "igloo" for sid in carried_structures
+    )
     print(f"structures {n_structures} (of which mineshafts {n_mineshafts}, "
-          f"ruins/portal {n_ruins}, ruins_nether {n_nether})  "
+          f"ruins/portal {n_ruins}, ruins_nether {n_nether}, igloos {n_igloos})  "
           f"sets {n_sets}  pools {n_pools}  "
           f"processor lists {n_processors}  templates {n_templates}  "
           f"placed features {n_features}  loot tables {n_loot}  tags {n_tags}")

@@ -107,6 +107,7 @@ def main() -> int:
                   else "ruins_land" if short.startswith("ruins_land_")
                   else "ruined_portal_end" if short == "ruined_portal_end"
                   else "ruins_nether" if short == "ruins_nether"
+                  else "igloo" if short in ("igloo_mushroom", "igloo_stone")
                   else None)
         if family is None:
             fail(f"{sid}: outside the carried families")
@@ -147,6 +148,15 @@ def main() -> int:
     nether_ruins = [s for s in structures if s.split(":", 1)[1] == "ruins_nether"]
     if len(nether_ruins) != 1:
         fail(f"expected 1 ruins_nether structure, carried {len(nether_ruins)}")
+    igloos = [s for s in structures if s.split(":", 1)[1].startswith("igloo_")]
+    if len(igloos) != 2:
+        fail(f"expected 2 igloo structures (mushroom, stone), carried {len(igloos)}")
+    for blocked_variant in ("igloo_grassy", "igloo_mangrove"):
+        if f"{NS}:{blocked_variant}" in structures:
+            fail(f"{blocked_variant}: carried but blocked(force_place_mushroom_blocks_processor)")
+    for variant in ("igloo_mushroom", "igloo_stone"):
+        if f"{NS}:{variant}" not in structures:
+            fail(f"expected {variant} structure, carried none")
     # The jar's ledge_spot_offset (-1) must reach the pin's data form
     # (horizon:piece_limited.ledge_offset_y), never survive as a jar key.
     for sid, s in structures.items():
@@ -308,7 +318,7 @@ def main() -> int:
 
     print(f"structures {len(structures)} (18 outposts, 6 witch huts, 15 mineshafts, "
           f"{len(ruins)} ruins_land, {len(portals)} ruined_portal_end, "
-          f"{len(nether_ruins)} ruins_nether)  sets {len(sets)}  "
+          f"{len(nether_ruins)} ruins_nether, {len(igloos)} igloos)  sets {len(sets)}  "
           f"pools {len(pools)}  processor lists {len(processors)}  templates {len(templates)}  "
           f"placed features {len(placed)}  loot tables {len(loot)}  "
           f"biome tags {len(biome_tags)}  set tags {len(set_tags)}  "

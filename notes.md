@@ -17,14 +17,16 @@ the target cannot read are rewritten into the game's own data keys
 
 **Status:** `ported-partial` — slice 1 (the outpost and witch-hut families,
 24 structures), slice 2 (the mineshaft family, 15 carryable structures),
-slice 3 (ruins_land cold/hot/icy/warm plus ruined_portal_end, 5 structures)
-and slice 4 (ruins_nether, 1 structure) are carried; the mod's other
+slice 3 (ruins_land cold/hot/icy/warm plus ruined_portal_end, 5 structures),
+slice 4 (ruins_nether, 1 structure) and slice 5 (igloo_mushroom and
+igloo_stone, 2 structures; igloo_grassy and igloo_mangrove are
+`blocked(force_place_mushroom_blocks_processor)`) are carried; the mod's other
 families are listed as gaps below. The package
 is a content `.hmod` and the in-game leg uses the shared unmodded 26.3 game;
 no native pin field exists in the shipped manifest (the root
 `horizon-mod.toml` carries the campaign pin as a port record only, the
 `underground_villages` precedent). Slices 1–2 were built at the retired
-`0a875da`/`1d63e0a` pins; slices 3 (0.1.2) and 4 (0.1.3) are built, checked
+`0a875da`/`1d63e0a` pins; slices 3 (0.1.2), 4 (0.1.3) and 5 (0.1.4) are built, checked
 and proven at
 pin **`11cd4438f756aa5ed1fb90802dfde0cf7a9e38be`** with the shared
 `horizon-11cd443` game/ctl pair and the default prepared 26.3 resources
@@ -107,6 +109,44 @@ pin **`11cd4438f756aa5ed1fb90802dfde0cf7a9e38be`** with the shared
 | loot tables | 1 (`chests/ruins/nether`) | 34 |
 | biome tags | 1 (`has_structure/ruins/nether`; `collections/nether` already carried) | 74 |
 | distinct block ids named (verify palette count) | +16 (270 total), all in 26.3 | 270 |
+
+### Slice 5 adds igloo_mushroom and igloo_stone
+
+| Piece | Slice-5 count | Combined total in `content/` |
+|---|---:|---:|
+| structures | 2 (`igloo_mushroom`, `igloo_stone`) | 47 |
+| structure sets | 1 (`igloos_overworld`, pruned to the 2 carried variants) | 12 |
+| template pools | 6 (top/middle/bottom per variant) | 246 |
+| processor lists | 2 (`igloos/mushroom`, `igloos/stone`: minecraft:rule only) | 97 |
+| structure templates (`.nbt`) | 12 (top, top_trapdoor, ladder_short/medium/long, basement per variant), byte-identical | 493 |
+| placed features | 0 | 72 |
+| loot tables | 2 (`chests/igloos/mushroom`, `chests/igloos/stone`; `chests/lucky_pool` already carried) | 36 |
+| biome tags | 3 (`has_structure/igloos/mushroom`, `has_structure/igloos/stone`, new `collections/mushrooms`; giant_taigas/rocky_mountains already carried) | 77 |
+| distinct block ids named (verify palette count) | +28 (298 total), all in 26.3 | 298 |
+
+Gate first (`gate-igloos.log`), per variant: all four igloos are
+`generic_jigsaw_structure` in the jar (`worldgen/structure/igloo_<v>.json:2`).
+`igloo_grassy` (processor list `igloos/grassy.json:105`) and
+`igloo_mangrove` (`igloos/mangrove.json:35`) name
+`repurposed_structures:force_place_mushroom_blocks_processor` on every pool,
+and that processor has no pin data form: it writes any template block whose
+block is a huge `MushroomBlock` directly into the chunk and returns null
+(jar class `ForcePlaceMushroomBlocksProcessor`, source lines 23–29 in its
+LineNumberTable; upstream source, MC-213695 fix, cross-checked at clone
+`6a45914` lines 15,19,24–30), while the pin's processor decoder
+(`processor.rs:751-876`, unknown type refused at `:876`; `pillars.rs:1-18`;
+`horizon-port-pack/processors.rs:212-223`) has no mushroom arm. Those two
+variants are `blocked(force_place_mushroom_blocks_processor)` and are not
+carried; `igloo_mushroom` and `igloo_stone` name only `minecraft:rule`
+lists (`random_block_match`/`always_true`, decodable at `processor.rs:795`,
+`rule_test.rs:150,162`) with `minecraft:empty` on their top pools, so they
+gate green. No native code was needed for the carried subset, so kind stays
+`mod` (content-only); the blocked variants would need native code and are
+never a kind change. Version 0.1.4 was unused (previous package 0.1.3, just
+published PR #2112). Changelog 0.1.4: carry igloo_mushroom and igloo_stone
+as worldgen data with their rule processors, prune the igloos set to the
+carried variants, and record igloo_grassy/igloo_mangrove as
+blocked(force_place_mushroom_blocks_processor).
 
 Gate first (`gate-ruinsnether.log`): `ruins_nether` is a
 `generic_nether_jigsaw_structure` (jar `worldgen/structure/ruins_nether.json:2`)
@@ -213,7 +253,10 @@ subset uses was renamed between 1.21.1 and 26.3 (checked against the prepared
 | ruins_land (4: cold, hot, icy, warm) | tested | `e2e-ruins-pass.log`: fresh-site deltas of stone_brick_stairs (cold +29, icy +4, warm +40; census min 2) and sandstone_stairs (hot +38; census min 7); unknown-id refusal in the same run, `SELFTEST=1` and `NO_CONTENT=1` legs exit 1 |
 | ruined_portal_end (1) | tested | `e2e-ruins-pass.log`: fresh-site delta of +20 purpur_block (census min 20 over end_1/end_2) |
 | ruins_nether (1) | tested | `e2e-ruinsnether-pass.log`: fresh-site delta of +1220 chiseled_polished_blackstone (≥32, census min over large_1..5 = 78,61,114,34,32); unknown-id refusal with the exact text in the same run; `SELFTEST=1` and `NO_CONTENT=1` legs exit 1; bounded `ruins_land_cold` prior leg +37 stone_brick_stairs (≥2) in the same run |
-| villages (14), pyramids (11), temples (7), ancient cities (3), igloos / shipwrecks / cities / fortress / bastion / strongholds (15) | not ported | need Java processors with no data form (`noise_replace_with_properties`, `structure_surface`, `tick_blocks`, `flood_with_water`, `force_place_mushroom_blocks`, …) or Java structure types |
+| igloo_mushroom (1) | tested | `e2e-igloos-pass.log`: fresh-site delta of +49 red_mushroom_block (≥49, exact census minimum over top/top_trapdoor); unknown-id refusal in same run, `SELFTEST=1` and `NO_CONTENT=1` legs exit 1 |
+| igloo_stone (1) | tested | `e2e-igloos-pass.log`: fresh-site delta of +48 cobblestone (≥48, census minimum); bounded `ruins_nether` prior leg +896 chiseled_polished_blackstone (≥32) in same run |
+| igloo_grassy, igloo_mangrove (2) | blocked(`force_place_mushroom_blocks_processor`) | gate-igloos.log: their processor lists name the Java processor with no pin data form (`processor.rs:876` refuses unknown types); in-game both ids refused with exact text in `e2e-igloos-pass.log`; not carried, kind unchanged |
+| villages (14), pyramids (11), temples (7), ancient cities (3), shipwrecks / cities / fortress / bastion / strongholds (15) | not ported | need Java processors with no data form (`noise_replace_with_properties`, `structure_surface`, `tick_blocks`, `flood_with_water`, …) or Java structure types; re-gate per family per variant before any carry |
 | `decor/*` placed features (10) + ruins feature elements (4) | not ported (elements) | mod Java configured-feature types (`decor/*`, and the ruins' `decor/icy_ruins_powder_snow` whose configured type is `repurposed_structures:structure_powder_snow`); the ruins' `dense_tall_grass`/`dense_large_fern` point at vanilla `minecraft:random_patch` configured features the carry does not write, so those pool elements place nothing (same shape as the End shulker gap); `dense_dead_bush` points at the vanilla configured feature and can work |
 | `structure_void_processor` (69), `spawner_randomizing_processor` (15) | not ported | Java processors with no data form; dropped by the carry and recorded |
 | advancements, `structure_map_trades`, `loot_modifiers`, `rs_spawners`, `structure` tags, `rs_pieces_spawn_counts` | not ported | read by the mod's Java code; neither carried family references them |
@@ -229,7 +272,7 @@ stay in the logs (see Verification).
    Mineshafts (15 of 16) were carried in slice 2; `mineshaft_end` is a Java End
    type and stays `not ported`. Ruins_land and ruined_portal_end were carried
    in slice 3 (vanilla `rule`/`capped` processors only, gate-green).
-   Villages, pyramids, temples, ancient cities, igloos, shipwrecks, cities,
+   Villages, pyramids, temples, ancient cities, the other igloos, shipwrecks, cities,
    the jungle fortress, the underground bastion and the strongholds each need
    at least one Java processor with no data form (`noise_replace_with_properties`,
    `structure_surface`, `tick_blocks`, `force_place_mushroom_blocks`,
@@ -238,8 +281,11 @@ stay in the logs (see Verification).
    `coral_alive_dead`, `post_process_list`, `super_gravity`, `air_processor`,
    `end_gateway`) or a Java structure type (`shipwreck_nether_structure`,
    `city_nether_structure`, `stronghold_end`, `mineshaft_end`), re-measured
-   per family in slice 3 (igloos, for example, are blocked by
-   `force_place_mushroom_blocks_processor` alone). The one measured
+   per family in slice 3 (igloos, for example, were reported blocked by
+   `force_place_mushroom_blocks_processor` alone; re-gated per variant in
+   slice 5, that processor sits only on `igloo_grassy`/`igloo_mangrove`,
+   which stay `blocked(force_place_mushroom_blocks_processor)`, while
+   `igloo_mushroom`/`igloo_stone` are rule-only and were carried). The one measured
    exception, `ruins_nether` (1 structure, `generic_nether_jigsaw_structure`:
    only `minecraft:rule` plus pillar processors, 2 pools, 5 templates), was
    carried in slice 4 — its `ledge_spot_offset` gated green as
@@ -503,21 +549,103 @@ uses the pin's shared game and control binaries: `env CTL=… GAME=… tools/e2e
   --strict` green. No publishing in this slice: the orchestrator appends
   the 0.1.3 Update record to the retained PR.
 
+### Slice 5 verification (igloos, pin 11cd443)
+
+- Gate log `gate-igloos.log`: jar definitions, pools, processor lists and
+  templates cited file+line for all four variants; the
+  `force_place_mushroom_blocks_processor` semantics derived from the jar
+  class (LineNumberTable) and cross-checked against upstream source
+  (MC-213695 fix: a huge `MushroomBlock` template block is written
+  directly to the chunk and null returned); pin search over
+  `processor.rs` (unknown type refused at `:876`) and `pillars.rs`
+  (no mushroom/force-place arm) re-derived. Verdict per variant:
+  `igloo_mushroom` and `igloo_stone` GREEN (only `minecraft:rule` lists,
+  top pools `minecraft:empty`); `igloo_grassy` and `igloo_mangrove`
+  `blocked(force_place_mushroom_blocks_processor)` — that processor is
+  named only by their lists, and expressing it as `minecraft:rule` would
+  change its semantics. Census thresholds pinned at the gate from the
+  start templates: red_mushroom_block ≥49 (both start templates hold 49),
+  cobblestone ≥48 (both hold 48). Duplicate check at the top of the gate
+  log: the slice list ended at slice 4 (0.1.3, just published) and Gaps
+  item 1 named igloos as the next slice; 0.1.4 was unused.
+- TDD red first: `tools/verify.py` was extended to require the 2 carried
+  igloo structures; against the slice-4 tree it failed for exactly that
+  reason (`verify-igloos-red.log`, EXIT:1). Then `tools/carry.py` was
+  extended (igloos family, set pruned to carried variants).
+- `tools/carry.py --check` → `carry --check: content/ matches the jar`
+  (exit 0, `carry-igloos-check.log`): 47 structures (of which igloos 2),
+  12 sets, 246 pools, 97 processor lists, 493 templates, 72 placed
+  features, 36 loot tables, 80 tags.
+- `tools/verify.py --resources <prepared 26.3>` → `PASS: every reference
+  resolves and every shape is 26.3` (exit 0, `verify-igloos.log`): 47
+  structures, 12 sets, 246 pools, 97 processor lists, 493 templates, 72
+  placed features, 36 loot tables, 77 biome tags, 3 set tags, 298 block
+  ids all in 26.3.
+- Build through the slot runner with BUILD_LOCAL unset (forwarded; exit 0
+  first try, `build-igloos.log`): `cargo horizon-mod build` in `content/`,
+  copied to the port root. Final package (0.1.4):
+  `repurposed_structures.hmod`, **1,257,216 B**, sha256
+  `9814d57793e1ced9d8d3f9e0829acafe8460a7fc8ce3d585363ab882932d276d`,
+  **1086 entries**.
+- `cargo horizon-mod check repurposed_structures.hmod` (forwarded, exit 0)
+  → `repurposed_structures 0.1.4 (mod, API 0.2, both)`, `no code: content
+  only, nothing to run`. `fits` answers "doesn't apply" for a content mod
+  (exit 2 from the tool, the recorded content-only n/a marker,
+  `sdk-fits-igloos.log`).
+- `tools/e2e-igloos.sh` through `build-slot.sh run --step e2e` on the
+  shared `horizon-11cd443` pair, BUILD_LOCAL unset, blocking to the last
+  `EXIT:` line. The runner kept the legs local (its offscreen guard,
+  printed in `runner-igloos.log`); that is the scoped-local exception
+  for this offscreen e2e, after the forwarded attempt, the
+  ruins/ruinsnether precedents. Harness defect found and fixed in this
+  slice: the pin binary reports `content from 2 mod(s)` (the dev-mod
+  scan also picks up the built `.hmod` under `content/target/`), and the
+  first two content legs failed the load grep for exactly that count;
+  the check is now count-agnostic (≥1) with a flush retry and a log tail
+  on failure. Legs:
+  - `e2e-igloos-pass.log` — `PASS` + `EXIT:0`: unknown id
+    `repurposed_structures:igloo_nope` and both blocked variants
+    (`igloo_grassy`, `igloo_mangrove`) refused in the same run with the
+    exact parsed chat text `There is no structure with type "…"`;
+    `igloo_mushroom` answered `Generated structure "…"` at a fresh site
+    and added **+49 `minecraft:red_mushroom_block`** (≥49, exact census
+    minimum); `igloo_stone` added **+48 `minecraft:cobblestone`** (≥48).
+    Bounded prior leg in the same run: `ruins_nether` +896
+    chiseled_polished_blackstone (≥32) — the slice-4 family still places
+    from the 0.1.4 package.
+  - `e2e-igloos-selftest.log` — `SELFTEST=1`: `FAIL: selftest: the
+    igloo_mushroom has no purpur block, so this assertion fails as
+    designed` + `EXIT:1` (after the same placements, so the inversion
+    is on the assertion, not the launch).
+  - `e2e-igloos-nocontent.log` — `NO_CONTENT=1`: `FAIL: igloo_mushroom
+    is not carried: There is no structure with type
+    "repurposed_structures:igloo_mushroom"` + `EXIT:1`.
+- `check-e2e-logs.py repurposed_structures --strict` and
+  `check-slice.py repurposed_structures --strict`: run fresh after this
+  section was written; see the slice report
+  `var/migration/slice-repurposed_structures-igloos.md` for the recorded
+  exits. No publishing in this slice: the orchestrator appends the 0.1.4
+  Update record via the publisher.
+
 ## Next slice
 
-Gate **`igloos`** first (Gaps item 1, measured in slice 3: blocked by
-`force_place_mushroom_blocks_processor` alone — the one Java processor on
-the igloo closure with no recorded data form). Re-derive that processor's
-pin data form from `crates/horizon-world/src/worldgen/structure/processor*.rs`
-and the jar's igloo processor lists with file+line citations; if it has no
-data form, record `blocked(force_place_mushroom_blocks_processor)` for that
-family only and stop, kind unchanged. If gated green it fits the data tier
-exactly as ruins_nether did (content carry, kind stays `mod`). In-game
+Gate the next Gaps family first, per variant, from `processors` census
+with file+line citations (villages, pyramids, temples, ancient cities,
+shipwrecks/cities/fortress/bastion/strongholds in Gaps item 1): whichever
+variants sit only on pin-decodable processor forms (`minecraft:rule`,
+`minecraft:capped`, `horizon:pillar`/`bottom_pillar`/`waterlog` and the
+other `processor.rs` arms) carry exactly as igloos/ruins did at the data
+tier (content carry, kind stays `mod`); any variant naming a Java
+processor with no pin data form is recorded
+`blocked(<processor>)` for that variant only and not carried. In-game
 proof shape from the gate census: `/place structure
-repurposed_structures:igloo_<variant>` at a fresh site must add the census
+repurposed_structures:<variant>` at a fresh site must add the census
 minimum of its signature block as a parsed `ctl find-block` before/after
-delta ≥ the gate-pinned threshold, plus the unknown-id refusal with exact
-text, `SELFTEST=1` inversion, and one bounded prior leg (a `ruins_nether`
-chiseled_polished_blackstone ≥32 placement) in the same run. The icy
-ruins' powder-snow feature gap from slice 3 stays a recorded gap unless
-re-gated with citations in that slice.
+delta ≥ the gate-pinned threshold, plus the unknown-id refusal with
+exact text, `SELFTEST=1` inversion, `NO_CONTENT=1` control, and one
+bounded prior leg (an `igloo_mushroom` red_mushroom_block ≥49 placement)
+in the same run. Re-check `blocked(force_place_mushroom_blocks_processor)`
+at every new pin before other work: a pin delta adding a force-place
+data form is exactly the missing piece for `igloo_grassy`/`igloo_mangrove`.
+The icy ruins' powder-snow feature gap from slice 3 stays a recorded gap
+unless re-gated with citations in that slice.

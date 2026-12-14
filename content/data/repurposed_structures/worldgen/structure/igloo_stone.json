@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:jigsaw",
+  "start_pool": "repurposed_structures:igloos/stone/top",
+  "size": 2,
+  "biomes": "#repurposed_structures:has_structure/igloos/stone",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "liquid_settings": "ignore_waterlogging",
+  "start_height": {
+    "absolute": 0
+  },
+  "spawn_overrides": {},
+  "horizon:start_checks": {
+    "liquid": "lowest"
+  },
+  "horizon:piece_limited": {
+    "library": "repurposed"
+  }
+}
