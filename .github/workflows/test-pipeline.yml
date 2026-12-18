@@ -16,6 +16,7 @@
 #   - Artifacts: text logs + separate 1-day e2e-shots + the delivered package
 #     as `hmod-package-<runid>` (deployed by `gh-slice.sh mirror`).
 # Hard rules: never publish, never main, contents: read.
+# Sweep re-proof: pin-watch re-gate leg runs in the same e2e job (sengi queue stuck 6h on the first dispatch; re-run on ubuntu-24.04).
 name: test-pipeline
 run-name: test-pipeline ${{ github.event.inputs.selftest_name || '1' }} ${{ github.event.inputs.runner_label || 'ubuntu-24.04' }}
 "on":
