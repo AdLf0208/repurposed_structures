@@ -303,6 +303,28 @@ def main() -> int:
                 name = state.get("Name") or state.get("id")
                 if name:
                     blocks_used[name] += 1
+    # The mineshaft start pools are exactly one element: the room template,
+    # processors a `mineshafts/*` list. The room's jigsaw blocks carry
+    # final_state structure_void, which JigsawReplacement skips by itself
+    # (processor.rs:1088-1106), and its rule processor WRITES structure_void
+    # where the world holds air/rail/chain - so the room's processors must be a
+    # carried mineshafts/ list, whose void form is checked in 5.
+    for sid in mines:
+        start = structures[sid].get("start_pool")
+        pool = pools.get(start) or {}
+        elements = pool.get("elements", [])
+        if len(elements) != 1:
+            fail(f"{sid}: start pool {start} has {len(elements)} elements, expected 1 (the room)")
+            continue
+        e = elements[0].get("element") or {}
+        location = e.get("location", "")
+        if not location.startswith(f"{NS}:mineshafts/") or not location.endswith("/room"):
+            fail(f"{sid}: start element is {location!r}, expected a mineshafts/<v>/room")
+            continue
+        used = e.get("processors")
+        refs = [used] if isinstance(used, str) else (used or [])
+        if not any(isinstance(r, str) and r.startswith(f"{NS}:mineshafts/") for r in refs):
+            fail(f"{sid}: start room processors {refs} are not a carried mineshafts/ list")
     for table in sorted(loot_used):
         if table.startswith(f"{NS}:") and table not in loot:
             # The End outpost's shulker box names a map table the mod builds in
@@ -400,6 +422,22 @@ def main() -> int:
                       "blocks": ["minecraft:structure_void"]}]:
             fail(f"{NS}:temples/taiga_randomizer: structure void did not ride "
                  f"minecraft:block_ignore: {forms}")
+    # Every carried mineshaft list names the jar's structure_void_processor
+    # (69 of 69), so each must ride minecraft:block_ignore over structure_void
+    # exactly once - the pin's mapping (horizon-port-pack processors.rs:332-334)
+    # and the only processor that skips structure_void blocks
+    # (processor.rs:753 decode, :1069 skip). The spawner_randomizing_processor
+    # stays dropped on purpose: at this pin its form loses the spawner block
+    # entity (notes gap 8), so riding it would regress working spawners.
+    void_form = {"processor_type": "minecraft:block_ignore",
+                 "blocks": ["minecraft:structure_void"]}
+    for pid, value in processors.items():
+        if not pid.startswith(f"{NS}:mineshafts/"):
+            continue
+        forms = [p for p in value.get("processors", [])
+                 if p.get("processor_type") == "minecraft:block_ignore"]
+        if forms != [void_form]:
+            fail(f"{pid}: structure void did not ride minecraft:block_ignore: {forms}")
 
     # 6. Every biome tag a carried tag names is carried too.
     for tid in biome_tags:

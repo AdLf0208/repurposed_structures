@@ -451,14 +451,19 @@ def rewrite_processors(list_json: dict, report: Counter, dropped: Counter,
                        pin_forms: bool = False) -> dict:
     """Rewrite one processor list: states, Java types, then nested copies.
 
-    `pin_forms` applies the pin's two remaining Repurposed data forms
+    `structure_void_processor` always rides `minecraft:block_ignore` over
+    `structure_void` (the pin's mapping, processors.rs:332-334; the game
+    skips listed blocks at processor.rs:753,1069). Every carried list that
+    names it is a mineshaft list (69) plus temple_taiga, so this is the
+    mineshaft widening recorded as a separate slice in notes.md.
+
+    `pin_forms` additionally applies the pin's spawner form
     (spawner_randomizing_processor -> horizon:spawner_mobs with its
-    rs_spawners list written in, processors.rs:351; structure_void_processor
-    -> minecraft:block_ignore, processors.rs:332) to the temples and
-    pyramids lists only (slices 9-10; the slice-6 pyramid lists hold neither
-    processor, so their bytes are unchanged). The mineshaft lists keep
-    their recorded drops (notes.md gaps); widening the forms to them is a
-    separate slice, not this carry.
+    rs_spawners list written in, processors.rs:351) to the temples and
+    pyramids lists only (slices 9-10). The mineshaft lists keep their
+    spawner drops: at this pin the form writes no `id` into the spawner
+    block entity (processor.rs:656-676, save.rs:1179), so riding it would
+    trade the templates' working spawner BEs for empty ones (notes gap 8).
     """
     processors = []
     for processor in list_json.get("processors", []):
@@ -470,7 +475,7 @@ def rewrite_processors(list_json: dict, report: Counter, dropped: Counter,
                 continue
             report[kind] += 1
             processors.append(form)
-        elif pin_forms and kind == f"{NS}:structure_void_processor":
+        elif kind == f"{NS}:structure_void_processor":
             report[kind] += 1
             processors.append({"processor_type": "minecraft:block_ignore",
                                "blocks": ["minecraft:structure_void"]})

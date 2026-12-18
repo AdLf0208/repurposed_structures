@@ -156,6 +156,12 @@
           "weight": 1
         }
       ]
+    },
+    {
+      "processor_type": "minecraft:block_ignore",
+      "blocks": [
+        "minecraft:structure_void"
+      ]
     }
   ]
 }

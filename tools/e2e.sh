@@ -27,8 +27,8 @@
 # non-zero with a FAIL: line. That is the proof the assertions are assertions.
 set -euo pipefail
 
-CLONE=/home/adlf/Desktop/all_the_mods_10_rust_rewrite
-PORT=$CLONE/ports/repurposed_structures
+CLONE=${CLONE:-$PWD}
+PORT=${PORT:-$CLONE}
 CTL=${CTL:-$PORT/target/horizon-cargo/fast/horizon-ctl}
 GAME=${GAME:-$PORT/target/horizon-cargo/fast/horizon-client}
 RES=${RES:-${HORIZON_RES:-/home/adlf/Desktop/horizon/.local/horizon-client/26.3}}
@@ -182,9 +182,14 @@ loot=$(ctl container "$cx" "$cy" "$cz")
 echo "chest at $cx $cy $cz: $loot"
 items=$(echo "$loot" | jq -r '[.slots[]? | select(. != null) | .count] | add // 0')
 if [ "$items" -lt 1 ]; then
-    # A structure chest may fill on open; open it once and read again.
-    ctl interact "$cx" "$cy" "$cz" >/dev/null 2>&1 || true
-    ctl wait 5 >/dev/null
+    # A structure chest fills on open (unpackLootTable). At pin 7ec3f5b the
+    # agent interact aims at a visible face within reach: from the placement
+    # vantage the click misses and the table never unpacks (lootunpack probe:
+    # vanilla and mod chests alike stay pending). Walk to the chest first,
+    # then open it and read again.
+    ctl goto "$cx" "$cy" "$cz" --near 2 >/dev/null 2>&1 || true
+    echo "interact reply: $(ctl interact "$cx" "$cy" "$cz" 2>&1)"
+    ctl wait 20 >/dev/null
     ctl close >/dev/null 2>&1 || true
     loot=$(ctl container "$cx" "$cy" "$cz")
     echo "after opening: $loot"
@@ -212,6 +217,32 @@ hut_logs=$(count minecraft:oak_log 24)
 hut_planks=$(count minecraft:oak_planks 24)
 echo "witch hut at $x2,$z2: $h_planks oak planks added, $hut_planks within 24, $hut_logs oak logs near (a forest has its own logs, so this is evidence, not an assertion)"
 
+say "mineshaft room: structure voids must keep the world (minecraft:block_ignore)"
+# The mineshaft start pool is exactly one element - the room, processors a
+# mineshafts/<v>_misc list - and every carried mineshaft list names the jar's
+# structure_void_processor. The pin's only form is minecraft:block_ignore over
+# structure_void (processor.rs:753 decode, :1069 skip): the room's rule
+# processor writes structure_void where the world holds air/rail/chain, and
+# without the form those blocks land in the world. Count them as a delta
+# around fresh sites (a natural chunk cannot fake a placed-block delta).
+void_delta() {
+    local ident=$1 x=$2 z=$3 before after
+    ctl tp "$x.5" 80 "$z.5" >/dev/null
+    ctl command "forceload add $((x - 96)) $((z - 96)) $((x + 96)) $((z + 96))" >/dev/null
+    ctl wait 200 >/dev/null
+    before=$(count minecraft:structure_void 72)
+    echo "place structure repurposed_structures:mineshaft_$ident $x 80 $z: $(ctl command "place structure repurposed_structures:mineshaft_$ident $x 80 $z" 2>&1)" >&2
+    ctl wait 100 >/dev/null
+    after=$(count minecraft:structure_void 72)
+    echo "mineshaft_$ident at $x,$z: structure_void before=$before after=$after delta=$((after - before))" >&2
+    echo $((after - before))
+}
+void_birch=$(void_delta birch 8192 8192)
+void_nether=$(void_delta nether 8704 8192)
+[ "$void_birch" -eq 0 ] || fail "mineshaft_birch wrote $void_birch structure_void block(s): the room's voids were placed, not ignored"
+[ "$void_nether" -eq 0 ] || fail "mineshaft_nether wrote $void_nether structure_void block(s): the room's voids were placed, not ignored"
+echo "structure_void deltas: birch=$void_birch nether=$void_nether (both 0)"
+
 say "control: a vanilla structure places its own blocks, never the port's"
 ctl tp "$((hx + 2048)).5" 120 "$((hz + 2048)).5" >/dev/null
 ctl wait 20 >/dev/null
@@ -236,10 +267,25 @@ done
 echo "end city at $x3,$z3: $c_purpur purpur, 0 oak planks, 0 cobblestone (the port's markers are its own)"
 
 if [ "$SELFTEST" = 1 ]; then
+    say "SELFTEST: invert the assertions - each inverted check MUST fail"
+    fails=0
+    if [ "$void_birch" -ge 1 ] || [ "$void_nether" -ge 1 ]; then
+        echo "selftest: a mineshaft wrote structure_void (birch=$void_birch nether=$void_nether): NOT the expected state"
+    else
+        echo "selftest: the mineshafts wrote 0 structure_void blocks (the block_ignore form ran): inverted void assertion fails as designed"
+        fails=$((fails + 1))
+    fi
     say "SELFTEST: the outpost's read-back must fail on a block it does not have"
     load_around "$x" "$z"
     purpur=$(count minecraft:purpur_block 48)
-    [ "$purpur" -ge 1 ] || fail "selftest: the outpost has no purpur block, so this assertion fails as designed"
+    if [ "$purpur" -ge 1 ]; then
+        echo "selftest: the outpost has $purpur purpur block(s): NOT the expected state"
+    else
+        echo "selftest: the outpost has no purpur block: inverted outpost assertion fails as designed"
+        fails=$((fails + 1))
+    fi
+    [ "$fails" -ge 1 ] || fail "selftest: no inverted assertion failed - the harness is not fail-capable"
+    fail "selftest: $fails inverted assertion(s) failed as designed"
 fi
 
 echo "PASS: the outpost and the witch hut placed and read back; the vanilla control placed none of ours"
