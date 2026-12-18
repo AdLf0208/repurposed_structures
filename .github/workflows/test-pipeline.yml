@@ -437,7 +437,7 @@ jobs:
               CTL="$E2E_ROOT/exports/$MOD_ID/horizon-ctl" \
               CONTROL_GAME="$E2E_ROOT/exports/control/horizon-client" \
               RES="$RES_DIR" HORIZON_RES="$RES_DIR" \
-              E2E_TMP="$E2E_ROOT/scratch" \
+              E2E_TMP="$E2E_ROOT/scratch" SCRATCH_BASE="$E2E_ROOT/scratch" \
               SOCK="$E2E_ROOT/scratch/$MOD_ID-e2e.sock" GSOCK="$E2E_ROOT/scratch/$MOD_ID-e2e-guest.sock" \
               SHOT_DIR="$PWD/e2e-shots" LOG="$RUNNER_TEMP/e2e-transcript.log" \
               timeout 9000 bash tools/e2e.sh > "$RUNNER_TEMP/e2e-human.log" 2>&1
@@ -454,7 +454,7 @@ jobs:
               CTL="$E2E_ROOT/exports/$MOD_ID/horizon-ctl" \
               CONTROL_GAME="$E2E_ROOT/exports/control/horizon-client" \
               RES="$RES_DIR" HORIZON_RES="$RES_DIR" \
-              E2E_TMP="$E2E_ROOT/scratch" \
+              E2E_TMP="$E2E_ROOT/scratch" SCRATCH_BASE="$E2E_ROOT/scratch" \
               SOCK="$E2E_ROOT/scratch/$MOD_ID-e2e.sock" GSOCK="$E2E_ROOT/scratch/$MOD_ID-e2e-guest.sock" \
               SHOT_DIR="$PWD/e2e-shots" LOG="$RUNNER_TEMP/e2e-selftest-transcript.log" \
               SELFTEST=1 \
@@ -473,7 +473,7 @@ jobs:
               CTL="$E2E_ROOT/exports/$MOD_ID/horizon-ctl" \
               CONTROL_GAME="$E2E_ROOT/exports/control/horizon-client" \
               RES="$RES_DIR" HORIZON_RES="$RES_DIR" \
-              E2E_TMP="$E2E_ROOT/scratch" \
+              E2E_TMP="$E2E_ROOT/scratch" SCRATCH_BASE="$E2E_ROOT/scratch" \
               SOCK="$E2E_ROOT/scratch/$MOD_ID-e2e-nocontent.sock" GSOCK="$E2E_ROOT/scratch/$MOD_ID-e2e-guest.sock" \
               SHOT_DIR="$PWD/e2e-shots" LOG="$RUNNER_TEMP/e2e-nocontent-transcript.log" \
               NO_CONTENT=1 \
