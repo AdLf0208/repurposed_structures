@@ -119,6 +119,14 @@ jobs:
             && echo "SDK api-source sha256-verified"
           tar -xJf .sdk-cache/api-source.tar.xz -C .horizon/sdk/api
           test -f .horizon/sdk/api/crates/horizon-mod-api/Cargo.toml && echo "SDK api materialised"
+      - name: verify.py (content tree whole; content-only ladder replaces fmt/test/clippy)
+        shell: bash
+        run: |
+          set +e
+          python3 tools/verify.py 2>&1 | tee "$RUNNER_TEMP/verify.log"
+          code=${PIPESTATUS[0]}
+          echo "EXIT:$code" | tee -a "$RUNNER_TEMP/verify.log"
+          exit $code
       - name: Package build x2 byte-identical + check + fits (content-only)
         shell: bash
         run: |
@@ -213,7 +221,7 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends pkg-config libasound2-dev libudev-dev \
             mesa-vulkan-drivers libvulkan1 xvfb x11-utils libx11-6 libxcursor1 libxrandr2 libxi6 libxinerama1 \
             libxkbcommon0 libxkbcommon-x11-0 libgl1 libegl1 libfontconfig1-dev libxkbcommon-dev libxcb1-dev \
-            libwayland-dev libvulkan-dev libxkbcommon-x11-dev python3-pil > /dev/null
+            libwayland-dev libvulkan-dev libxkbcommon-x11-dev python3-pil jq > /dev/null
           if ! python3 -c 'import PIL; print("PIL ok", PIL.__version__)' 2>/dev/null; then
             python3 -m pip install --break-system-packages --quiet pillow \
               || sudo env "PATH=$PATH" "$(command -v python3)" -m pip install --break-system-packages --quiet pillow
@@ -455,6 +463,41 @@ jobs:
           echo "EXIT:$code"
           if [ $code -eq 0 ]; then echo "::error::SELFTEST=1 run PASSED — the inverted assertion did not fail (exit 0); the harness is not fail-capable under SELFTEST or does not honor the env"; exit 1; fi
           echo "SELFTEST inverted leg failed as required (EXIT:$code)"
+      - name: NO_CONTENT leg (ids unknown without the pack; expected PASS exit 0)
+        shell: bash
+        run: |
+          set +e
+          mkdir -p "$E2E_ROOT/scratch" "$PWD/e2e-shots" /tmp/opencode
+          env GAME="$E2E_ROOT/exports/$MOD_ID/horizon-client" \
+              CTL="$E2E_ROOT/exports/$MOD_ID/horizon-ctl" \
+              CONTROL_GAME="$E2E_ROOT/exports/control/horizon-client" \
+              RES="$RES_DIR" HORIZON_RES="$RES_DIR" \
+              E2E_TMP="$E2E_ROOT/scratch" \
+              SOCK="$E2E_ROOT/scratch/$MOD_ID-e2e-nocontent.sock" GSOCK="$E2E_ROOT/scratch/$MOD_ID-e2e-guest.sock" \
+              SHOT_DIR="$PWD/e2e-shots" LOG="$RUNNER_TEMP/e2e-nocontent-transcript.log" \
+              NO_CONTENT=1 \
+              timeout 2400 bash tools/e2e.sh > "$RUNNER_TEMP/e2e-nocontent.log" 2>&1
+          code=$?
+          tail -n 40 "$RUNNER_TEMP/e2e-nocontent-transcript.log" 2>/dev/null || tail -n 40 "$RUNNER_TEMP/e2e-nocontent.log"
+          echo "EXIT:$code"
+          exit $code
+      - name: Pin-watch re-gate leg (blocked refusals exact + bounded priors; pin 7ec3f5b)
+        shell: bash
+        run: |
+          set +e
+          mkdir -p "$E2E_ROOT/scratch" "$PWD/e2e-shots" /tmp/opencode "$RUNNER_TEMP/evidence"
+          env CLONE="$PWD" PORT="$PWD" \
+              GAME="$E2E_ROOT/exports/$MOD_ID/horizon-client" \
+              CTL="$E2E_ROOT/exports/$MOD_ID/horizon-ctl" \
+              RES="$RES_DIR" HORIZON_RES="$RES_DIR" \
+              E2E_TMP="$E2E_ROOT/scratch" SCRATCH_BASE="$E2E_ROOT/scratch" \
+              EVIDENCE="$RUNNER_TEMP/evidence" \
+              SOCK="$E2E_ROOT/scratch/rs-pinwatch.sock" \
+              timeout 2400 bash tools/e2e-pinwatch.sh > "$RUNNER_TEMP/e2e-pinwatch.log" 2>&1
+          code=$?
+          tail -n 40 "$RUNNER_TEMP/e2e-pinwatch.log"
+          echo "EXIT:$code"
+          exit $code
       - name: Upload e2e logs (text only; no Mojang-derived files ever)
         if: always()
         uses: actions/upload-artifact@v4
@@ -465,6 +508,10 @@ jobs:
             ${{ runner.temp }}/e2e-human.log
             ${{ runner.temp }}/e2e-selftest-transcript.log
             ${{ runner.temp }}/e2e-selftest.log
+            ${{ runner.temp }}/e2e-nocontent-transcript.log
+            ${{ runner.temp }}/e2e-nocontent.log
+            ${{ runner.temp }}/e2e-pinwatch.log
+            ${{ runner.temp }}/evidence/*.log
             ${{ runner.temp }}/e2e-package-build.log
             ${{ runner.temp }}/hmodtool-build.log
             ${{ runner.temp }}/prepare.log
